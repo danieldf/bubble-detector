@@ -107,61 +107,103 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             browser.close()
             return 1
 
-        # Wait briefly for Plotly layout stabilization
-        page.wait_for_timeout(1500)
+        # Wait briefly for Bokeh/Panel Shadow DOM & Plotly layout stabilization
+        page.wait_for_timeout(2000)
 
+        # Recursively collect text across light DOM and all open shadowRoots (Bokeh/FAST use Shadow DOM!)
+        dom_snapshot = page.evaluate(
+            """() => {
+                const texts = [];
+                const plots = [];
+                const selects = [];
+                function walk(root) {
+                    if (!root) return;
+                    if (root.nodeType === Node.TEXT_NODE) {
+                        const v = (root.nodeValue || '').trim();
+                        if (v) texts.push(v);
+                        return;
+                    }
+                    if (root.nodeType === Node.ELEMENT_NODE) {
+                        if (root.classList && root.classList.contains('js-plotly-plot')) {
+                            const r = root.getBoundingClientRect();
+                            plots.push({ w: r.width, h: r.height, traces: root.querySelectorAll('.trace').length });
+                        }
+                        if (root.tagName === 'SELECT') selects.push(root);
+                        if (root.shadowRoot) walk(root.shadowRoot);
+                    }
+                    if (root.childNodes) {
+                        for (const ch of root.childNodes) walk(ch);
+                    }
+                }
+                walk(document.body);
+                return {
+                    allText: texts.join(' \\n '),
+                    plots,
+                    hasOption3: selects.some(s => Array.from(s.options).some(o => o.text.includes('Option 3') || o.value === 'option_3')),
+                };
+            }"""
+        )
+
+        all_text = dom_snapshot["allText"]
         # Assert synthetic fallback alert is NOT visible
-        body_text = page.locator("body").inner_text()
-        if "CRITICAL: Synthetic Fallback Data Engaged" in body_text:
+        if "CRITICAL: Synthetic Fallback Data Engaged" in all_text:
             print("[E2E FAIL] Synthetic fallback data banner is active!", file=sys.stderr)
             browser.close()
             return 1
 
-        # Assert all 8 tab labels exist
-        missing_tabs = [t for t in EXPECTED_TABS if t not in body_text]
+        # Assert all 8 tab labels exist (piercing Shadow DOM)
+        missing_tabs = [t for t in EXPECTED_TABS if t not in all_text]
         if missing_tabs:
             print(f"[E2E FAIL] Missing dashboard tabs: {missing_tabs}", file=sys.stderr)
+            print(f"[E2E DEBUG] Sample text len={len(all_text)} head={all_text[:400]!r}", file=sys.stderr)
             browser.close()
             return 1
 
-        # Assert rendered Plotly plot has non-zero bounding box
-        plots = page.locator(".js-plotly-plot")
-        plot_count = plots.count()
+        # Assert rendered Plotly plot has non-zero bounding box & real traces
+        plots = dom_snapshot["plots"]
+        plot_count = len(plots)
         if plot_count == 0:
-            print("[E2E FAIL] No .js-plotly-plot elements found!", file=sys.stderr)
+            print("[E2E FAIL] No .js-plotly-plot elements found (light + shadow DOM)!", file=sys.stderr)
             browser.close()
             return 1
-        has_visible_plot = False
-        for i in range(plot_count):
-            box = plots.nth(i).bounding_box()
-            if box and box["width"] > 100 and box["height"] > 100:
-                has_visible_plot = True
-                break
-        if not has_visible_plot:
-            print(f"[E2E FAIL] None of {plot_count} .js-plotly-plot elements had non-zero dimensions!", file=sys.stderr)
+        visible_plots = [pl for pl in plots if pl["w"] > 100 and pl["h"] > 100]
+        if not visible_plots:
+            print(f"[E2E FAIL] None of {plot_count} .js-plotly-plot elements had non-zero dimensions: {plots}", file=sys.stderr)
             browser.close()
             return 1
 
-        # Exercise horizon switch (Option 1 -> Option 3)
+        # Exercise horizon switch (Option 1 -> Option 3) piercing Shadow DOM
         switched = page.evaluate(
             """() => {
-                const selects = Array.from(document.querySelectorAll('select'));
-                for (const sel of selects) {
-                    const opt = Array.from(sel.options).find(o => o.text.includes('Option 3') || o.value === 'option_3');
-                    if (opt) {
-                        sel.value = opt.value;
-                        sel.dispatchEvent(new Event('change', { bubbles: true }));
-                        return opt.text;
+                let found = null;
+                function walk(root) {
+                    if (!root || found) return;
+                    if (root.nodeType === Node.ELEMENT_NODE) {
+                        if (root.tagName === 'SELECT') {
+                            const opt = Array.from(root.options).find(o => o.text.includes('Option 3') || o.value === 'option_3');
+                            if (opt) {
+                                root.value = opt.value;
+                                root.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+                                found = opt.text;
+                                return;
+                            }
+                        }
+                        if (root.shadowRoot) walk(root.shadowRoot);
+                    }
+                    if (root.childNodes) {
+                        for (const ch of root.childNodes) walk(ch);
                     }
                 }
-                return null;
+                walk(document.body);
+                return found;
             }"""
         )
         if not switched:
-            print("[E2E WARN] Could not locate Option 3 select option via light DOM.")
-        else:
-            page.wait_for_timeout(1500)
-            print(f"[E2E] Horizon switched cleanly to: {switched}")
+            print("[E2E FAIL] Could not locate Option 3 select option (light + shadow DOM).", file=sys.stderr)
+            browser.close()
+            return 1
+        page.wait_for_timeout(1500)
+        print(f"[E2E] Horizon switched cleanly to: {switched}")
 
         browser.close()
 
