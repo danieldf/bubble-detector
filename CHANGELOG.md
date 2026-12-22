@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.1] - 2026-12-22
+
+### Fixed & Hardened (WebAssembly Boot Outage Remediation, Closed Wheel Manifest & HPC Vectorization)
+- **P0 Outage Remediation (`bokeh>=3.10.0` vs `bokeh==3.9.2` `micropip` conflict)**:
+  - Root cause: `panel==1.9.4` declares unbounded `panel-material-ui>=0.10.0`; non-backtracking `micropip 0.11.0` in Pyodide `v0.29.3` greedily resolved `panel-material-ui==0.18.0` (requiring `bokeh>=3.10.0`).
+  - Introduced `bubble_detector/ui/wasm_manifest.py` as the single source of truth for the closed WASM dependency DAG: 24 verified native Pyodide `v0.29.3` packages loaded via a single `pyodide.loadPackage([...])` batch + 11 SHA-256-verified pure-Python wheels (using slim `0.94 MB` Bokeh & `1.14 MB` Panel CDN wheels, cutting wheel download ~74% from `46.8 MB` to `~11.8 MB` and omitting unused `panel-material-ui`) installed via `micropip.install([...], deps=False)` with zero runtime PyPI resolution.
+  - Staged same-origin `dist/wheels/*.whl` (`.gitignore`d, synced to `build/wheels/`) with immutable CDN `.whl` fallback (`deps=False`) and explicit post-install import verification.
+- **Security, F-String Integrity, Cache Architecture & Boot UX**:
+  - Eliminated both `innerHTML` DOM XSS / traceback-corruption sinks in `postprocess_wasm.py` and replaced `js.eval(...)` in `panel_dashboard.py` with direct DOM `textContent` updates.
+  - Fixed live Python 3.12+ f-string operator-space corruption in `postprocess_wasm.py` (`tokenize.FSTRING_START`/`FSTRING_END` tracking).
+  - Split `sw.js` into two caches (`CACHE_NAME` for app shell + `?d=` JSONs, `CDN_CACHE_NAME` for immutable `.wasm`/`.whl` assets) with aligned `PRECACHE_ASSETS` query strings and clean root template stamping.
+  - Deduplicated `<head>` `<script>`/`<link>` tags, removed unused `maplibre-gl.css`, replaced 404 `./favicon.ico` with an inline SVG data URI, fixed Step 2 splash label, added `"Clear Cache & Hard Reload"` recovery button, and replaced silent `except Exception: pass` blocks with explicit error assertions.
+- **HPC Vectorization & Parallel Boot**:
+  - Added exact $O(N)$ Van Herk / Gil-Werman `van_herk_rolling_max` and `van_herk_forward_min` (`84×–106×` speedup, `0.0` IEEE-754 error) and finite-guarded prefix-sum `lttb_downsample` (`3.3×` speedup, exact parity) across `utils.py`, `composite_summary.py`, and `panel_dashboard.py`.
+  - Overlapped `Promise.all` MEMFS JSON prefetch concurrently with `loadPyodide()` and package initialization.
+- **Environment Sync, CI Gate & Weekly Canary**:
+  - Synced local `.venv` and pins to `panel==1.9.4`, `bokeh==3.9.2`, `plotly==6.9.0`, and `panel-material-ui==0.16.7`.
+  - Added `scripts/verify_wasm_e2e.py` (Playwright headless Chromium with `**/pypi.org/**` hard-aborted), wired `pytest` + Playwright E2E into `.github/workflows/deploy.yml`, added weekly `.github/workflows/wasm_canary.yml`, and added `tests/test_wasm_manifest_integrity.py`.
+
 ## [3.9.0] - 2026-11-18
 
 ### Added

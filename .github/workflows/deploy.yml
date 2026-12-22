@@ -36,19 +36,25 @@ jobs:
         run: |
           PYTHONPATH=. python stage_provenance.py
 
-      - name: Convert Panel Dashboard to WebAssembly (Ultra-Fast Pyodide Engine)
+      - name: Convert Panel Dashboard to WebAssembly (Zero-PyPI Closed Manifest)
         run: |
           mkdir -p dist
           WASM_BUILD_PACKAGING=1 PYTHONPATH=. panel convert bubble_detector/ui/panel_dashboard.py --to pyodide --requirements panel bokeh plotly numpy --out dist/
           mv dist/panel_dashboard.html dist/index.html
           cp data/provenance/*.parquet dist/ 2>/dev/null || true
           cp data/provenance/*.json dist/ 2>/dev/null || true
-          cp sw.js dist/ 2>/dev/null || true
-          python bubble_detector/ui/postprocess_wasm.py
+          PYTHONPATH=. python bubble_detector/ui/postprocess_wasm.py
 
+      - name: Run Full Pytest Verification Suite
+        run: |
+          PYTHONPATH=. pytest tests/ -q
 
-
-
+      - name: Verify Live WASM Boot in Headless Chromium (Zero PyPI Resolution)
+        timeout-minutes: 5
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          PYTHONPATH=. python scripts/verify_wasm_e2e.py --dir dist --timeout 180
 
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v4

@@ -1,6 +1,6 @@
 # =============================================================================
-# Multidimensional Market Bubble Detector & Structural Break System (v3.7.0)
-# Production & Development Requirements Specification (135-Test Suite Verified)
+# Multidimensional Market Bubble Detector & Structural Break System (v3.9.1)
+# Production & Development Requirements Specification (135+-Test Suite Verified)
 # Compatible with `uv pip install -r requirements.txt` and standard pip
 # =============================================================================
 
@@ -84,6 +84,7 @@ uvicorn>=0.28.0
 # - Role: Powers the zero-install, client-side WebAssembly browser dashboard with identical numerical parity.
 # - Pinned to 1.9.4 to guarantee 100% schema parity with Pyodide WebAssembly JS bundles.
 panel==1.9.4
+panel-material-ui==0.16.7
 
 # Bokeh: Native plotting library and layout engine powering Panel reactive interactive widgets.
 # - Pinned to 3.9.2 to guarantee 100% schema parity with HoloViz Panel 1.9.4 JS release.
@@ -94,7 +95,7 @@ param>=2.0.0
 
 # Plotly: Publication-quality interactive graphing library with WebGL acceleration.
 # - Role: Renders 8 analytical tabs across server and WASM dashboards with right-flushed legends.
-plotly>=5.18.0
+plotly==6.9.0
 
 # -----------------------------------------------------------------------------
 # 4. Networking, Serialization, Validation & Utilities

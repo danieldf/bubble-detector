@@ -158,6 +158,53 @@ def normalize_tda_indicator(
     return np.nan_to_num(scaled, nan=target_min).astype(np.float32)
 
 
+def van_herk_rolling_max(arr: np.ndarray, window: int) -> np.ndarray:
+    """
+    Exact O(N) Van Herk (1992) / Gil-Werman (1993) causal trailing rolling maximum
+    over [max(0, t - window + 1) .. t] for every t in [0, N - 1].
+    """
+    if window < 1:
+        raise ValueError(f"window must be >= 1, got {window}")
+    x = np.asarray(arr, dtype=np.float64)
+    n = len(x)
+    if n == 0:
+        return np.empty(0, dtype=np.float64)
+    if window == 1:
+        return x.copy()
+    if n <= window:
+        return np.maximum.accumulate(x)
+
+    pad = (window - (n % window)) % window
+    a = np.pad(x, (0, pad), mode="constant", constant_values=-np.inf) if pad else x
+    blocks = a.reshape(-1, window)
+    prefix = np.maximum.accumulate(blocks, axis=1).ravel()[:n]
+    suffix = np.maximum.accumulate(blocks[:, ::-1], axis=1)[:, ::-1].ravel()[:n]
+
+    out = np.empty(n, dtype=np.float64)
+    out[:window] = prefix[:window]
+    out[window:] = np.maximum(suffix[1 : n - window + 1], prefix[window:])
+    return out
+
+
+def van_herk_forward_min(arr: np.ndarray, window: int) -> np.ndarray:
+    """
+    Exact O(N) Van Herk / Gil-Werman forward-looking rolling minimum over
+    [t .. min(N - 1, t + window - 1)] for every t in [0, N - 1].
+    """
+    if window < 1:
+        raise ValueError(f"window must be >= 1, got {window}")
+    x = np.asarray(arr, dtype=np.float64)
+    n = len(x)
+    if n == 0:
+        return np.empty(0, dtype=np.float64)
+    if window == 1:
+        return x.copy()
+    if n <= window:
+        return np.minimum.accumulate(x[::-1])[::-1]
+
+    return -van_herk_rolling_max(-x[::-1], window)[::-1]
+
+
 def lttb_downsample(
     dates: Sequence[Any],
     values: np.ndarray,
@@ -165,7 +212,7 @@ def lttb_downsample(
 ) -> Tuple[List[str], np.ndarray]:
     """
     Downsample a 2D time series (dates, values) using the Largest Triangle Three Buckets
-    (LTTB) algorithm (Steinarsson, 2013) implemented in pure NumPy.
+    (LTTB) algorithm (Steinarsson, 2013) with prefix-sum vectorized bucket means in pure NumPy.
 
     Mathematically guarantees retention of visual shape, local extrema, and crisis
     spikes (e.g., 1987 Black Monday 150.19 VXO, COVID VIX 82.7) while reducing visual
@@ -189,57 +236,60 @@ def lttb_downsample(
     y = np.asarray(values, dtype=np.float64)
     if n == 0:
         return [], np.array([], dtype=np.float64)
+    if n != len(y):
+        return [str(d)[:10] for d in dates], y
     if target_points <= 2:
         if n == 1:
             return [str(dates[0])[:10]], np.array([y[0]], dtype=np.float64)
         return [str(dates[0])[:10], str(dates[-1])[:10]], np.array([y[0], y[-1]], dtype=np.float64)
-    if n <= target_points or n != len(y):
+    if n <= target_points:
         return [str(d)[:10] for d in dates], y
 
+    m = target_points - 2
     x = np.linspace(0.0, 1.0, n, dtype=np.float64)
-    y_clean = np.nan_to_num(y, nan=0.0)
+    y_clean = np.where(np.isfinite(y), y, 0.0)
 
-    sampled_indices = [0]
-    bucket_size = (n - 2) / (target_points - 2)
+    b_idx = np.arange(m + 1, dtype=np.float64)
+    edges = np.minimum(np.floor(b_idx * ((n - 2) / m)).astype(np.intp) + 1, n - 1)
+    starts = edges[:-1]
+    ends = edges[1:]
+    starts = np.where(starts >= ends, np.maximum(1, ends - 1), starts)
 
+    cs_x = np.empty(n + 1, dtype=np.float64)
+    cs_x[0] = 0.0
+    np.cumsum(x, out=cs_x[1:])
+    cs_y = np.empty(n + 1, dtype=np.float64)
+    cs_y[0] = 0.0
+    np.cumsum(y_clean, out=cs_y[1:])
+
+    nxt_s = np.empty(m, dtype=np.intp)
+    nxt_e = np.empty(m, dtype=np.intp)
+    if m > 1:
+        nxt_s[:-1] = starts[1:]
+        nxt_e[:-1] = ends[1:]
+    nxt_s[-1] = n - 1
+    nxt_e[-1] = n
+    cnt = np.maximum(nxt_e - nxt_s, 1)
+    avg_x = (cs_x[nxt_e] - cs_x[nxt_s]) / cnt
+    avg_y = (cs_y[nxt_e] - cs_y[nxt_s]) / cnt
+
+    sampled = np.empty(target_points, dtype=np.intp)
+    sampled[0] = 0
+    sampled[-1] = n - 1
     a_idx = 0
-    for b in range(target_points - 2):
-        start = int(np.floor(b * bucket_size)) + 1
-        end = int(np.floor((b + 1) * bucket_size)) + 1
-        end = min(end, n - 1)
-        if start >= end:
-            start = max(1, end - 1)
-
-        # Average point of next bucket
-        if b < target_points - 3:
-            next_start = int(np.floor((b + 1) * bucket_size)) + 1
-            next_end = int(np.floor((b + 2) * bucket_size)) + 1
-            next_end = min(next_end, n - 1)
-            if next_start >= next_end:
-                next_start = max(1, next_end - 1)
-            avg_x = np.mean(x[next_start:next_end])
-            avg_y = np.mean(y_clean[next_start:next_end])
-        else:
-            avg_x = x[n - 1]
-            avg_y = y_clean[n - 1]
-
+    for b in range(m):
+        s = int(starts[b])
+        e = int(ends[b])
         x_a = x[a_idx]
         y_a = y_clean[a_idx]
-
-        # Calculate triangular areas for all points in current bucket
-        cand_x = x[start:end]
-        cand_y = y_clean[start:end]
-        areas = 0.5 * np.abs((x_a - avg_x) * (cand_y - y_a) - (x_a - cand_x) * (avg_y - y_a))
-        areas = np.nan_to_num(areas, nan=-1.0)
-
-        best_offset = int(np.argmax(areas))
-        best_idx = start + best_offset
-        sampled_indices.append(best_idx)
+        dx = x_a - avg_x[b]
+        dy = avg_y[b] - y_a
+        areas = np.abs(dx * (y_clean[s:e] - y_a) - (x_a - x[s:e]) * dy)
+        best_idx = s + int(np.argmax(areas))
+        sampled[b + 1] = best_idx
         a_idx = best_idx
 
-    sampled_indices.append(n - 1)
-
-    out_dates = [str(dates[i])[:10] for i in sampled_indices]
-    out_values = y[sampled_indices]
+    out_dates = [str(dates[i])[:10] for i in sampled]
+    out_values = y[sampled]
     return out_dates, out_values
 

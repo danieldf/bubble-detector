@@ -1,8 +1,11 @@
 // Standalone W3C Cache API Service Worker for WebAssembly Market Bubble Detector
-// Cache Name Version
-const CACHE_NAME = 'bubble-detector-wasm-v3.9.0';
+// Two-Tier Cache Architecture:
+// - CACHE_NAME: app shell & stamped financial JSON datasets (purged on build/data updates)
+// - CDN_CACHE_NAME: immutable Pyodide WASM, wheels, and pinned CDN scripts (preserved across minor HTML/data updates)
+const CACHE_NAME = 'bubble-detector-wasm-v3.9.1';
+const CDN_CACHE_NAME = 'bubble-detector-cdn-v3.9.1-pyodide-0.29.3';
 
-// Core static assets for initial pre-cache
+// Core static assets for initial pre-cache (data query stamps aligned at build time into dist/sw.js)
 const PRECACHE_ASSETS = [
   './',
   'index.html',
@@ -27,7 +30,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name !== CACHE_NAME && name !== CDN_CACHE_NAME)
           .map((name) => caches.delete(name))
       );
     }).then(() => self.clients.claim())
@@ -42,28 +45,31 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // 1. Immutable CDN wheels, Pyodide WASM, and CDN scripts: Cache-First
+  // 1. Immutable CDN wheels, same-origin ./wheels/*.whl, Pyodide WASM, and CDN scripts: Cache-First
   const isCdnAsset =
     url.hostname.includes('cdn.jsdelivr.net') ||
     url.hostname.includes('cdn.holoviz.org') ||
     url.hostname.includes('cdn.bokeh.org') ||
     url.hostname.includes('cdn.plot.ly') ||
+    url.hostname.includes('files.pythonhosted.org') ||
+    url.pathname.includes('/wheels/') ||
     url.pathname.endsWith('.whl') ||
     url.pathname.endsWith('.wasm') ||
     url.pathname.endsWith('.data');
 
   if (isCdnAsset) {
     event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(request).then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+      caches.open(CDN_CACHE_NAME).then((cache) => {
+        return cache.match(request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
           }
-          return networkResponse;
+          return fetch(request).then((networkResponse) => {
+            if (networkResponse && networkResponse.ok) {
+              cache.put(request, networkResponse.clone());
+            }
+            return networkResponse;
+          });
         });
       })
     );
@@ -115,16 +121,17 @@ self.addEventListener('fetch', (event) => {
 
   // Default: Stale-While-Revalidate
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      const fetchPromise = fetch(request).then((networkResponse) => {
-        if (networkResponse && networkResponse.ok) {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-        }
-        return networkResponse;
-      }).catch(() => cachedResponse);
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.match(request).then((cachedResponse) => {
+        const fetchPromise = fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            cache.put(request, networkResponse.clone());
+          }
+          return networkResponse;
+        }).catch(() => cachedResponse);
 
-      return cachedResponse || fetchPromise;
+        return cachedResponse || fetchPromise;
+      });
     })
   );
 });

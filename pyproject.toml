@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "market-bubble-detector"
-version = "3.9.0"
+version = "3.9.1"
 description = "Multidimensional Market Bubble Detector, Structural Break Analysis & Regime-Switching System"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -96,6 +96,7 @@ dependencies = [
 
     # HoloViz Panel: Interactive data exploration dashboard supporting Pyodide WASM (pinned for schema parity).
     "panel==1.9.4",
+    "panel-material-ui==0.16.7",
 
     # Bokeh: Interactive web plotting engine powering Panel visualization widgets (pinned for schema parity).
     "bokeh==3.9.2",
@@ -104,7 +105,7 @@ dependencies = [
     "param>=2.0.0",
 
     # Plotly: Publication-grade interactive charting engine with WebGL acceleration.
-    "plotly>=5.18.0",
+    "plotly==6.9.0",
 
     # =========================================================================
     # 4. Networking, Serialization & Validation Utilities

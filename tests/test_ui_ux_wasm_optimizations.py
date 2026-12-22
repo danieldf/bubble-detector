@@ -221,24 +221,28 @@ def test_responsive_legend_layout_logic():
 
 def test_wasm_dependency_version_locking_and_resilience_bridge():
     """
-    Verify that dist/index.html enforces strict Panel and Bokeh package version locking
-    and embeds the self-healing Bokeh/Panel deserialization resilience bridge to prevent
-    upstream schema drift crashes (e.g. ReactiveHTML.external_resources).
+    Verify that dist/index.html enforces a closed, zero-PyPI-resolution wheel manifest
+    (`deps=False` + pinned `.whl` filenames, zero `panel-material-ui`, zero unpinned names)
+    and embeds the self-healing Bokeh/Panel deserialization resilience bridge.
     """
     import re
     index_path = BASE_DIR / "dist" / "index.html"
     assert index_path.exists(), "dist/index.html must exist"
     content = index_path.read_text(encoding="utf-8")
 
-    # Strict version pins
-    assert re.search(r"micropip\.install\(\[\s*[^\]]*?'panel==\d+\.\d+\.\d+'", content), (
-        "micropip.install must contain an exact pinned panel version (e.g. 'panel==1.9.4')"
+    # Closed deterministic deps=False installation using pinned wheel filenames
+    assert "deps=False" in content, "micropip.install must use deps=False to prevent greedy resolver drift"
+    assert re.search(r"panel-\d+\.\d+\.\d+-py3-none-any\.whl", content), (
+        "dist/index.html must lock an exact pinned Panel wheel filename (e.g. panel-1.9.4-py3-none-any.whl)"
     )
-    assert re.search(r"micropip\.install\(\[\s*[^\]]*?'bokeh==\d+\.\d+\.\d+'", content), (
-        "micropip.install must contain an exact pinned bokeh version (e.g. 'bokeh==3.9.2')"
+    assert re.search(r"bokeh-\d+\.\d+\.\d+-py3-none-any\.whl", content), (
+        "dist/index.html must lock an exact pinned Bokeh wheel filename (e.g. bokeh-3.9.2-py3-none-any.whl)"
+    )
+    assert "panel-material-ui" not in content and "panel_material_ui" not in content, (
+        "Unused panel-material-ui must not be installed in WASM runtime"
     )
 
-    # Absence of unpinned bare names
+    # Absence of unpinned bare names in micropip.install
     assert not re.search(r"micropip\.install\(\[\s*[^\]]*?'panel'[,\]]", content), (
         "Unpinned 'panel' package detected in micropip.install"
     )

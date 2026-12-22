@@ -41,6 +41,7 @@ import numpy as np
 import polars as pl
 
 from bubble_detector.config import logger
+from bubble_detector.features.utils import van_herk_forward_min, van_herk_rolling_max
 
 # Authoritative 13 Information-Maximizing Orthogonal Indicators (B_13^perp)
 INDICATORS_13_ORTHOGONAL: List[str] = [
@@ -475,7 +476,7 @@ def compute_orthogonal_basis_and_summaries_numpy(
     eff_z = s_all_vec + 0.45 * (d_b_vec - d_c_vec)
     p_struct = norm_cdf_numpy((eff_z - 0.85) / 1.45)
 
-    spy_peak63 = np.array([max(float(np.max(spy[max(0, t - 62) : t + 1])), 1e-4) for t in range(n)], dtype=np.float64)
+    spy_peak63 = np.maximum(van_herk_rolling_max(spy, 63), 1e-4)
     dd63 = (spy - spy_peak63) / spy_peak63
     excess_crash = np.maximum(d_c_vec - d_b_vec, 0.0) + np.maximum(-s_all_vec - 0.40, 0.0) + np.maximum((-dd63 - 0.16) * 12.0, 0.0)
     lambda_crash = np.exp(-0.35 * (excess_crash ** 2))
@@ -767,10 +768,7 @@ def compute_composite_validation_metrics(
     run_max = np.maximum.accumulate(spy_arr)
     dd_spy = (spy_arr - run_max) / run_max * 100.0
 
-    fwd_dd63 = np.zeros(n, dtype=np.float64)
-    for t in range(n):
-        seg = spy_arr[t : min(n, t + 64)]
-        fwd_dd63[t] = (float(np.min(seg)) - spy_arr[t]) / spy_arr[t] * 100.0
+    fwd_dd63 = (van_herk_forward_min(spy_arr, 64) - spy_arr) / spy_arr * 100.0 if n > 0 else np.zeros(0, dtype=np.float64)
 
     # Strictly causal Dynamic Tactical Equity Allocation & $100 Cumulative Wealth (15 bps cost, 4% cash yield)
     ret_spy = np.zeros(n, dtype=np.float64)
@@ -922,12 +920,12 @@ def compute_dislocation_fidelity_metrics(
     crash_band_sig = np.zeros(n, dtype=np.int32)
 
     # Strictly causal 180-day and 126-day warning envelopes & defensive allocation weight
-    env180 = np.array([float(np.max(c_arr[max(0, t - 180) : t + 1])) for t in range(n)], dtype=np.float64)
-    e126_c = np.array([float(np.max(c_arr[max(0, t - 125) : t + 1])) for t in range(n)], dtype=np.float64)
-    e126_m = np.array([float(np.max(m_arr[max(0, t - 125) : t + 1])) for t in range(n)], dtype=np.float64)
-    e126_d = np.array([float(np.max(d_arr[max(0, t - 125) : t + 1])) for t in range(n)], dtype=np.float64)
-    e126_df = np.array([float(np.max(df_arr[max(0, t - 125) : t + 1])) for t in range(n)], dtype=np.float64)
-    e126_s = np.array([float(np.max(s_arr[max(0, t - 125) : t + 1])) for t in range(n)], dtype=np.float64)
+    env180 = van_herk_rolling_max(c_arr, 181)
+    e126_c = van_herk_rolling_max(c_arr, 126)
+    e126_m = van_herk_rolling_max(m_arr, 126)
+    e126_d = van_herk_rolling_max(d_arr, 126)
+    e126_df = van_herk_rolling_max(df_arr, 126)
+    e126_s = van_herk_rolling_max(s_arr, 126)
 
     ret_spy = np.zeros(n, dtype=np.float64)
     if n > 1:

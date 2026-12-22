@@ -12,6 +12,9 @@ ENV/
 # Build & WebAssembly outputs
 build/
 dist/
+dist/wheels/
+build/wheels/
+.cache/wasm_wheels/
 *.parquet
 !data/provenance/*.parquet
 !SectorDislocationStudy/data/*.parquet

@@ -320,8 +320,9 @@ def test_dist_index_html_on_disk():
     assert "pyodide.FS.writeFile(ds, t)" in content
     assert "document.body.classList.remove('pn-loading')" in content
     assert "Market Bubble Detector (WebAssembly Edition)" in content
-    assert "panel==" in content, "dist/index.html must have exact panel version pin"
-    assert "bokeh==" in content, "dist/index.html must have exact bokeh version pin"
+    assert "panel-1.9.4-py3-none-any.whl" in content, "dist/index.html must lock exact panel-1.9.4 wheel"
+    assert "bokeh-3.9.2-py3-none-any.whl" in content, "dist/index.html must lock exact bokeh-3.9.2 wheel"
+    assert "deps=False" in content, "dist/index.html must install wheels with deps=False"
     assert "bokeh-panel-resilience-bridge" in content, "dist/index.html must contain resilience bridge"
     assert "θ" in content and "Î¸" not in content, "dist/index.html must preserve UTF-8 symbols without Latin-1 mojibake"
     assert apply_postprocessing(content) == content, "postprocess_wasm_content must be idempotent on dist/index.html"

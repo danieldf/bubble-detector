@@ -42,9 +42,9 @@
     "semantic_hash": "78538ef52a859a3bf27399ac2e57cc65"
   },
   "bubble_detector/__init__.py": {
-    "mtime": 1795048557.5864308,
-    "seen": 1795048628.831564,
-    "ast_hash": "eb4d453b88d3f1e0ae1bfbf703eb7c1b",
+    "mtime": 1797949018.5009682,
+    "seen": 1797949412.016276,
+    "ast_hash": "e4a54ca09d2a972cb919d2598e0ca4df",
     "semantic_hash": ""
   },
   "bubble_detector/config.py": {
@@ -222,15 +222,15 @@
     "semantic_hash": ""
   },
   "bubble_detector/ui/panel_dashboard.py": {
-    "mtime": 1794794999.8051312,
-    "seen": 1794796233.074107,
-    "ast_hash": "75249a7f87ea7566dab72d26a14f8bb6",
+    "mtime": 1797949062.1632373,
+    "seen": 1797949412.016295,
+    "ast_hash": "9c5f2d6ee8430b3df15bb5539ab1669d",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
-    "mtime": 1794767609.4717343,
-    "seen": 1794767710.253218,
-    "ast_hash": "5e6b02eb49eb1aaadf32bacf5e45ee93",
+    "mtime": 1797949146.0311372,
+    "seen": 1797949412.016267,
+    "ast_hash": "204d3b43fa39c0335c7837b55097221b",
     "semantic_hash": ""
   },
   "README.md": {
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1795048556.1117156,
-    "seen": 1795048628.83201,
-    "ast_hash": "fa079817ef06910b9fc4a883b06a15d1",
+    "mtime": 1797949018.5082927,
+    "seen": 1797949412.0163012,
+    "ast_hash": "fcad1c2b30345ac918588da2dc790142",
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1794768285.7377217,
-    "seen": 1794768340.51311,
-    "ast_hash": "68865adec2fbb9f4af77d7b0e81d3012",
+    "mtime": 1797949018.5155826,
+    "seen": 1797949412.016335,
+    "ast_hash": "8e74373a467f1bfd72eb56f2a1b35767",
     "semantic_hash": ""
   },
   "bubble_detector/data/date_horizons.py": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/features/utils.py": {
-    "mtime": 1794763239.661338,
-    "seen": 1794767710.2533782,
-    "ast_hash": "63942f18f21ed03fed67e83256264e7a",
+    "mtime": 1797949062.1487477,
+    "seen": 1797949412.01629,
+    "ast_hash": "0e06679acc5039db8ca2d298bab4cc2d",
     "semantic_hash": ""
   },
   "bubble_detector/backtest/__init__.py": {
@@ -384,27 +384,27 @@
     "semantic_hash": ""
   },
   "data/provenance/market_data_50yr.json": {
-    "mtime": 1795476237.757548,
-    "seen": 1795476246.960365,
+    "mtime": 1797949327.3208292,
+    "seen": 1797949412.016299,
     "ast_hash": "891ff6ebdc0c84e43dfb2ec8c2e6e34e",
     "semantic_hash": ""
   },
   "data/provenance/market_data_modern.json": {
-    "mtime": 1795476238.0027478,
-    "seen": 1795476246.960366,
+    "mtime": 1797949327.5540829,
+    "seen": 1797949412.0163,
     "ast_hash": "0a570d22f869eeceb7bac2e0aa09a2e3",
     "semantic_hash": ""
   },
   "tests/test_wasm_pyodide_sandbox.py": {
-    "mtime": 1793935117.1408088,
-    "seen": 1793935239.2377338,
-    "ast_hash": "ee8cb7e396f845c2b3be7e181eb3bf8d",
+    "mtime": 1797949146.01074,
+    "seen": 1797949412.01632,
+    "ast_hash": "54a7119af350997baed774734df5ba02",
     "semantic_hash": ""
   },
   "bubble_detector/ui/postprocess_wasm.py": {
-    "mtime": 1795475258.8627534,
-    "seen": 1795476246.960361,
-    "ast_hash": "a15cd15b0f089b3d23894ee141f8fa06",
+    "mtime": 1797949294.6844153,
+    "seen": 1797949412.016295,
+    "ast_hash": "bea80fc3703855a6fffc7f87b074cdca",
     "semantic_hash": ""
   },
   ".agents/rules/system_architecture.md": {
@@ -444,15 +444,15 @@
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1795048560.4808953,
-    "seen": 1795048628.832021,
-    "ast_hash": "b042d7d0400edd8fbc9f850aecaaf3d3",
+    "mtime": 1797949119.1773698,
+    "seen": 1797949412.016303,
+    "ast_hash": "59f0c9de08ab57fb8008a66ddbf2ced6",
     "semantic_hash": ""
   },
   "tests/test_ui_ux_wasm_optimizations.py": {
-    "mtime": 1793935116.0101118,
-    "seen": 1793935239.2377222,
-    "ast_hash": "89bbfe636e4a1aa0e8df0daaac2afa38",
+    "mtime": 1797949146.0017447,
+    "seen": 1797949412.0163178,
+    "ast_hash": "e05d7701b17618f8942966715ad8a7a5",
     "semantic_hash": ""
   },
   "bubble_detector/features/lppls_model.py": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795048565.805163,
-    "seen": 1795048628.832344,
-    "ast_hash": "05c66395afe01ab9e2ef4b0ea2a73982",
+    "mtime": 1797949018.5266595,
+    "seen": 1797949412.016321,
+    "ast_hash": "08318bd07582773a4fabf4fd5e976c92",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/models/composite_summary.py": {
-    "mtime": 1794794998.9169123,
-    "seen": 1794796233.074046,
-    "ast_hash": "6e93de6ebef798203fb350774d1d1242",
+    "mtime": 1797949062.1556993,
+    "seen": 1797949412.0162911,
+    "ast_hash": "813d2a98c3d27082643bce11f23ff65b",
     "semantic_hash": ""
   },
   "tests/test_composite_summary_tab8.py": {
@@ -840,8 +840,8 @@
     "semantic_hash": ""
   },
   "data/provenance/market_data_20yr.json": {
-    "mtime": 1795476238.23315,
-    "seen": 1795476246.960364,
+    "mtime": 1797949327.772002,
+    "seen": 1797949412.016299,
     "ast_hash": "8627a0645f561487b45dc28e1cb58ac7",
     "semantic_hash": ""
   },
@@ -849,6 +849,30 @@
     "mtime": 1795476219.7107415,
     "seen": 1795476246.9604108,
     "ast_hash": "deaa9da9f16d8c4071d66a37ad995f1c",
+    "semantic_hash": ""
+  },
+  ".github/workflows/wasm_canary.yml": {
+    "mtime": 1797949146.0381398,
+    "seen": 1797949412.016269,
+    "ast_hash": "59c8a861550e73c70de4ce648242721b",
+    "semantic_hash": ""
+  },
+  "bubble_detector/ui/wasm_manifest.py": {
+    "mtime": 1797949040.4400861,
+    "seen": 1797949412.0162969,
+    "ast_hash": "146819aeca634538e1c45e037b3b7daf",
+    "semantic_hash": ""
+  },
+  "scripts/verify_wasm_e2e.py": {
+    "mtime": 1797949146.02494,
+    "seen": 1797949412.016302,
+    "ast_hash": "42d5d10ed237a41371f7af24045c46c9",
+    "semantic_hash": ""
+  },
+  "tests/test_wasm_manifest_integrity.py": {
+    "mtime": 1797949294.693859,
+    "seen": 1797949412.016319,
+    "ast_hash": "75ccb1b3ef35d2c59f95e5cba67d9cf8",
     "semantic_hash": ""
   }
 }
