@@ -287,6 +287,21 @@ def test_template_and_cards_reconstruction():
     assert f"SKEW at **{skew:.2f}**" in exec_text
     assert f"{n_reg} historical regimes" in exec_text
     assert "Method 1 Mahalanobis Distance" in exec_text
+    for tag in ("<math>", "<msub>", "<msup>"):
+        assert tag in exec_text, f"Missing MathML tag {tag} in Executive Summary"
+    for raw_tex in (r"\mathbf", r"\text", r"\in", r"\ge", "$D_M$", "$L_2$"):
+        assert raw_tex not in exec_text, f"Unrendered LaTeX token {raw_tex} found in Executive Summary"
+    for wp_tok in ("White Paper Executive Summary", "12 / 12", "225.2", "75.8%", "18.9%"):
+        assert wp_tok in exec_text, f"Missing White Paper summary token {wp_tok}"
+    for doc_file in (
+        "HighFidelityEventStudy_WhitePaper.md",
+        "HighFidelityEventStudy_WhitePaper.pdf",
+        "HighFidelityEventStudy_Executive_Report.md",
+        "HighFidelityEventStudy_Executive_Report.pdf",
+        "SectorDislocation_TechnicalReport.md",
+        "SectorDislocation_TechnicalReport.pdf",
+    ):
+        assert doc_file in exec_text and 'target="_blank"' in exec_text, f"Missing publication link {doc_file}"
     for stale in ("near 7,500", "Shiller CAPE 41.37", "Buffett Indicator 218.1%", "$1.416T", "7 historical crash regimes"):
         assert stale not in exec_text, f"Stale hardcoded text found in Executive Summary: {stale}"
 

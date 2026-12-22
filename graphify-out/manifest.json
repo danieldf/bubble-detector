@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/ui/dashboard.py": {
-    "mtime": 1797958857.081064,
-    "seen": 1797958950.00894,
-    "ast_hash": "408f9f6ad48d9ffdb328e07fe6e520a4",
+    "mtime": 1797962172.2512155,
+    "seen": 1797962286.9992871,
+    "ast_hash": "70116e85471fcda733f73294a6242795",
     "semantic_hash": ""
   },
   "bubble_detector/ui_theme.py": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/ui/panel_dashboard.py": {
-    "mtime": 1797958857.0684586,
-    "seen": 1797958950.0089412,
-    "ast_hash": "9a487dafed78d9bcb0ca331ff15cbbb5",
+    "mtime": 1797962172.2330928,
+    "seen": 1797962286.999288,
+    "ast_hash": "53086681008aeb5381d2d8883db9f7bc",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
@@ -384,21 +384,21 @@
     "semantic_hash": ""
   },
   "data/provenance/market_data_50yr.json": {
-    "mtime": 1797958911.4615884,
-    "seen": 1797958950.008944,
+    "mtime": 1797962228.8756666,
+    "seen": 1797962286.999292,
     "ast_hash": "b92f498ce1b7e3ff11e4a8bda80d9a34",
     "semantic_hash": ""
   },
   "data/provenance/market_data_modern.json": {
-    "mtime": 1797958911.704916,
-    "seen": 1797958950.008945,
+    "mtime": 1797962229.1138365,
+    "seen": 1797962286.9992929,
     "ast_hash": "bca6bf4f8682151cb2793cace81dd864",
     "semantic_hash": ""
   },
   "tests/test_wasm_pyodide_sandbox.py": {
-    "mtime": 1797958857.0901587,
-    "seen": 1797958950.0089622,
-    "ast_hash": "4b1ed76cb8b4a11949da39ca3504c96b",
+    "mtime": 1797962172.2630122,
+    "seen": 1797962286.9993129,
+    "ast_hash": "4e24f0b5724fbde1f0081b0b25626629",
     "semantic_hash": ""
   },
   "bubble_detector/ui/postprocess_wasm.py": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "tests/test_ui_ux_wasm_optimizations.py": {
-    "mtime": 1797958857.0993862,
-    "seen": 1797958950.008961,
-    "ast_hash": "dddeb5e0ce1713306c94b5a81455d81f",
+    "mtime": 1797962259.9583104,
+    "seen": 1797962286.999312,
+    "ast_hash": "db53c58bc249cf408cd15f5e9125c9b2",
     "semantic_hash": ""
   },
   "bubble_detector/features/lppls_model.py": {
@@ -840,8 +840,8 @@
     "semantic_hash": ""
   },
   "data/provenance/market_data_20yr.json": {
-    "mtime": 1797958911.9274585,
-    "seen": 1797958950.008944,
+    "mtime": 1797962229.3360999,
+    "seen": 1797962286.999292,
     "ast_hash": "86806a250e683d1f4f3cecc3be20c9e2",
     "semantic_hash": ""
   },
@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "scripts/verify_wasm_e2e.py": {
-    "mtime": 1797958857.108164,
-    "seen": 1797958950.008947,
-    "ast_hash": "8548113dd58b5ba5d8f1a4abb67fcb6e",
+    "mtime": 1797962172.2852318,
+    "seen": 1797962286.999295,
+    "ast_hash": "41d5641c8493a3c11a1a2d6dd39a1b30",
     "semantic_hash": ""
   },
   "tests/test_wasm_manifest_integrity.py": {

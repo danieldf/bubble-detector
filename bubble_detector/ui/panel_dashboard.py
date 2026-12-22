@@ -26,6 +26,8 @@ ICON_CALENDAR = chr(0x1F4C5)
 ICON_CHART_DOWN = chr(0x1F4C9)
 ICON_GEAR = chr(0x2699) + chr(0xFE0F)
 ICON_WARNING = chr(0x26A0) + chr(0xFE0F)
+ICON_DOC = chr(0x1F4C4)
+_REPO_BLOB = "https://github.com/danieldf/bubble-detector/blob/main"
 
 try:
     from bubble_detector.data.date_horizons import (
@@ -1472,6 +1474,8 @@ pane_composite_validation = pn.pane.Plotly(build_composite_validation_fig(HORIZO
 pane_dislocation_fidelity = pn.pane.Plotly(build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=1020, min_height=840, config=_PLOTLY_CONFIG)
 
 def generate_explanatory_markdown(horizon_id: str) -> str:
+    if os.environ.get("WASM_BUILD_PACKAGING") == "1":
+        return ""
     meta = HORIZON_METADATA[horizon_id]
     data = fetch_dataset(horizon_id)
     has_real_dates = bool(data.get("Date")) and not _IS_SYNTHETIC_FALLBACK_ACTIVE
@@ -1532,12 +1536,15 @@ def _safe_last(data: Dict[str, Any], key: str, default: float = 0.0) -> float:
 
 
 def generate_executive_summary_markdown(horizon_id: str) -> str:
-    """Build compact data-driven Executive Summary Markdown from live horizon data."""
+    """Build compact data-driven Executive Summary Markdown with native MathML and publication links."""
+    if os.environ.get("WASM_BUILD_PACKAGING") == "1":
+        return ""
     data = fetch_dataset(horizon_id)
     meta = HORIZON_METADATA[horizon_id]
     dates = data.get("Date", [])
     n_days = len(dates)
     as_of = str(dates[-1])[:10] if n_days else meta["end_date"]
+    start_s = str(dates[0])[:10] if n_days else meta["start_date"]
     spy = _safe_last(data, "SPY")
     cape = _safe_last(data, "Shiller_CAPE")
     buff = _safe_last(data, "Buffett_Indicator")
@@ -1551,18 +1558,27 @@ def generate_executive_summary_markdown(horizon_id: str) -> str:
     comp = _safe_last(data, "Composite_Summary_Index")
     zone = "Warning" if comp >= 70.0 else ("Watch" if comp >= 50.0 else ("Neutral" if comp >= 25.0 else "Accumulation"))
     n_reg = meta["regimes_count"]
+    b = _REPO_BLOB
     return (
         f"### {ICON_BUILDING} Executive Summary: Macro Landscape & Multidimensional Framework\n\n"
         f"As of **{as_of}**, `SPY` closed at **${spy:,.2f}** (Shiller CAPE **{cape:.2f}**, Buffett Indicator **{buff:.1f}%** of GDP), "
         f"FINRA margin debt stood at **${md_t:.3f}T** ({md_yoy:+.1f}% YoY), VIX at **{vix:.2f}**, SKEW at **{skew:.2f}**, "
         f"and Master Composite at **{comp:.1f}%** (*{zone}*).\n\n"
         f"#### {ICON_TARGET} Unified Multi-Regime Quantitative Architecture\n"
-        "- **8 Modules**: Macro, Leverage, Econometric, Volatility, Sector/TDA, Mahalanobis, Tech Exuberance, Composite.\n"
-        r"- **Method 1 Mahalanobis Distance ($D_M$)**: 15D regularized covariance ($\mathbf{\Sigma} + 10^{-2}\mathbf{I}$) with signed bubble vector." + "\n"
-        r"- **Dynamic Equity Exposure**: Risk-scaled sizing ($w_{\text{equity}} \in [0.20, 1.00]$), 20% defensive floor." + "\n\n"
+        "- **8 Integrated Modules**: Macro Valuation, Systemic Leverage, Econometric Bubble, Sentiment & Volatility, Sector Health & TDA, Macro Mahalanobis Distance, Tech Exuberance Score, and Composite Summary Indicators.\n"
+        '- **Method 1 Mahalanobis Distance** (<math><msub><mi>D</mi><mi>M</mi></msub></math>, signed): 15-dimensional regularized covariance (<math><mi mathvariant="bold">Σ</mi><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup><mi mathvariant="bold">I</mi></math>) with pre-registered bubble vector <math><mi mathvariant="bold">b</mi><mo>∈</mo><msup><mrow><mo>{</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>+</mo><mn>1</mn><mo>}</mo></mrow><mn>15</mn></msup></math>, maintaining <math><msub><mi>w</mi><mtext>equity</mtext></msub><mo>≥</mo><mn>0.80</mn></math> at crash troughs.\n'
+        '- **Dynamic Equity Exposure**: Risk-scaled sizing (<math><msub><mi>w</mi><mtext>equity</mtext></msub><mo>∈</mo><mo>[</mo><mn>0.20</mn><mo>,</mo><mn>1.00</mn><mo>]</mo></math>) with a strict 20% defensive liquidity floor.\n\n'
         f"#### {ICON_MICROSCOPE} Mathematical Rigor & Scale Invariance\n"
-        f"- **Horizon Coverage**: {n_days:,} business days across **{n_reg} historical regimes** (`{str(dates[0])[:10] if n_days else meta['start_date']}` to `{as_of}`).\n"
-        r"- **TDA & Quality Gate**: Takens persistent homology $L_2$ norm scaled to $[0.80, 7.00]$; every retained method clears $\ge 0.87$." + "\n"
+        f"- **Horizon Coverage & Provenance**: {n_days:,} business days across **{n_reg} historical regimes** (`{start_s}` to `{as_of}`), point-in-time Shiller/FRED/FINRA ETL with continuous backward splicing (zero synthetic Gaussian bumps).\n"
+        '- **TDA Dynamic Normalization**: Maps Takens persistent homology <math><msub><mi>L</mi><mn>2</mn></msub></math> norm to <math><mo>[</mo><mn>0.80</mn><mo>,</mo><mn>7.00</mn><mo>]</mo></math> across the full chart canvas.\n'
+        '- **100% Quality Gate**: Every retained analytical methodology clears epistemological threshold <math><mi>γ</mi><mo>≥</mo><mn>0.87</mn></math>.\n\n'
+        f"#### {ICON_DOC} White Paper Executive Summary & Research Library\n"
+        'Authored by **Daniel D Ferrante, PhD** (`CC-BY-NC-ND 4.0`). Solves **sequence-of-returns risk** and **crash-bottom liquidation** via a 13-pillar orthogonal basis (<math><msubsup><mi>ℬ</mi><mn>13</mn><mo>⊥</mo></msubsup></math>) synthesized into five complementary summary engines governed by the Master Composite (<math><msubsup><mi>ℐ</mi><mi>t</mi><mo>*</mo></msubsup></math>) and directional Crash-Liquidation Damper (<math><msub><mi>Λ</mi><mtext>Crash</mtext></msub></math>).\n'
+        "- **20-Year Out-of-Sample Scorecard (`2006–2026` + `1987–2002` Validation)**: **100% (`12 / 12`)** dislocation sensitivity, **14.71%** full-cycle duty cycle (**85.29%** quiet), **225.2-day** (~11-month) mean advance lead runway, **93.2%** peak-to-trough separation (`< 25%` trough reset across `8 / 8` bottoms), and **75.8%** mean drawdown reduction (`+18.85%` saved; **73.6%** under authentic FRED `DTB3`) at **18.9%/yr** turnover (`w_def`), while `w_tac` captures **91.2%** of `SPY` calendar CAGR (`9.86%` vs `10.81%`) with `> 10 pp` lower MaxDD.\n"
+        '- **Cross-Sectional Sector Extension**: Hierarchical two-tier sector dislocation engines across co-primary **6-Sleeve** (<math><msubsup><mi>𝒮</mi><mn>6</mn><mo>⊥</mo></msubsup></math>) and **7-Sleeve** (<math><mi>T</mi><mn>5</mn></math>) ETF taxonomies (`12 / 12` sector crises captured; `M4` Fiduciary Cash Shield `0.68` Sharpe / `-19.66%` MaxDD vs `SPY` `0.53` / `-55.19%`).\n'
+        f'- **Institutional White Paper** (*Asymmetric Systemic-Risk Intelligence & Capital Preservation*): <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
+        f'- **High-Fidelity Event Study — Executive Report** (*20-Year 8-Dislocation Audit & Appendices A–B*): <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
+        f'- **Sector Dislocation Study — Technical Report** (*Co-Primary 6-Sleeve & 7-Sleeve Cross-Sectional Study*): <a href="{b}/SectorDislocationStudy/SectorDislocation_TechnicalReport.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/SectorDislocationStudy/SectorDislocation_TechnicalReport.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
     )
 
 

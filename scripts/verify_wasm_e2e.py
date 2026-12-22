@@ -350,15 +350,31 @@ def _check_kpi_overflow(page) -> dict:
 
 
 def _check_cards_freshness(page, expect_date: str) -> dict:
-    """Expand Executive Summary & Horizon Specifications cards, verify date & zero stale strings, then collapse."""
+    """Expand Executive Summary & Horizon Specifications cards, verify date, MathML, links & zero stale/LaTeX strings."""
     STALE_TOKENS = [
         "Shiller CAPE (41.37)",
         "near 7,500",
         "$1.416T",
         "7 historical crash regimes",
     ]
+    RAW_LATEX_TOKENS = [
+        "\\mathbf",
+        "\\text{",
+        "\\in ",
+        "\\ge ",
+        "$D_M$",
+        "$L_2$",
+    ]
+    EXPECTED_DOC_FILES = [
+        "HighFidelityEventStudy_WhitePaper.md",
+        "HighFidelityEventStudy_WhitePaper.pdf",
+        "HighFidelityEventStudy_Executive_Report.md",
+        "HighFidelityEventStudy_Executive_Report.pdf",
+        "SectorDislocation_TechnicalReport.md",
+        "SectorDislocation_TechnicalReport.pdf",
+    ]
     return page.evaluate(
-        """({ expectDate, staleTokens }) => {
+        """({ expectDate, staleTokens, rawLatexTokens, expectedDocs }) => {
             function isHidden(el) {
                 if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
                 if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.hidden) return true;
@@ -376,47 +392,86 @@ def _check_cards_freshness(page, expect_date: str) -> dict:
                 }
                 return out.replace(/\\s+/g, ' ').trim();
             }
-            function findCardHeaders(root, hits) {
+            function walkAll(root, fn) {
                 if (!root) return;
                 if (root.nodeType === Node.ELEMENT_NODE) {
                     if (isHidden(root)) return;
-                    if (root.classList && (root.classList.contains('card-header') || root.classList.contains('bk-panel-models-layout-Card'))) {
-                        const txt = deepText(root);
-                        if (root.classList.contains('card-header') && (txt.includes('Executive Summary & Quantitative Architecture') || txt.includes('Horizon Specifications & Data Integrity'))) {
-                            hits.push(root);
-                        }
-                    }
-                    if (root.shadowRoot) findCardHeaders(root.shadowRoot, hits);
+                    fn(root);
+                    if (root.shadowRoot) walkAll(root.shadowRoot, fn);
                 }
                 if (root.childNodes) {
-                    for (const ch of root.childNodes) findCardHeaders(ch, hits);
+                    for (const ch of root.childNodes) walkAll(ch, fn);
                 }
             }
             const headers = [];
-            findCardHeaders(document.body, headers);
-            const clicked = [];
+            walkAll(document.body, (el) => {
+                if (el.classList && el.classList.contains('card-header')) {
+                    const txt = deepText(el);
+                    if (txt.includes('Executive Summary & Quantitative Architecture') || txt.includes('Horizon Specifications & Data Integrity')) {
+                        headers.push(el);
+                    }
+                }
+            });
             for (const h of headers) {
                 const btn = h.querySelector('.card-button') || h;
                 btn.click();
-                clicked.push(deepText(h));
             }
             const txt = deepText(document.body);
             const hasDate = !expectDate || txt.includes(expectDate);
             const foundStale = staleTokens.filter(tok => txt.includes(tok));
+            const foundLatex = rawLatexTokens.filter(tok => txt.includes(tok));
+
+            let mathCount = 0;
+            const badMath = [];
+            const links = [];
+            walkAll(document.body, (el) => {
+                const tag = (el.tagName || '').toLowerCase();
+                if (tag === 'math') {
+                    mathCount += 1;
+                    const r = el.getBoundingClientRect();
+                    if (r.width <= 0 || r.height <= 0) {
+                        badMath.push(`${r.width}x${r.height}`);
+                    }
+                } else if (tag === 'a') {
+                    links.push({ href: el.getAttribute('href') || '', target: el.getAttribute('target') || '' });
+                }
+            });
+            const missingDocs = expectedDocs.filter(doc =>
+                !links.some(l => l.href.includes(doc) && l.target === '_blank')
+            );
+
             // Collapse cards back to preserve baseline Tab 1 viewport geometry
             for (const h of headers) {
                 const btn = h.querySelector('.card-button') || h;
                 btn.click();
             }
             return {
-                ok: headers.length >= 2 && hasDate && foundStale.length === 0,
+                ok: (
+                    headers.length >= 2
+                    && hasDate
+                    && foundStale.length === 0
+                    && foundLatex.length === 0
+                    && mathCount >= 6
+                    && badMath.length === 0
+                    && missingDocs.length === 0
+                ),
                 headersFound: headers.length,
                 hasDate,
                 expectDate,
                 foundStale,
+                foundLatex,
+                mathCount,
+                badMath,
+                docLinksFound: expectedDocs.length - missingDocs.length,
+                missingDocs,
             };
         }""",
-        {"expectDate": expect_date, "staleTokens": STALE_TOKENS},
+        {
+            "expectDate": expect_date,
+            "staleTokens": STALE_TOKENS,
+            "rawLatexTokens": RAW_LATEX_TOKENS,
+            "expectedDocs": EXPECTED_DOC_FILES,
+        },
     )
 
 
@@ -626,7 +681,12 @@ def run_e2e(url: str, timeout_s: int = 180, expect_date: str = "") -> int:
                 print(f"[E2E FAIL] Card freshness / stale-text gate failed: {fresh_res}", file=sys.stderr, flush=True)
                 browser.close()
                 return 1
-            print(f"[E2E] Card freshness OK (expect_date={expect_date}, headers={fresh_res['headersFound']}, stale=0)", flush=True)
+            print(
+                f"[E2E] Card freshness OK (expect_date={expect_date}, headers={fresh_res['headersFound']}, "
+                f"mathCount={fresh_res['mathCount']}, rawLatex={len(fresh_res['foundLatex'])}, "
+                f"docLinks={fresh_res['docLinksFound']}/6, stale=0)",
+                flush=True,
+            )
             page.wait_for_timeout(300)
 
         # 2. Verify Tab 6 (Macro Mahalanobis Distance) & Tab 7 (Tech Exuberance Score)

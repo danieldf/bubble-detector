@@ -44,7 +44,7 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import polars as pl
-from nicegui import ui
+from nicegui import app, ui
 
 from bubble_detector.data.ingestor import DataIngestor
 from bubble_detector.features import (
@@ -1041,6 +1041,68 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
     )
     return fig
 
+_DOCS_ROUTES_REGISTERED = False
+_PUBLICATIONS: Dict[str, Dict[str, str]] = {
+    "whitepaper": {
+        "title": "Institutional White Paper",
+        "subtitle": "Asymmetric Systemic-Risk Intelligence & Capital Preservation",
+        "mount": "/docs/high-fidelity",
+        "dir": "HighFidelityEventStudy",
+        "md": "HighFidelityEventStudy_WhitePaper.md",
+        "pdf": "HighFidelityEventStudy_WhitePaper.pdf",
+    },
+    "executive-report": {
+        "title": "High-Fidelity Event Study — Executive Report",
+        "subtitle": "20-Year 8-Dislocation Audit & Appendices A–B",
+        "mount": "/docs/high-fidelity",
+        "dir": "HighFidelityEventStudy",
+        "md": "HighFidelityEventStudy_Executive_Report.md",
+        "pdf": "HighFidelityEventStudy_Executive_Report.pdf",
+    },
+    "sector-report": {
+        "title": "Sector Dislocation Study — Technical Report",
+        "subtitle": "Co-Primary 6-Sleeve & 7-Sleeve Cross-Sectional Study",
+        "mount": "/docs/sector-dislocation",
+        "dir": "SectorDislocationStudy",
+        "md": "SectorDislocation_TechnicalReport.md",
+        "pdf": "SectorDislocation_TechnicalReport.pdf",
+    },
+}
+
+
+def register_doc_routes() -> None:
+    """Mount local study directories and a safe allowlisted Markdown viewer route (idempotent)."""
+    global _DOCS_ROUTES_REGISTERED
+    if _DOCS_ROUTES_REGISTERED:
+        return
+    app.add_static_files("/docs/high-fidelity", ROOT_DIR / "HighFidelityEventStudy")
+    app.add_static_files("/docs/sector-dislocation", ROOT_DIR / "SectorDislocationStudy")
+
+    @ui.page("/docs/view/{doc_key}")
+    def _view_publication(doc_key: str) -> None:
+        meta = _PUBLICATIONS.get(doc_key)
+        if meta is None:
+            ui.label("Publication not found.").classes("p-6 text-lg")
+            ui.link("← Back to Dashboard", "/")
+            return
+        md_path = ROOT_DIR / meta["dir"] / meta["md"]
+        raw_md_url = f"{meta['mount']}/{meta['md']}"
+        pdf_url = f"{meta['mount']}/{meta['pdf']}"
+        with ui.row().classes("w-full items-center gap-4 p-4 border-b border-gray-700"):
+            ui.link("← Back to Dashboard", "/").classes("font-semibold text-blue-400")
+            ui.label(meta["title"]).classes("font-bold text-lg")
+            ui.space()
+            ui.html(f'<a href="{pdf_url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:600;">Open PDF</a>', sanitize=False)
+            ui.html(f'<a href="{raw_md_url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:600;">Raw Markdown</a>', sanitize=False)
+        if not md_path.exists():
+            ui.label(f"Missing publication file: {meta['md']}").classes("p-6 text-red-400")
+            return
+        content = md_path.read_text(encoding="utf-8").replace("](./", f"]({meta['mount']}/").replace('src="./', f'src="{meta["mount"]}/')
+        ui.markdown(content).classes("w-full max-w-5xl mx-auto p-6")
+
+    _DOCS_ROUTES_REGISTERED = True
+
+
 def render_executive_summary_card(state: DashboardState):
     """Render high-impact Executive Summary card dynamically populated from active horizon data."""
     df_s = state.df
@@ -1059,6 +1121,37 @@ def render_executive_summary_card(state: DashboardState):
     zone = "Warning" if comp >= 70.0 else ("Watch" if comp >= 50.0 else ("Neutral" if comp >= 25.0 else "Accumulation"))
     n_reg = meta["regimes_count"]
 
+    arch_html = (
+        '<ul style="margin:6px 0 0 18px;padding:0;font-size:0.83rem;color:var(--text-secondary);line-height:1.55;">'
+        '<li><b>8 Integrated Modules</b>: Macro Valuation, Systemic Leverage, Econometric Bubble, Sentiment &amp; Volatility, Sector Health &amp; TDA, Macro Mahalanobis Distance, Tech Exuberance Score, and Composite Summary Indicators.</li>'
+        '<li><b>Method 1 Mahalanobis Distance</b> (<math><msub><mi>D</mi><mi>M</mi></msub></math>, signed): 15-dimensional regularized covariance (<math><mi mathvariant="bold">Σ</mi><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup><mi mathvariant="bold">I</mi></math>) with pre-registered bubble vector <math><mi mathvariant="bold">b</mi><mo>∈</mo><msup><mrow><mo>{</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>+</mo><mn>1</mn><mo>}</mo></mrow><mn>15</mn></msup></math>, maintaining <math><msub><mi>w</mi><mtext>equity</mtext></msub><mo>≥</mo><mn>0.80</mn></math> at crash troughs.</li>'
+        '<li><b>Dynamic Equity Exposure</b>: Risk-scaled sizing (<math><msub><mi>w</mi><mtext>equity</mtext></msub><mo>∈</mo><mo>[</mo><mn>0.20</mn><mo>,</mo><mn>1.00</mn><mo>]</mo></math>) with a strict 20% defensive liquidity floor.</li>'
+        '</ul>'
+    )
+    rigor_html = (
+        '<ul style="margin:6px 0 0 18px;padding:0;font-size:0.83rem;color:var(--text-secondary);line-height:1.55;">'
+        f'<li><b>Horizon Coverage &amp; Provenance</b>: {n_days:,} business days across <b>{n_reg} historical regimes</b> (<code>{start_s}</code> to <code>{as_of}</code>), point-in-time Shiller/FRED/FINRA ETL with continuous backward splicing (zero synthetic Gaussian bumps).</li>'
+        '<li><b>TDA Dynamic Normalization</b>: Maps Takens persistent homology <math><msub><mi>L</mi><mn>2</mn></msub></math> norm to <math><mo>[</mo><mn>0.80</mn><mo>,</mo><mn>7.00</mn><mo>]</mo></math> across the full chart canvas.</li>'
+        '<li><b>100% Quality Gate</b>: Every retained analytical methodology clears epistemological threshold <math><mi>γ</mi><mo>≥</mo><mn>0.87</mn></math>.</li>'
+        '</ul>'
+    )
+    pub_items = "".join(
+        f'<li><b>{p["title"]}</b> (<i>{p["subtitle"]}</i>): '
+        f'<a href="/docs/view/{slug}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:600;">Markdown</a>'
+        f' (<a href="{p["mount"]}/{p["md"]}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">raw</a>) | '
+        f'<a href="{p["mount"]}/{p["pdf"]}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:600;">PDF</a></li>'
+        for slug, p in _PUBLICATIONS.items()
+    )
+    wp_html = (
+        '<div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.55;">'
+        '<p style="margin:0 0 6px 0;">Authored by <b>Daniel D Ferrante, PhD</b> (<code>CC-BY-NC-ND 4.0</code>). Solves <b>sequence-of-returns risk</b> and <b>crash-bottom liquidation</b> via a 13-pillar orthogonal basis (<math><msubsup><mi>ℬ</mi><mn>13</mn><mo>⊥</mo></msubsup></math>) synthesized into five complementary summary engines governed by the Master Composite (<math><msubsup><mi>ℐ</mi><mi>t</mi><mo>*</mo></msubsup></math>) and directional Crash-Liquidation Damper (<math><msub><mi>Λ</mi><mtext>Crash</mtext></msub></math>).</p>'
+        '<ul style="margin:4px 0 0 18px;padding:0;font-size:0.83rem;">'
+        '<li><b>20-Year Out-of-Sample Scorecard (2006–2026 + 1987–2002 Validation)</b>: <b>100% (12 / 12)</b> dislocation sensitivity, <b>14.71%</b> full-cycle duty cycle (<b>85.29%</b> quiet), <b>225.2-day</b> (~11-month) mean advance lead runway, <b>93.2%</b> peak-to-trough separation (&lt; 25% trough reset across 8 / 8 bottoms), and <b>75.8%</b> mean drawdown reduction (+18.85% saved; <b>73.6%</b> under authentic FRED <code>DTB3</code>) at <b>18.9%/yr</b> turnover (<code>w_def</code>), while <code>w_tac</code> captures <b>91.2%</b> of <code>SPY</code> calendar CAGR (9.86% vs 10.81%) with &gt; 10 pp lower MaxDD.</li>'
+        '<li><b>Cross-Sectional Sector Extension</b>: Hierarchical two-tier sector dislocation engines across co-primary <b>6-Sleeve</b> (<math><msubsup><mi>𝒮</mi><mn>6</mn><mo>⊥</mo></msubsup></math>) and <b>7-Sleeve</b> (<math><mi>T</mi><mn>5</mn></math>) ETF taxonomies (12 / 12 sector crises captured; <code>M4</code> Fiduciary Cash Shield 0.68 Sharpe / -19.66% MaxDD vs <code>SPY</code> 0.53 / -55.19%).</li>'
+        f'{pub_items}'
+        '</ul></div>'
+    )
+
     with ui.expansion("🏛️ Executive Summary: Macro Landscape & Multidimensional Framework", icon="analytics").classes('w-full mb-4 rounded-xl').style(
         'background-color: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 2px 8px rgba(0,0,0,0.04);'
     ):
@@ -1073,16 +1166,16 @@ def render_executive_summary_card(state: DashboardState):
 
             with ui.row().classes('w-full gap-4 mt-2 flex-wrap'):
                 with ui.column().classes('flex-1 min-w-[280px] p-3 rounded-lg').style('background-color: rgba(2, 136, 209, 0.08); border: 1px solid rgba(2, 136, 209, 0.2);'):
-                    ui.label("🎯 Unified Multi-Regime Architecture").style('font-size: 0.90rem; font-weight: 700; color: var(--text-primary);')
-                    ui.label("• 8 Integrated Modules: Macro Valuation, Systemic Leverage, Econometric Bubble, Sentiment & Volatility, Sector Health & TDA, Macro Mahalanobis Distance, Tech Exuberance Score, and Composite Summary Indicators.").style('font-size: 0.83rem; color: var(--text-secondary);')
-                    ui.label("• Signed Mahalanobis Sizing: Pre-registered bubble vector b prevents crash-bottom de-risking, maintaining w_equity >= 0.80 at market troughs.").style('font-size: 0.83rem; color: var(--text-secondary);')
-                    ui.label("• Dynamic Equity Exposure: Continuous risk-scaled sizing (w_equity ∈ [0.20, 1.00]) with strict 20% defensive liquidity floor.").style('font-size: 0.83rem; color: var(--text-secondary);')
+                    ui.label("🎯 Unified Multi-Regime Quantitative Architecture").style('font-size: 0.90rem; font-weight: 700; color: var(--text-primary);')
+                    ui.html(arch_html, sanitize=False)
 
                 with ui.column().classes('flex-1 min-w-[280px] p-3 rounded-lg').style('background-color: rgba(76, 175, 80, 0.08); border: 1px solid rgba(76, 175, 80, 0.2);'):
                     ui.label("🔬 Mathematical Rigor & Scale Invariance").style('font-size: 0.90rem; font-weight: 700; color: var(--text-primary);')
-                    ui.label("• Real Data Provenance: Point-in-time ETL pipelines for Shiller (1871-present), FRED GDP, and FINRA margin debt without Gaussian bumps.").style('font-size: 0.83rem; color: var(--text-secondary);')
-                    ui.label("• Continuous Splicing: Backward return compounding eliminates single-day cliff drops (-28.8% SPY, -76.5% XLK).").style('font-size: 0.83rem; color: var(--text-secondary);')
-                    ui.label("• 100% Quality Gate: Every retained analytical methodology meets or exceeds Confidence Score cutoff ≥ 0.87.").style('font-size: 0.83rem; color: var(--text-secondary);')
+                    ui.html(rigor_html, sanitize=False)
+
+            with ui.column().classes('w-full p-3 rounded-lg mt-1').style('background-color: rgba(156, 39, 176, 0.08); border: 1px solid rgba(156, 39, 176, 0.25);'):
+                ui.label("📄 White Paper Executive Summary & Research Library").style('font-size: 0.90rem; font-weight: 700; color: var(--text-primary);')
+                ui.html(wp_html, sanitize=False)
 
 def render_horizon_explanatory_note(state: DashboardState):
     """Render iOS-style card explaining selected horizon's date range, regimes, and native feature fidelity."""
@@ -1126,6 +1219,7 @@ def render_horizon_explanatory_note(state: DashboardState):
 
 def create_app():
     """Create and initialize full NiceGUI application."""
+    register_doc_routes()
     state = DashboardState()
     dark_mode = ui.dark_mode()
 

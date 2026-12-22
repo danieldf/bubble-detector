@@ -403,4 +403,42 @@ def test_verify_wasm_e2e_non_vacuous_kpi_checks():
     assert "_check_cards_freshness" in src
 
 
+def test_executive_summary_mathml_and_publication_links_parity(monkeypatch):
+    """Verify both UIs render native MathML (no raw LaTeX), White Paper summary, all 6 valid doc links, and pack empty."""
+    from bubble_detector.ui.panel_dashboard import (
+        HORIZON_OPTION_1_ID,
+        generate_executive_summary_markdown,
+        generate_explanatory_markdown,
+    )
+
+    pub_paths = (
+        "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.md",
+        "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.pdf",
+        "HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.md",
+        "HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.pdf",
+        "SectorDislocationStudy/SectorDislocation_TechnicalReport.md",
+        "SectorDislocationStudy/SectorDislocation_TechnicalReport.pdf",
+    )
+    for rel_doc in pub_paths:
+        assert (BASE_DIR / rel_doc).exists(), f"Linked publication missing on disk: {rel_doc}"
+
+    for rel, fn_name in (
+        ("bubble_detector/ui/panel_dashboard.py", "def generate_executive_summary_markdown("),
+        ("bubble_detector/ui/dashboard.py", "def render_executive_summary_card("),
+    ):
+        src = (BASE_DIR / rel).read_text(encoding="utf-8")
+        fn_body = src.split(fn_name, 1)[1].split("\ndef ", 1)[0]
+        assert "<math>" in fn_body, f"Missing native MathML <math> in {rel}:{fn_name}"
+        assert "White Paper Executive Summary" in fn_body, f"Missing White Paper Executive Summary in {rel}:{fn_name}"
+        for raw_tex in (r"$\mathbf", "$D_M$", "$L_2$", r"w_{\text{equity}}"):
+            assert raw_tex not in fn_body, f"Raw LaTeX {raw_tex!r} left inside {rel}:{fn_name}"
+        for rel_doc in pub_paths:
+            assert Path(rel_doc).name in src, f"Missing link to {Path(rel_doc).name} in {rel}"
+
+    monkeypatch.setenv("WASM_BUILD_PACKAGING", "1")
+    assert generate_executive_summary_markdown(HORIZON_OPTION_1_ID) == ""
+    assert generate_explanatory_markdown(HORIZON_OPTION_1_ID) == ""
+
+
+
 
