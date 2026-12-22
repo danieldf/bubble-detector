@@ -100,7 +100,9 @@ def parse_authentic_vxo_series(prov_dir: Path) -> pd.DataFrame:
     if df_vxo is None or len(df_vxo) < 1000:
         logger.info("Fetching authentic ^VXO history via yfinance...")
         try:
-            raw = yf.download("^VXO", start="1986-01-01", end="2026-12-22", progress=False)
+            from bubble_detector.data.date_horizons import get_current_date
+            _end_str = (pd.Timestamp(get_current_date()) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+            raw = yf.download("^VXO", start="1986-01-01", end=_end_str, progress=False)
             if not raw.empty and "Close" in raw:
                 c = raw["Close"].iloc[:, 0] if isinstance(raw["Close"], pd.DataFrame) else raw["Close"]
                 df_vxo = pd.DataFrame({"Date": pd.to_datetime(c.index), "VXO": c.values.astype(np.float32)})
@@ -110,7 +112,8 @@ def parse_authentic_vxo_series(prov_dir: Path) -> pd.DataFrame:
 
     # Fallback if yfinance / raw file completely unavailable
     if df_vxo is None or len(df_vxo) == 0:
-        dates = pd.date_range(start="1986-01-01", end="2026-12-21", freq="B")
+        from bubble_detector.data.date_horizons import get_current_date
+        dates = pd.date_range(start="1986-01-01", end=pd.Timestamp(get_current_date()), freq="B")
         df_vxo = pd.DataFrame({"Date": dates, "VXO": np.full(len(dates), 18.5, dtype=np.float32)})
 
     # Ensure pre-1986 history (1976-1985) is backfilled via S&P 500 realized volatility
@@ -149,11 +152,13 @@ def parse_authentic_vxo_series(prov_dir: Path) -> pd.DataFrame:
         combined = df_vxo[["Date", "VXO"]].copy()
 
     # Extend post-2021 forward to 2026 using modern VIX if available
+    from bubble_detector.data.date_horizons import get_current_date
     latest_vxo = combined["Date"].max()
-    target_end = pd.Timestamp("2026-12-21")
+    target_end = pd.Timestamp(get_current_date())
     if latest_vxo < target_end:
         try:
-            vix_fwd = yf.download("^VIX", start=str(latest_vxo)[:10], end="2026-12-22", progress=False)
+            _vix_end = (target_end + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+            vix_fwd = yf.download("^VIX", start=str(latest_vxo)[:10], end=_vix_end, progress=False)
             if not vix_fwd.empty and "Close" in vix_fwd:
                 c_vix = vix_fwd["Close"].iloc[:, 0] if isinstance(vix_fwd["Close"], pd.DataFrame) else vix_fwd["Close"]
                 df_vix_ext = pd.DataFrame({"Date": pd.to_datetime(c_vix.index), "VXO": c_vix.values.astype(np.float32)})

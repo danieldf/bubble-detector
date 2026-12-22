@@ -422,6 +422,13 @@ def test_executive_summary_mathml_and_publication_links_parity(monkeypatch):
     for rel_doc in pub_paths:
         assert (BASE_DIR / rel_doc).exists(), f"Linked publication missing on disk: {rel_doc}"
 
+    rendered_wasm = generate_executive_summary_markdown(HORIZON_OPTION_1_ID)
+    for rel_doc in pub_paths:
+        assert Path(rel_doc).name in rendered_wasm, f"Missing rendered link to {Path(rel_doc).name} in panel_dashboard.py"
+    dash_src = (BASE_DIR / "bubble_detector/ui/dashboard.py").read_text(encoding="utf-8")
+    for rel_doc in pub_paths:
+        assert Path(rel_doc).name in dash_src, f"Missing link to {Path(rel_doc).name} in bubble_detector/ui/dashboard.py"
+
     for rel, fn_name in (
         ("bubble_detector/ui/panel_dashboard.py", "def generate_executive_summary_markdown("),
         ("bubble_detector/ui/dashboard.py", "def render_executive_summary_card("),
@@ -432,12 +439,46 @@ def test_executive_summary_mathml_and_publication_links_parity(monkeypatch):
         assert "White Paper Executive Summary" in fn_body, f"Missing White Paper Executive Summary in {rel}:{fn_name}"
         for raw_tex in (r"$\mathbf", "$D_M$", "$L_2$", r"w_{\text{equity}}"):
             assert raw_tex not in fn_body, f"Raw LaTeX {raw_tex!r} left inside {rel}:{fn_name}"
-        for rel_doc in pub_paths:
-            assert Path(rel_doc).name in src, f"Missing link to {Path(rel_doc).name} in {rel}"
 
     monkeypatch.setenv("WASM_BUILD_PACKAGING", "1")
     assert generate_executive_summary_markdown(HORIZON_OPTION_1_ID) == ""
     assert generate_explanatory_markdown(HORIZON_OPTION_1_ID) == ""
+
+
+def test_kpi_superscript_callouts_parity():
+    """Verify both UIs expose accessible commandfor/popover callouts for all 4 KPI gauges with conditional polyfills."""
+    from bubble_detector.ui_theme import KPI_GAUGE_CALLOUTS
+
+    assert len(KPI_GAUGE_CALLOUTS) == 4
+    assert [c[0] for c in KPI_GAUGE_CALLOUTS] == [1, 2, 3, 4]
+
+    for rel in ("bubble_detector/ui/panel_dashboard.py", "bubble_detector/ui/dashboard.py"):
+        src = (BASE_DIR / rel).read_text(encoding="utf-8")
+        assert 'command="toggle-popover"' in src
+        assert 'command="hide-popover"' in src
+        assert 'popover="auto"' in src
+        assert "popovertarget" not in src, f"Do not combine popovertarget with commandfor in {rel}"
+
+    pw_src = (BASE_DIR / "bubble_detector" / "ui" / "postprocess_wasm.py").read_text(encoding="utf-8")
+    assert "commandForElement" in pw_src and "invokers-polyfill" in pw_src
+    assert "Object.hasOwn(HTMLElement.prototype,'popover')" in pw_src
+
+
+def test_makefile_and_refresh_script_integrity():
+    """Verify top-level Makefile targets and refresh_dataset.py AST syntax & CLI flags."""
+    import ast
+
+    mk_path = BASE_DIR / "Makefile"
+    assert mk_path.exists(), "Top-level Makefile missing"
+    mk_txt = mk_path.read_text(encoding="utf-8")
+    for target in ("dataset:", "dataset-offline:", "provenance:", "studies:", "plots:", "pdfs:", "wasm:", "test:", "e2e:", "verify:"):
+        assert target in mk_txt, f"Makefile missing target {target}"
+
+    script_path = BASE_DIR / "scripts" / "refresh_dataset.py"
+    src = script_path.read_text(encoding="utf-8")
+    ast.parse(src)
+    assert '"--date"' in src and '"--no-refresh"' in src
+
 
 
 

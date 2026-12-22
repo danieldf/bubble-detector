@@ -226,6 +226,8 @@ def _build_runtime_enhancements_js() -> str:
         "window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);"
         "try{new MutationObserver(()=>scheduleLegendReflow(220)).observe(document.body,{childList:true,subtree:true});}catch(_){}"
         "let c=0;const tm=setInterval(()=>{bind();c++;if(c===3)sync();if(c>=16)clearInterval(tm);},500);}"
+        "function _bindPopFocus(){document.addEventListener('click',e=>{const p=e.composedPath?e.composedPath():[];const b=p.find(n=>n&&n.classList&&n.classList.contains('kpi-close'));if(b){const id=b.getAttribute('commandfor');const r=b.getRootNode?b.getRootNode():document;setTimeout(()=>{const t=id&&r.querySelector?r.querySelector('button.kpi-sup[commandfor=\"'+id+'\"]'):null;if(t)t.focus();},0);}},true);}"
+        "_bindPopFocus();"
         "initHashRouting();"
         "if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW registration failed:',e));"
         "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initKeyboardAccessibility);else initKeyboardAccessibility();"
@@ -560,6 +562,7 @@ def postprocess_wasm_content(content: str) -> str:
                 '</div></div>'
                 '<div id="a11y-status-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>'
                 + _build_runtime_enhancements_js()
+                + "<script type=\"module\">if(!('commandForElement' in HTMLButtonElement.prototype))import('https://esm.run/invokers-polyfill');if(!Object.hasOwn(HTMLElement.prototype,'popover'))import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');</script>"
             )
             if "<body" in content:
                 content = re.sub(r"(<body[^>]*>)", r"\1\n" + overlay_and_scripts, content, count=1)

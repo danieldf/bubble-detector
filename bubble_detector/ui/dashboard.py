@@ -73,7 +73,7 @@ from bubble_detector.config import (
     HORIZON_OPTION_2_ID, HORIZON_OPTION_2_LABEL,
     HORIZON_OPTION_3_ID, HORIZON_OPTION_3_LABEL, PROVENANCE_DIR, logger
 )
-from bubble_detector.ui_theme import get_theme_css, LIGHT_THEME, DARK_THEME
+from bubble_detector.ui_theme import get_theme_css, LIGHT_THEME, DARK_THEME, KPI_GAUGE_CALLOUTS
 
 def _prepare_trace(dates: List[Any], values: np.ndarray, target_points: int = 1000) -> tuple:
     """Decimate time series via pure NumPy LTTB downsampling to reduce WebSocket transfer size."""
@@ -1103,6 +1103,45 @@ def register_doc_routes() -> None:
     _DOCS_ROUTES_REGISTERED = True
 
 
+def render_kpi_gauge_row(state: DashboardState, id_prefix: str = "top") -> None:
+    """Render the 4 executive KPI gauges with accessible clickable superscript popovers."""
+    df_k = state.df
+    latest_dm = float(df_k["Mahalanobis_Distance"][-1]) if len(df_k) and "Mahalanobis_Distance" in df_k.columns else 0.0
+    latest_prob = float(df_k["One_Year_Distance_Rank"][-1] * 100.0) if len(df_k) and "One_Year_Distance_Rank" in df_k.columns else (
+        float(df_k["Bubble_Regime_Probability"][-1] * 100.0) if len(df_k) and "Bubble_Regime_Probability" in df_k.columns else 0.0
+    )
+    latest_exp = float(df_k["Dynamic_Equity_Exposure"][-1] * 100.0) if len(df_k) and "Dynamic_Equity_Exposure" in df_k.columns else 100.0
+    top_driver = " ".join(str(df_k["Primary_Anomaly_Driver"][-1]).replace("_", " ").split()) if len(df_k) and "Primary_Anomaly_Driver" in df_k.columns else "N/A"
+    summary = str(df_k["Anomaly_Summary"][-1]) if len(df_k) and "Anomaly_Summary" in df_k.columns else ""
+
+    dm_color = "#32D74B" if latest_dm < 5.0 else ("#FFD60A" if latest_dm < 6.2 else "#FF453A")
+    prob_color = "#32D74B" if latest_prob < 50.0 else ("#FFD60A" if latest_prob < 75.0 else "#FF453A")
+    exp_color = "#FF453A" if latest_exp < 30.0 else ("#FFD60A" if latest_exp < 60.0 else "#32D74B")
+    regime_text = "Extreme Bubble Regime (>75%)" if latest_prob >= 75 else ("Elevated Warning State (50–75%)" if latest_prob >= 50 else "Normal / Low Risk (<50%)")
+
+    cards = [
+        (KPI_GAUGE_CALLOUTS[0], f"{latest_dm:.2f} σ", dm_color, "1.6rem", "Statistical abnormality vs. baseline norm"),
+        (KPI_GAUGE_CALLOUTS[1], f"{latest_prob:.1f}%", prob_color, "1.6rem", regime_text),
+        (KPI_GAUGE_CALLOUTS[2], f"{latest_exp:.1f}%", exp_color, "1.6rem", "De-risking portfolio sizing (min 20% floor)"),
+        (KPI_GAUGE_CALLOUTS[3], top_driver, "var(--text-primary)", "1.2rem", summary),
+    ]
+    with ui.row().classes('w-full gap-4 mb-4 flex-wrap'):
+        for (num, suffix, title, desc), val_str, val_color, val_size, sub in cards:
+            pid = f"{id_prefix}-kpi-pop-{suffix}"
+            lbl_html = (
+                f'<span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">{title}'
+                f'<button type="button" class="kpi-sup" commandfor="{pid}" command="toggle-popover" aria-label="Explain {title}"><sup>{num}</sup></button>'
+                f'<div id="{pid}" popover="auto" class="kpi-pop">'
+                f'<div class="kpi-pop-hdr"><b>{num}. {title}</b>'
+                f'<button type="button" class="kpi-close" commandfor="{pid}" command="hide-popover" aria-label="Close">✕</button></div>'
+                f'<p style="margin:8px 0 0">{desc}</p></div></span>'
+            )
+            with ui.column().classes('p-4 flex-1 min-w-[220px] rounded-xl').style('background-color: var(--bg-card); border: 1px solid var(--border-color);'):
+                ui.html(lbl_html, sanitize=False)
+                ui.label(val_str).style(f'font-size: {val_size}; font-weight: 800; color: {val_color}; overflow-wrap: anywhere;')
+                ui.label(sub).style('font-size: 0.75rem; color: var(--text-secondary);')
+
+
 def render_executive_summary_card(state: DashboardState):
     """Render high-impact Executive Summary card dynamically populated from active horizon data."""
     df_s = state.df
@@ -1220,6 +1259,14 @@ def render_horizon_explanatory_note(state: DashboardState):
 def create_app():
     """Create and initialize full NiceGUI application."""
     register_doc_routes()
+    ui.add_head_html(
+        "<script type=\"module\">"
+        "if(!('commandForElement' in HTMLButtonElement.prototype))import('https://esm.run/invokers-polyfill');"
+        "if(!Object.hasOwn(HTMLElement.prototype,'popover'))import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');"
+        "document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('button.kpi-close'):null;"
+        "if(b){const id=b.getAttribute('commandfor');setTimeout(()=>{const t=id?document.querySelector('button.kpi-sup[commandfor=\"'+id+'\"]'):null;if(t)t.focus();},0);}},true);"
+        "</script>"
+    )
     state = DashboardState()
     dark_mode = ui.dark_mode()
 
@@ -1282,7 +1329,7 @@ def create_app():
         # Top Header Bar with Date Range Selector
         with ui.row().classes('w-full justify-between items-center mb-4 flex-wrap gap-2'):
             with ui.column().classes('gap-0'):
-                ui.label("Market Bubble Detector").style('font-size: 1.8rem; font-weight: 700; color: var(--text-primary);')
+                ui.label("Multidimensional Market Bubble Detector").style('font-size: 1.8rem; font-weight: 700; color: var(--text-primary);')
                 ui.label("Structural Analysis & Crash Detection System • 2026 Macro Environment").style('font-size: 0.95rem; color: var(--text-secondary);')
 
             with ui.row().classes('items-center gap-3'):
@@ -1307,6 +1354,7 @@ def create_app():
         def refresh_dashboard():
             note_container.clear()
             with note_container:
+                render_kpi_gauge_row(state, id_prefix="top")
                 render_executive_summary_card(state)
                 render_horizon_explanatory_note(state)
 
@@ -1355,36 +1403,7 @@ def create_app():
                             ui.plotly(build_sector_health_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')
 
                     with ui.tab_panel(t6):
-                        df_tab = state.df
-                        latest_dm = float(df_tab["Mahalanobis_Distance"][-1]) if "Mahalanobis_Distance" in df_tab.columns else 0.0
-                        latest_prob = float(df_tab["One_Year_Distance_Rank"][-1] * 100.0) if "One_Year_Distance_Rank" in df_tab.columns else (
-                            float(df_tab["Bubble_Regime_Probability"][-1] * 100.0) if "Bubble_Regime_Probability" in df_tab.columns else 0.0
-                        )
-                        latest_exp = float(df_tab["Dynamic_Equity_Exposure"][-1] * 100.0) if "Dynamic_Equity_Exposure" in df_tab.columns else 100.0
-                        top_driver = " ".join(str(df_tab["Primary_Anomaly_Driver"][-1]).replace("_", " ").split()) if "Primary_Anomaly_Driver" in df_tab.columns else "N/A"
-                        summary = str(df_tab["Anomaly_Summary"][-1]) if "Anomaly_Summary" in df_tab.columns else ""
-
-                        with ui.row().classes('w-full gap-4 mb-4 flex-wrap'):
-                            with ui.column().classes('p-4 flex-1 min-w-[220px] rounded-xl').style('background-color: var(--bg-card); border: 1px solid var(--border-color);'):
-                                ui.label("Current Mahalanobis Distance").style('font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);')
-                                ui.label(f"{latest_dm:.2f} σ").style('font-size: 1.6rem; font-weight: 800; color: #D32F2F;')
-                                ui.label("Statistical abnormality vs. baseline norm").style('font-size: 0.75rem; color: var(--text-secondary);')
-
-                            with ui.column().classes('p-4 flex-1 min-w-[220px] rounded-xl').style('background-color: var(--bg-card); border: 1px solid var(--border-color);'):
-                                ui.label("1-Year Distance Rank").style('font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);')
-                                ui.label(f"{latest_prob:.1f}%").style('font-size: 1.6rem; font-weight: 800; color: #FF9800;')
-                                regime_text = "Extreme Bubble Regime (>75%)" if latest_prob >= 75 else ("Elevated Warning State (50-75%)" if latest_prob >= 50 else "Normal / Low Risk (<50%)")
-                                ui.label(regime_text).style('font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);')
-
-                            with ui.column().classes('p-4 flex-1 min-w-[220px] rounded-xl').style('background-color: var(--bg-card); border: 1px solid var(--border-color);'):
-                                ui.label("Dynamic Equity Allocation").style('font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);')
-                                ui.label(f"{latest_exp:.1f}%").style('font-size: 1.6rem; font-weight: 800; color: #00E676;')
-                                ui.label("De-risking portfolio sizing (min 20% floor)").style('font-size: 0.75rem; color: var(--text-secondary);')
-
-                            with ui.column().classes('p-4 flex-1 min-w-[220px] rounded-xl').style('background-color: var(--bg-card); border: 1px solid var(--border-color);'):
-                                ui.label("Primary Anomaly Driver").style('font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);')
-                                ui.label(top_driver).style('font-size: 1.25rem; font-weight: 800; color: var(--text-primary);')
-                                ui.label(summary).style('font-size: 0.75rem; color: var(--text-secondary);')
+                        render_kpi_gauge_row(state, id_prefix="t6")
 
                         with create_ios_card("Macro Mahalanobis Distance & Multi-Dimensional Regime Signals", "Statistical Distance vs. Shiller CAPE, P-CAPE, Buffett Indicator & TDA Geometric Complexity"):
                             ui.plotly(build_mahalanobis_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')

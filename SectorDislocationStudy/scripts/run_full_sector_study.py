@@ -763,7 +763,7 @@ def run_taxonomy_backtest(
 def main() -> None:
     df = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet")
     stocks = pd.read_parquet(DATA_DIR / "single_stocks_1999_2026.parquet")
-    mask_20 = (df.index >= "2006-01-02") & (df.index <= "2026-12-21")
+    mask_20 = (df.index >= "2006-01-02") & (df.index <= df.index.max())
 
     # 1A. Co-Primary Architecture 1: S_6^perp (Optimal 6 Sleeves)
     sleeve6_prices, sleeve6_results, pillar_audit_6 = evaluate_sleeve_suite(

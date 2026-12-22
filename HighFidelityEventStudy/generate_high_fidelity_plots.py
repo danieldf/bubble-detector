@@ -222,11 +222,21 @@ def save_and_verify_4k(fig: plt.Figure, out_path: Path, bg_color: str) -> None:
     print(f"[OK] Saved {out_path.name} ({TARGET_WIDTH}x{TARGET_HEIGHT} px, {out_path.stat().st_size / 1024:.1f} KB)")
 
 
+def _latest_gspc_str() -> str:
+    try:
+        import polars as pl
+        gspc = pl.read_parquet(ROOT_DIR / "data" / "provenance" / "gspc_raw.parquet")
+        return f"{float(gspc['GSPC'][-1]):,.2f}"
+    except Exception:
+        return "N/A"
+
+
 def plot_1_scale_invariant_log_growth(
     dates: List[str],
     spy: np.ndarray,
     fm: Dict[str, Any],
     theme: str,
+    comp_last: float = 0.0,
 ) -> Path:
     """
     Plot 1: Scale-Invariant Log-Growth S&P 500 Trajectory & Dual-Phase Lead/Crash Corridors.
@@ -393,10 +403,13 @@ def plot_1_scale_invariant_log_growth(
             zorder=8,
         )
 
-    # Terminal 2026-12-21 Callout
+    term_lbl = dt_index[-1].strftime("%b %d, %Y")
+    gspc_str = _latest_gspc_str()
+    # Terminal Callout
     tr_wealth_last = 100.0 * float(spy[-1]) / float(spy[0])
+    comp_zone = "Warning ≥70%" if comp_last >= 70.0 else ("Watch 50–70%" if comp_last >= 50.0 else ("Neutral 25–50%" if comp_last >= 25.0 else "Accum. <25%"))
     ax.annotate(
-        f"Current Regime (Dec 21, 2026)\nL_SPY = {log_spy[-1]:.1f} (${tr_wealth_last:.1f} TR | S&P 7,349.16)\nMaster Score I* = 29.2% (Neutral 25–50%)",
+        f"Current Regime ({term_lbl})\nL_SPY = {log_spy[-1]:.1f} (${tr_wealth_last:.1f} TR | S&P {gspc_str})\nMaster Score I* = {comp_last:.1f}% ({comp_zone})",
         xy=(mdates.date2num(dt_index[-1]), log_spy[-1]),
         xytext=(-182, -88),
         textcoords="offset points",
@@ -411,7 +424,7 @@ def plot_1_scale_invariant_log_growth(
     # Executive Summary Insight Box inside Lower-Right Empty Space (strictly inside plot bounds)
     summary_text = (
         "WHY LOG-GROWTH SCALE INVARIANCE MATTERS:\n"
-        f"• Linear charts distort 20-year history: $100 total-return wealth reaches ${tr_wealth_last:.1f} (S&P 500 price 7,349.16) by Dec 21, 2026.\n"
+        f"• Linear charts distort 20-year history: $100 total-return wealth reaches ${tr_wealth_last:.1f} (S&P 500 price {gspc_str}) by {term_lbl}.\n"
         "• Logarithmic scaling L_SPY(t) maps equal % total-return drawdowns (-20%) to identical vertical drops in all eras.\n"
         f"• Every contraction (crimson) is preceded by a 252d-window pre-peak warning corridor (amber, avg. {mean_lead:.1f}d)."
     )
@@ -1224,9 +1237,10 @@ def plot_5_log_growth_vs_master_composite(
         zorder=8,
     )
 
-    # Terminal 2026-12-21 Callout
+    # Terminal Callout
+    term_lbl5 = dt_index[-1].strftime("%b %d, %Y")
     ax.annotate(
-        f"Current Regime (Dec 21, 2026)\nL_SPY = {log_spy[-1]:.1f} (S&P 7,349.16)\nMaster Score I* = {comp_arr[-1]:.1f}% (Neutral 25–50%)",
+        f"Current Regime ({term_lbl5})\nL_SPY = {log_spy[-1]:.1f} (S&P {_latest_gspc_str()})\nMaster Score I* = {comp_arr[-1]:.1f}% (Neutral 25–50%)",
         xy=(mdates.date2num(dt_index[-1]), log_spy[-1]),
         xytext=(-182, -88),
         textcoords="offset points",
@@ -1557,10 +1571,11 @@ def plot_6_multi_threshold_corridors_75_80_85(
             zorder=8,
         )
 
-    # Terminal 2026-12-21 Callout
+    # Terminal Callout
+    term_lbl6 = dt_index[-1].strftime("%b %d, %Y")
     tr_wealth_last = 100.0 * float(spy_arr[-1]) / float(spy_arr[0])
     ax.annotate(
-        f"Current Regime (Dec 21, 2026)\nL_SPY = {log_spy[-1]:.1f} (${tr_wealth_last:.1f} TR | S&P 7,349.16)\nMaster Score I* = {comp_arr[-1]:.1f}% (<75% Slice)",
+        f"Current Regime ({term_lbl6})\nL_SPY = {log_spy[-1]:.1f} (${tr_wealth_last:.1f} TR | S&P {_latest_gspc_str()})\nMaster Score I* = {comp_arr[-1]:.1f}% (<75% Slice)",
         xy=(mdates.date2num(dt_index[-1]), log_spy[-1]),
         xytext=(-182, -88),
         textcoords="offset points",
@@ -1629,7 +1644,7 @@ def main() -> None:
     )
 
     for theme in ("white", "black"):
-        plot_1_scale_invariant_log_growth(dates, spy, fm, theme)
+        plot_1_scale_invariant_log_growth(dates, spy, fm, theme, comp_last=float(comp[-1]))
         plot_2_popperian_regime_separation(fm, theme)
         plot_3_homotopic_phase_time(fm, theme)
         plot_4_dislocation_capital(fm, theme)

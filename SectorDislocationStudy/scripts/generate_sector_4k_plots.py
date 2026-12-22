@@ -97,6 +97,16 @@ def get_palette(theme: str) -> dict[str, str]:
     }
 
 
+def _get_sector_horizon_label() -> str:
+    try:
+        panel = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet")
+        end_s = panel.index.max().strftime("%Y-%m-%d")
+        n_20 = int((panel.index >= "2006-01-02").sum())
+        return f"2006-01-02 – {end_s} (N = {n_20:,})"
+    except Exception:
+        return "2006-01-02 – present"
+
+
 def add_header_footer(fig: plt.Figure, pal: dict[str, str], title: str, subtitle: str, footer: str) -> None:
     fig.patch.set_facecolor(pal["bg"])
     fig.text(0.035, 0.969, title, fontsize=11.5, fontweight="bold", color=pal["text"], ha="left", va="top")
@@ -108,7 +118,7 @@ def add_header_footer(fig: plt.Figure, pal: dict[str, str], title: str, subtitle
         bbox=dict(boxstyle="round,pad=0.32", facecolor=pal["badge_bg"], edgecolor=pal["border"], lw=0.8),
     )
     fig.text(0.035, 0.013, footer, fontsize=7.4, color=pal["sub"], ha="left", va="bottom", style="italic")
-    fig.text(0.965, 0.013, "4K HUXGA (6400 × 4800, 4:3)  •  Horizon: 2006-01-02 – 2026-12-21 (N = 5,471)",
+    fig.text(0.965, 0.013, f"4K HUXGA (6400 × 4800, 4:3)  •  Horizon: {_get_sector_horizon_label()}",
              fontsize=7.6, fontweight="bold", color=pal["sub"], ha="right", va="bottom")
 
 
@@ -194,7 +204,7 @@ def plot_01_taxonomy_pareto(art: dict, df_m: pd.DataFrame, theme: str) -> None:
     ax2 = fig.add_subplot(gs[0, 1])
     style_ax(ax2, pal)
     gics_11 = ["XLK", "XLC", "XLY", "XLI", "XLB", "XLF", "XLE", "XLV", "XLP", "XLU", "XLRE"]
-    mask20 = (df_m.index >= "2006-01-02") & (df_m.index <= "2026-12-21")
+    mask20 = (df_m.index >= "2006-01-02") & (df_m.index <= df_m.index.max())
     rets11 = pd.DataFrame({c: np.log(df_m[c] / df_m[c].shift(1)).fillna(0.0) for c in gics_11}).loc[mask20]
     corr11 = rets11.corr().to_numpy()
     im = ax2.imshow(corr11, cmap="RdYlBu_r", vmin=0.25, vmax=1.0, aspect="auto")
@@ -514,8 +524,8 @@ def plot_04_etf_vs_single_stocks(art: dict, theme: str) -> None:
 
     ax3 = fig.add_subplot(gs[1, 0])
     style_ax(ax3, pal)
-    stocks_df = pd.read_parquet(DATA_DIR / "single_stocks_1999_2026.parquet").loc["2006-01-02":"2026-12-21"].ffill().bfill()
-    df_m = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet").loc["2006-01-02":"2026-12-21"]
+    stocks_df = pd.read_parquet(DATA_DIR / "single_stocks_1999_2026.parquet").loc["2006-01-02":].ffill().bfill()
+    df_m = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet").loc["2006-01-02":]
     for tkr, col, lbl, lw in [
         ("XLF", pal["emerald"], "XLF Financials Sector ETF (Full Secular Recovery to New Highs)", 2.3),
         ("JPM", pal["blue"], "JPM (Survivor Winner)", 1.5),
@@ -693,7 +703,7 @@ def plot_06_8pillar_coalition_anatomy(df_ts: pd.DataFrame, art: dict, theme: str
     # Bottom 3 Archetype Panels: (B) XLK 2019–2026, (C) XLE 2013–2024, (D) XLF 2006–2012
     archetypes = [
         (
-            0, "XLK", "2019-01-01", "2026-12-21",
+            0, "XLK", "2019-01-01", df_m.index.max().strftime("%Y-%m-%d"),
             "B. Tech Archetype (XLK, 2019–2026):\nBSADF + ^VXN Skew + Narrow Breadth (P7)",
             [("P2+P3 Explosiveness", ["Upos_XLK_P2", "Upos_XLK_P3"], pal["crimson"]),
              ("P7 Breadth Crowding", ["Upos_XLK_P7"], pal["purple"]),

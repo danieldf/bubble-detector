@@ -261,4 +261,109 @@ def get_theme_css(theme_mode: str = "light") -> str:
         letter-spacing: 0.01em !important;
         text-transform: none !important;
     }}
+
+    /* Accessible Superscript KPI Callout Triggers & Native Popovers */
+    .kpi-sup {{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 5px;
+        padding: 0 5px;
+        min-width: 17px;
+        height: 17px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1;
+        vertical-align: super;
+        color: #38BDF8;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid rgba(56, 189, 248, 0.55);
+        border-radius: 999px;
+        cursor: pointer;
+    }}
+    .kpi-sup:hover {{
+        background: rgba(56, 189, 248, 0.30);
+    }}
+    .kpi-sup:focus-visible, .kpi-close:focus-visible {{
+        outline: 2px solid #38BDF8;
+        outline-offset: 2px;
+    }}
+    .kpi-pop {{
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        max-width: 440px;
+        width: calc(100vw - 32px);
+        height: fit-content;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid #38BDF8;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+        font-size: 0.88rem;
+        line-height: 1.5;
+        text-align: left;
+        white-space: normal;
+    }}
+    .kpi-pop::backdrop {{
+        background: rgba(2, 6, 23, 0.45);
+    }}
+    .kpi-pop:is(:popover-open, .\\:popover-open) {{
+        display: block;
+    }}
+    @supports not selector(:popover-open) {{
+        [popover]:not(.\\:popover-open) {{
+            display: none;
+        }}
+    }}
+    .kpi-pop-hdr {{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.96rem;
+        color: var(--text-primary);
+    }}
+    .kpi-close {{
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 0.82rem;
+        cursor: pointer;
+    }}
+    .kpi-close:hover {{
+        color: var(--text-primary);
+        border-color: #38BDF8;
+    }}
     """
+
+
+KPI_GAUGE_CALLOUTS = (
+    (
+        1,
+        "dm",
+        "Mahalanobis Distance (DM)",
+        "Multivariate deviation (σ) of today's 15-factor market state from its historical baseline after removing collinearity via ridge-regularized covariance. Readings ≥ 5.0σ flag unusual regimes; direction (bubble vs. trough) is resolved by the signed projection.",
+    ),
+    (
+        2,
+        "rank",
+        "1-Year Distance Rank",
+        "Causal trailing 252-day percentile rank (0%–100%) of today's Mahalanobis distance. Below 50% is normal, 50%–75% signals rising regime stress, and above 75% sits in the upper tail of the past year's structural abnormality.",
+    ),
+    (
+        3,
+        "alloc",
+        "Dynamic Equity Allocation",
+        "Risk-scaled equity weight (20%–100%) driven by the directional Signed Mahalanobis projection. Scales toward a 20% defensive floor in speculative bubbles while keeping ≥ 80% exposure at liquidation troughs to avoid selling bottoms.",
+    ),
+    (
+        4,
+        "driver",
+        "Primary Anomaly Driver",
+        "The single orthogonalized market pillar contributing the largest marginal share to today's Mahalanobis distance. Shows whether tension is led by valuations, margin leverage, options skew, cross-asset volatility, or topological herding.",
+    ),
+)

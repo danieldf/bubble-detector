@@ -1559,6 +1559,9 @@ def generate_executive_summary_markdown(horizon_id: str) -> str:
     zone = "Warning" if comp >= 70.0 else ("Watch" if comp >= 50.0 else ("Neutral" if comp >= 25.0 else "Accumulation"))
     n_reg = meta["regimes_count"]
     b = _REPO_BLOB
+    h = "HighFidelityEventStudy/HighFidelityEventStudy_"
+    s = "SectorDislocationStudy/SectorDislocation_TechnicalReport"
+    _a = lambda p, t: f'<a href="{b}/{p}" target="_blank" rel="noopener noreferrer">{t}</a>'
     return (
         f"### {ICON_BUILDING} Executive Summary: Macro Landscape & Multidimensional Framework\n\n"
         f"As of **{as_of}**, `SPY` closed at **${spy:,.2f}** (Shiller CAPE **{cape:.2f}**, Buffett Indicator **{buff:.1f}%** of GDP), "
@@ -1576,9 +1579,9 @@ def generate_executive_summary_markdown(horizon_id: str) -> str:
         'Authored by **Daniel D Ferrante, PhD** (`CC-BY-NC-ND 4.0`). Solves **sequence-of-returns risk** and **crash-bottom liquidation** via a 13-pillar orthogonal basis (<math><msubsup><mi>ℬ</mi><mn>13</mn><mo>⊥</mo></msubsup></math>) synthesized into five complementary summary engines governed by the Master Composite (<math><msubsup><mi>ℐ</mi><mi>t</mi><mo>*</mo></msubsup></math>) and directional Crash-Liquidation Damper (<math><msub><mi>Λ</mi><mtext>Crash</mtext></msub></math>).\n'
         "- **20-Year Out-of-Sample Scorecard (`2006–2026` + `1987–2002` Validation)**: **100% (`12 / 12`)** dislocation sensitivity, **14.71%** full-cycle duty cycle (**85.29%** quiet), **225.2-day** (~11-month) mean advance lead runway, **93.2%** peak-to-trough separation (`< 25%` trough reset across `8 / 8` bottoms), and **75.8%** mean drawdown reduction (`+18.85%` saved; **73.6%** under authentic FRED `DTB3`) at **18.9%/yr** turnover (`w_def`), while `w_tac` captures **91.2%** of `SPY` calendar CAGR (`9.86%` vs `10.81%`) with `> 10 pp` lower MaxDD.\n"
         '- **Cross-Sectional Sector Extension**: Hierarchical two-tier sector dislocation engines across co-primary **6-Sleeve** (<math><msubsup><mi>𝒮</mi><mn>6</mn><mo>⊥</mo></msubsup></math>) and **7-Sleeve** (<math><mi>T</mi><mn>5</mn></math>) ETF taxonomies (`12 / 12` sector crises captured; `M4` Fiduciary Cash Shield `0.68` Sharpe / `-19.66%` MaxDD vs `SPY` `0.53` / `-55.19%`).\n'
-        f'- **Institutional White Paper** (*Asymmetric Systemic-Risk Intelligence & Capital Preservation*): <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
-        f'- **High-Fidelity Event Study — Executive Report** (*20-Year 8-Dislocation Audit & Appendices A–B*): <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
-        f'- **Sector Dislocation Study — Technical Report** (*Co-Primary 6-Sleeve & 7-Sleeve Cross-Sectional Study*): <a href="{b}/SectorDislocationStudy/SectorDislocation_TechnicalReport.md" target="_blank" rel="noopener noreferrer">Markdown</a> | <a href="{b}/SectorDislocationStudy/SectorDislocation_TechnicalReport.pdf" target="_blank" rel="noopener noreferrer">PDF</a>\n'
+        f'- **Institutional White Paper** (*Asymmetric Systemic-Risk Intelligence & Capital Preservation*): {_a(h+"WhitePaper.md","Markdown")} | {_a(h+"WhitePaper.pdf","PDF")}\n'
+        f'- **High-Fidelity Event Study — Executive Report** (*20-Year 8-Dislocation Audit & Appendices A–B*): {_a(h+"Executive_Report.md","Markdown")} | {_a(h+"Executive_Report.pdf","PDF")}\n'
+        f'- **Sector Dislocation Study — Technical Report** (*Co-Primary 6-Sleeve & 7-Sleeve Cross-Sectional Study*): {_a(s+".md","Markdown")} | {_a(s+".pdf","PDF")}\n'
     )
 
 
@@ -1600,41 +1603,84 @@ _init_prob = float(_init_data["One_Year_Distance_Rank"][-1] * 100.0) if "One_Yea
 _init_exposure = float(_init_data["Dynamic_Equity_Exposure"][-1] * 100.0)
 _init_driver = _format_driver_label(_init_data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
 
+_KPI_CALLOUTS = (
+    (1, "Mahalanobis Distance (DM)", "15-factor deviation (σ) from historical norm via ridge-regularized covariance. ≥5.0σ flags unusual regimes; signed projection separates bubbles from troughs."),
+    (2, "1-Year Distance Rank", "Trailing 252d percentile (0%–100%) of DM. <50% normal, 50%–75% rising stress, >75% upper-tail past-year abnormality."),
+    (3, "Dynamic Equity Allocation", "Risk-scaled equity weight (20%–100%) from Signed DM: trims toward 20% floor in bubbles, keeps ≥80% at crash troughs."),
+    (4, "Primary Anomaly Driver", "Orthogonalized pillar contributing the largest share to DM (valuations, leverage, skew, volatility, or TDA herding)."),
+)
+_KPI_POP_CSS = (
+    ".kpi-sup{margin-left:4px;padding:0 5px;font:700 8.5pt/1.2 sans-serif;vertical-align:super;color:#38BDF8;"
+    "background:#38bdf829;border:1px solid #38bdf88c;border-radius:99px;cursor:pointer}"
+    ".kpi-sup:hover{background:#38bdf84d}"
+    ".kpi-sup:focus-visible,.kpi-close:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}"
+    ".kpi-pop{position:fixed;inset:0;margin:auto;max-width:420px;width:calc(100vw - 32px);height:fit-content;padding:14px 16px;"
+    "border-radius:12px;border:1px solid #38BDF8;background:#0F172A;color:#F1F5F9;box-shadow:0 18px 48px #000a;"
+    "font:10pt/1.45 sans-serif;text-align:left;white-space:normal}"
+    ".kpi-pop p{margin:8px 0 0}.kpi-pop::backdrop{background:#02061773}"
+    ".kpi-pop:is(:popover-open,.\\:popover-open){display:block}"
+    "@supports not selector(:popover-open){[popover]:not(.\\:popover-open){display:none}}"
+    ".kpi-pop-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}"
+    ".kpi-close{background:none;color:#94A3B8;border:1px solid #475569;border-radius:6px;padding:1px 7px;cursor:pointer}"
+)
+
+
+def _kpi_label(idx: int) -> str:
+    if os.environ.get("WASM_BUILD_PACKAGING") == "1":
+        return ""
+    n, title, desc = _KPI_CALLOUTS[idx]
+    pid = f"kpi-pop-{n}"
+    return (
+        f'{title}<button type="button" class="kpi-sup" commandfor="{pid}" command="toggle-popover" aria-label="Explain {title}"><sup>{n}</sup></button>'
+        f'<div id="{pid}" popover="auto" class="kpi-pop">'
+        f'<div class="kpi-pop-hdr"><b>{n}. {title}</b>'
+        f'<button type="button" class="kpi-close" commandfor="{pid}" command="hide-popover" aria-label="Close">✕</button></div>'
+        f'<p>{desc}</p></div>'
+    )
+
+
+def _kpi_ss(extra: str = "") -> List[str]:
+    if os.environ.get("WASM_BUILD_PACKAGING") == "1":
+        return []
+    return [extra + _KPI_POP_CSS] if extra else [_KPI_POP_CSS]
+
+
 _KPI_NUM_KW = dict(
     font_size="24pt",
     title_size="11pt",
     sizing_mode="stretch_width",
     styles={"min-width": "0", "flex": "1 1 180px"},
+    stylesheets=_kpi_ss(),
 )
 metric_dm = pn.indicators.Number(
-    label="Mahalanobis Distance (DM)",
+    label=_kpi_label(0),
     value=_init_dm,
     format="{value:.2f} σ",
     colors=[(5.0, "#32D74B"), (6.2, "#FFD60A"), (12.0, "#FF453A")],
     **_KPI_NUM_KW,
 )
 metric_prob = pn.indicators.Number(
-    label="1-Year Distance Rank",
+    label=_kpi_label(1),
     value=_init_prob,
     format="{value:.1f}%",
     colors=[(50.0, "#32D74B"), (75.0, "#FFD60A"), (100.0, "#FF453A")],
     **_KPI_NUM_KW,
 )
 metric_exposure = pn.indicators.Number(
-    label="Dynamic Equity Allocation",
+    label=_kpi_label(2),
     value=_init_exposure,
     format="{value:.1f}%",
     colors=[(30.0, "#FF453A"), (60.0, "#FFD60A"), (100.0, "#32D74B")],
     **_KPI_NUM_KW,
 )
 metric_driver = pn.indicators.String(
-    label="Primary Anomaly Driver",
+    label=_kpi_label(3),
     value=_init_driver,
     font_size="15pt",
     title_size="11pt",
     sizing_mode="stretch_width",
     styles={"min-width": "0", "flex": "1.25 1 220px"},
-    stylesheets=[":host div { overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; }"],
+    stylesheets=_kpi_ss(":host div { overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; }"),
 )
 
 red_fallback_banner = pn.pane.Alert(

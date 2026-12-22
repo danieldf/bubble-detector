@@ -334,7 +334,9 @@ def _check_kpi_overflow(page) -> dict:
             }
 
             const drvBox = cardBoxes.find(b => b.label === 'Primary Anomaly Driver');
-            const driverValue = drvBox ? drvBox.text.replace('Primary Anomaly Driver', '').replace(/\\s+/g, ' ').trim() : '';
+            const driverValue = drvBox
+                ? drvBox.text.replace('Primary Anomaly Driver', '').replace(/^\\s*[1-4]\\s*/, '').replace(/\\s+/g, ' ').trim()
+                : '';
             const driverClean = Boolean(driverValue.length > 0 && driverValue !== 'N/A' && !driverValue.includes('_'));
 
             return {
@@ -343,6 +345,64 @@ def _check_kpi_overflow(page) -> dict:
                 singleRow,
                 driverValue,
                 driverClean,
+                issues,
+            };
+        }"""
+    )
+
+
+def _check_kpi_callouts(page) -> dict:
+    """Verify all 4 KPI superscript trigger buttons open and close their native popovers cleanly."""
+    return page.evaluate(
+        """() => {
+            function isHidden(el) {
+                if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+                if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.hidden) return true;
+                const st = window.getComputedStyle(el);
+                return Boolean(st && (st.display === 'none' || st.visibility === 'hidden'));
+            }
+            const triggers = [];
+            (function walk(root) {
+                if (!root) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (isHidden(root)) return;
+                    if (root.matches && root.matches('button.kpi-sup')) triggers.push(root);
+                    if (root.shadowRoot) walk(root.shadowRoot);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walk(ch);
+                }
+            })(document.body);
+            const issues = [];
+            const tested = [];
+            for (const btn of triggers) {
+                const pid = btn.getAttribute('commandfor');
+                const root = btn.getRootNode ? btn.getRootNode() : document;
+                const pop = pid && root.querySelector ? root.querySelector('#' + pid) : null;
+                if (!pop) {
+                    issues.push(`Missing popover #${pid} in trigger root`);
+                    continue;
+                }
+                btn.click();
+                const opened = pop.matches(':popover-open');
+                const r = pop.getBoundingClientRect();
+                const textOk = ((pop.textContent || '').trim().length >= 40);
+                if (!opened) issues.push(`#${pid} failed to open via commandfor`);
+                if (r.width < 200 || r.height < 60) issues.push(`#${pid} collapsed box: ${r.width.toFixed(1)}x${r.height.toFixed(1)}`);
+                if (!textOk) issues.push(`#${pid} explanation text too short`);
+                const closeBtn = pop.querySelector('button.kpi-close');
+                if (!closeBtn) {
+                    issues.push(`#${pid} missing close button`);
+                } else {
+                    closeBtn.click();
+                    if (pop.matches(':popover-open')) issues.push(`#${pid} failed to close via hide-popover`);
+                }
+                tested.push(pid);
+            }
+            return {
+                ok: tested.length === 4 && issues.length === 0,
+                count: tested.length,
+                tested,
                 issues,
             };
         }"""
@@ -673,6 +733,14 @@ def run_e2e(url: str, timeout_s: int = 180, expect_date: str = "") -> int:
             f"singleRow={kpi_res['singleRow']}, driver='{kpi_res['driverValue']}', driverClean={kpi_res['driverClean']})",
             flush=True,
         )
+
+        # Verify all 4 KPI superscript popovers toggle open and close cleanly
+        pop_res = _check_kpi_callouts(page)
+        if not pop_res["ok"]:
+            print(f"[E2E FAIL] KPI superscript callouts gate failed: {pop_res}", file=sys.stderr, flush=True)
+            browser.close()
+            return 1
+        print(f"[E2E] KPI callouts OK (opened & closed {pop_res['count']}/4 popovers: {pop_res['tested']})", flush=True)
 
         # Freshness & zero-stale-string audit on Executive Summary and Horizon Specifications cards
         if expect_date:

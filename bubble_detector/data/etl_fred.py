@@ -61,6 +61,7 @@ import pandas as pd
 import polars as pl
 
 from bubble_detector.config import PROVENANCE_DIR, logger
+from bubble_detector.data.date_horizons import get_current_date
 
 FRED_PARQUET = PROVENANCE_DIR / "fred_macro.parquet"
 FRED_GDP_CSV = PROVENANCE_DIR / "fred_gdp.csv"
@@ -356,7 +357,7 @@ class FredETL:
         # Construct continuous daily grid spanning from 1959 to max(end_date, latest available)
         # to ensure 252-day YoY shifts and 60-day SMAs have zero warm-up NaNs in the requested window.
         grid_start = min(pd.Timestamp("1959-02-01"), pd.Timestamp(start_date))
-        grid_end = max(pd.Timestamp("2026-12-21"), pd.Timestamp(end_date))
+        grid_end = max(pd.Timestamp(get_current_date()), pd.Timestamp(end_date))
         full_dates = pd.date_range(start=grid_start, end=grid_end, freq="B")
         full_dates = full_dates.union(pd.DatetimeIndex([pd.Timestamp(start_date), pd.Timestamp(end_date)]))
         full_df = pd.DataFrame({"Date": full_dates})
