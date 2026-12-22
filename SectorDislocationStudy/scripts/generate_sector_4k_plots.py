@@ -108,7 +108,7 @@ def add_header_footer(fig: plt.Figure, pal: dict[str, str], title: str, subtitle
         bbox=dict(boxstyle="round,pad=0.32", facecolor=pal["badge_bg"], edgecolor=pal["border"], lw=0.8),
     )
     fig.text(0.035, 0.013, footer, fontsize=7.4, color=pal["sub"], ha="left", va="bottom", style="italic")
-    fig.text(0.965, 0.013, "4K HUXGA (6400 × 4800, 4:3)  •  Horizon: 2006-01-02 – 2026-11-23 (N = 5,451)",
+    fig.text(0.965, 0.013, "4K HUXGA (6400 × 4800, 4:3)  •  Horizon: 2006-01-02 – 2026-12-21 (N = 5,471)",
              fontsize=7.6, fontweight="bold", color=pal["sub"], ha="right", va="bottom")
 
 
@@ -148,7 +148,7 @@ def plot_01_taxonomy_pareto(art: dict, df_m: pd.DataFrame, theme: str) -> None:
         fig, pal,
         "Figure 1: Cross-Sectional Sleeve Dimensionality & Co-Primary Basis Audit (S_6^⊥ 6-Sleeve vs. T5 7-Sleeve)",
         "Empirical Proof Under the Mandatory >= 0.87 Gate: Why Both S_6^⊥ (K = 6 Parsimony Core) and T5 (K = 7 Granular Factor) Pass Co-Optimally",
-        "Authentic GICS-11 Select Sector SPDR ETFs & SPY (1999–2026 causal warm-up; 2006–2026 out-of-sample audit, N = 5,451).",
+        "Authentic GICS-11 Select Sector SPDR ETFs & SPY (1999–2026 causal warm-up; 2006–2026 out-of-sample audit, N = 5,471).",
     )
 
     ax1 = fig.add_subplot(gs[0, 0])
@@ -194,7 +194,7 @@ def plot_01_taxonomy_pareto(art: dict, df_m: pd.DataFrame, theme: str) -> None:
     ax2 = fig.add_subplot(gs[0, 1])
     style_ax(ax2, pal)
     gics_11 = ["XLK", "XLC", "XLY", "XLI", "XLB", "XLF", "XLE", "XLV", "XLP", "XLU", "XLRE"]
-    mask20 = (df_m.index >= "2006-01-02") & (df_m.index <= "2026-11-23")
+    mask20 = (df_m.index >= "2006-01-02") & (df_m.index <= "2026-12-21")
     rets11 = pd.DataFrame({c: np.log(df_m[c] / df_m[c].shift(1)).fillna(0.0) for c in gics_11}).loc[mask20]
     corr11 = rets11.corr().to_numpy()
     im = ax2.imshow(corr11, cmap="RdYlBu_r", vmin=0.25, vmax=1.0, aspect="auto")
@@ -514,8 +514,8 @@ def plot_04_etf_vs_single_stocks(art: dict, theme: str) -> None:
 
     ax3 = fig.add_subplot(gs[1, 0])
     style_ax(ax3, pal)
-    stocks_df = pd.read_parquet(DATA_DIR / "single_stocks_1999_2026.parquet").loc["2006-01-02":"2026-11-23"].ffill().bfill()
-    df_m = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet").loc["2006-01-02":"2026-11-23"]
+    stocks_df = pd.read_parquet(DATA_DIR / "single_stocks_1999_2026.parquet").loc["2006-01-02":"2026-12-21"].ffill().bfill()
+    df_m = pd.read_parquet(DATA_DIR / "sector_master_panel_1999_2026.parquet").loc["2006-01-02":"2026-12-21"]
     for tkr, col, lbl, lw in [
         ("XLF", pal["emerald"], "XLF Financials Sector ETF (Full Secular Recovery to New Highs)", 2.3),
         ("JPM", pal["blue"], "JPM (Survivor Winner)", 1.5),
@@ -693,7 +693,7 @@ def plot_06_8pillar_coalition_anatomy(df_ts: pd.DataFrame, art: dict, theme: str
     # Bottom 3 Archetype Panels: (B) XLK 2019–2026, (C) XLE 2013–2024, (D) XLF 2006–2012
     archetypes = [
         (
-            0, "XLK", "2019-01-01", "2026-11-23",
+            0, "XLK", "2019-01-01", "2026-12-21",
             "B. Tech Archetype (XLK, 2019–2026):\nBSADF + ^VXN Skew + Narrow Breadth (P7)",
             [("P2+P3 Explosiveness", ["Upos_XLK_P2", "Upos_XLK_P3"], pal["crimson"]),
              ("P7 Breadth Crowding", ["Upos_XLK_P7"], pal["purple"]),
@@ -916,9 +916,9 @@ def plot_08_6sleeve_vs_7sleeve_xly(df_ts: pd.DataFrame, art: dict, theme: str) -
     ax1.axhline(25.0, color=pal["emerald"], lw=1.5, ls=":", label="Contrarian Trough Floor (25.0%)")
     ax1.fill_between(dates, env_t5_tech, env_t5_xly, color=pal["purple"], alpha=0.14,
                      label="Compute (XLK/XLC) vs. Consumer (XLY) Regime Divergence Spread")
-    ax1.plot(dates, env_t5_tech, color=pal["blue"], lw=2.3, label=f"T5-S1: Secular Compute & Digital (XLK/XLC, 26% Base | Live Nov 23 = {live_t5_tech:.1f}%)")
-    ax1.plot(dates, env_t5_xly, color=pal["crimson"], lw=2.1, label=f"T5-S2: Household Consumer Discretionary (XLY Solo, 10% Base | Live Nov 23 = {live_t5_xly:.1f}%)")
-    ax1.plot(dates, env_s6, color=pal["emerald"], ls="--", lw=1.8, alpha=0.90, label=f"S_6^⊥-S1: Merged Growth Sleeve (XLK/XLC/XLY, 36% Base | Live Nov 23 = {live_s6:.1f}%)")
+    ax1.plot(dates, env_t5_tech, color=pal["blue"], lw=2.3, label=f"T5-S1: Secular Compute & Digital (XLK/XLC, 26% Base | Live Dec 21 = {live_t5_tech:.1f}%)")
+    ax1.plot(dates, env_t5_xly, color=pal["crimson"], lw=2.1, label=f"T5-S2: Household Consumer Discretionary (XLY Solo, 10% Base | Live Dec 21 = {live_t5_xly:.1f}%)")
+    ax1.plot(dates, env_s6, color=pal["emerald"], ls="--", lw=1.8, alpha=0.90, label=f"S_6^⊥-S1: Merged Growth Sleeve (XLK/XLC/XLY, 36% Base | Live Dec 21 = {live_s6:.1f}%)")
 
     # Key structural annotations
     i_21 = dates.get_indexer([pd.Timestamp("2021-11-19")], method="nearest")[0]
@@ -938,7 +938,7 @@ def plot_08_6sleeve_vs_7sleeve_xly(df_ts: pd.DataFrame, art: dict, theme: str) -
         arrowprops=dict(arrowstyle="->", color=pal["amber"], lw=1.4),
     )
     ax1.annotate(
-        f"Nov 23, 2026 Live Split:\nCompute = {live_t5_tech:.1f}% (Damper Reset)\nConsumer XLY = {live_t5_xly:.1f}% (Alert ≥70%!)",
+        f"Dec 21, 2026 Live Split:\nCompute = {live_t5_tech:.1f}% (Low <25%)\nConsumer XLY = {live_t5_xly:.1f}% (Neutral 25–50%)",
         xy=(dates[-1], env_t5_tech[-1]), xytext=(pd.Timestamp("2022-07-01"), 9.5),
         fontsize=7.5, fontweight="bold", color=pal["text"],
         bbox=dict(boxstyle="round,pad=0.28", facecolor=pal["card_blue"], edgecolor=pal["blue"], lw=1.0),

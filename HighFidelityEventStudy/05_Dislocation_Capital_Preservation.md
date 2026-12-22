@@ -1,6 +1,6 @@
 # Section 5: Institutional Capital Preservation & Early-Warning Lead Cushion Profile
 
-> **Section Summary:** *Translating our Master Composite signals into a disciplined, cost-inclusive (`15 bps`, 1-day execution lag) defensive allocation cuts average dislocation drawdowns by `75.8%`—reducing the mean S&P 500 loss from `-24.9%` to `-6.0%` (`+18.8%` capital saved per event)—while providing a `225.2`-day (`89.4%` of a trading year) average advance warning cushion.*
+> **Section Summary:** *Translating our Master Composite signals into a disciplined, cost-inclusive (`15 bps`, 1-day execution lag) defensive allocation cuts average dislocation drawdowns by `75.8%`—reducing the mean S&P 500 loss from `-24.9%` to `-6.0%` (`+18.8%` capital saved per event)—while providing a `225.1`-day (`89.3%` of a trading year) average advance warning cushion.*
 
 ---
 
@@ -10,7 +10,7 @@ For an investment committee, endowment, pension fund, or family office, the ulti
 1. **How much drawdown capital does the indicator actually save during major market dislocations?** When factoring in realistic institutional trading friction (`15 bps` turnover cost) and defensive cash yields (`4.0%` annualized), how effectively does scaling equity exposure via the Master Composite Summary Index protect the portfolio compared to an unhedged S&P 500 benchmark?
 2. **How much advance lead time does the committee have to act?** Institutional portfolios cannot pivot billions of dollars overnight without incurring severe market-impact slippage. They require months—not hours—of advance warning before a liquidity freeze begins.
 
-**Executive View IV** directly answers both questions across all eight dislocations (`D1`–`D8`) from 2006 through November 2026 by contrasting the **Realized Unhedged S&P 500 Dislocation Drawdown (`|DD_SPY|`)** against the **Composite-Hedged Defensive Portfolio Drawdown (`|DD_Def|`)**, quantifying the **Net Dislocation Capital Saved (`ΔDD_saved = |DD_SPY| - |DD_Def|`)**, and plotting the **Early-Warning Lead Cushion** both as a percentage of a standard `252`-day trading year and in exact trading days.
+**Executive View IV** directly answers both questions across all eight dislocations (`D1`–`D8`) from 2006 through December 2026 by contrasting the **Realized Unhedged S&P 500 Dislocation Drawdown (`|DD_SPY|`)** against the **Composite-Hedged Defensive Portfolio Drawdown (`|DD_Def|`)**, quantifying the **Net Dislocation Capital Saved (`ΔDD_saved = |DD_SPY| - |DD_Def|`)**, and plotting the **Early-Warning Lead Cushion** both as a percentage of a standard `252`-day trading year and in exact trading days.
 
 ---
 
@@ -41,6 +41,6 @@ For an investment committee, endowment, pension fund, or family office, the ulti
      - **`D5 (2018 Q4 Fed QT & Trade-War Shock)`:** Unhedged loss of `19.3%` cut to `5.5%` → **`+13.8%` capital saved**.
      - **`D2 (2010 Euro/Flash)` & `D4 (2015–16 China/Energy)`:** **`+12.3%`** and **`+9.0%`** capital saved, respectively.
 
-3. **Institutional Execution Runway (`225.2`-Day / `89.4%` Mean Early-Warning Lead Cushion):**
-   - **Early-Warning Lead Cushion (Dotted Amber Triangle Line at Top):** Demonstrates that the Master Composite Summary Index crosses the `70.0%` warning threshold between **125 trading days (`49.6%` of a trading year in `D3`)** and **252 trading days (`100.0%` of a trading year in `D2`, `D7`, `D8`)** prior to every cycle peak—averaging **225.2 trading days (`89.4%` of a full trading year)**.
+3. **Institutional Execution Runway (`225.1`-Day / `89.3%` Mean Early-Warning Lead Cushion):**
+   - **Early-Warning Lead Cushion (Dotted Amber Triangle Line at Top):** Demonstrates that the Master Composite Summary Index crosses the `70.0%` warning threshold between **125 trading days (`49.6%` of a trading year in `D3`)** and **252 trading days (`100.0%` of a trading year in `D2`, `D7`, `D8`)** prior to every cycle peak—averaging **225.1 trading days (`89.3%` of a full trading year)**.
    - This consistent multi-month runway ensures that institutional investment committees never have to chase liquidity during a panic; defensive hedges and allocation shifts can be staged methodically into strength months before the market turns.

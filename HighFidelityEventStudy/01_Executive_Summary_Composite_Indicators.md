@@ -39,7 +39,7 @@ To ensure complete structural resilience across diverse market regimes—from cr
 
 ### 1.4 High-Level Empirical Scorecard Across the 20-Year Horizon (2006–2026)
 
-Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-11-23`, `N = 5,451` weekday business sessions / `5,256` NYSE exchange sessions)**, the table below summarizes the empirical performance of our Composite Summary Indicator suite across all eight historical market dislocations (`D1`–`D8`, where drawdowns reflect dividend-reinvested S&P 500 total-return series `SPY`):
+Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-12-21`, `N = 5,471` weekday business sessions / `5,275` NYSE exchange sessions)**, the table below summarizes the empirical performance of our Composite Summary Indicator suite across all eight historical market dislocations (`D1`–`D8`, where drawdowns reflect dividend-reinvested S&P 500 total-return series `SPY`):
 
 | Dislocation ID & Historical Event | Cycle Peak Date | Cycle Trough Date | Unhedged S&P 500 Total-Return Drawdown | Composite-Hedged Drawdown | Net Capital Saved (`ΔDD`) | Master Pre-Peak Max (`≥70%` Gate) | Master Trough Min (`<25%` Gate) | Advance Warning Lead (252d Window / 180d Window) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -51,6 +51,6 @@ Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006
 | **D6: 2020 COVID-19 Liquidity Shock** | `2020-02-19` | `2020-03-23` | `-33.7%` | `-7.9%` | **`+25.8%`** | `97.5%` | `5.4%` | **217d** (`86.1%`) / `155d` |
 | **D7: 2022 Rate Tightening & Tech Reset** | `2022-01-03` | `2022-10-12` | `-24.5%` | `-5.4%` | **`+19.1%`** | `98.7%` | `0.0%` | **252d** (`100.0%`) / `180d` |
 | **D8: Early-2025 Tariff & AI CapEx Reset** | `2025-02-19` | `2025-04-08` | `-18.8%` | `-3.7%` | **`+15.0%`** | `99.1%` | `0.0%` | **252d** (`100.0%`) / `144d` |
-| **20-Year Ensemble Mean (`D1`–`D8`)** | — | — | **`-24.9%`** | **`-6.0%`** | **`+18.8%`** | **`94.2%`** | **`1.1%`** | **225.2d** (`89.4%`) / `141.1d` |
+| **20-Year Ensemble Mean (`D1`–`D8`)** | — | — | **`-24.9%`** | **`-6.0%`** | **`+18.8%`** | **`94.3%`** | **`1.1%`** | **225.1d** (`89.3%`) / `141.1d` |
 
 In the four sections that follow, we examine each of the four flagship high-resolution 4K event-study visualizations from **Tab 8 ("Composite Summary Indicators")**, demonstrating visually and empirically how our Composite Indicators capture all eight market dislocations with extraordinary fidelity.

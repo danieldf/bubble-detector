@@ -34,7 +34,7 @@ By plotting the **Pre-Peak Maximum** of each of the five indicators alongside th
 
 2. **Cross-Indicator Consensus Above the `70.0%` Pre-Peak Warning Gate (`100%` Master Hit Rate Across `D1`–`D8`):**
    - Examining the five upper trajectories across `D1` through `D8` reveals strong multi-indicator consensus above the `70.0%` red dashed warning gate:
-     - **Master Composite Pre-Peak Max (`I_peak^*`, Solid Blue Circle Line):** Exceeds `70.0%` on **8 out of 8 dislocations (`100%` hit rate)**, averaging **`94.2%`** across the eight peaks (`81.6%` to `99.1%`).
+     - **Master Composite Pre-Peak Max (`I_peak^*`, Solid Blue Circle Line):** Exceeds `70.0%` on **8 out of 8 dislocations (`100%` hit rate)**, averaging **`94.3%`** across the eight peaks (`81.6%` to `99.1%`).
      - **Directional Mahalanobis Pre-Peak Max (`I_peak^Mahal`, Dashed Vermilion Square Line):** Averages **`96.4%`** (`75.9%` to `100.0%`, exceeding `70.0%` on 8/8 peaks), demonstrating high sensitivity to multidimensional tail coincidence.
      - **Sparse PCA Pre-Peak Max (`I_peak^SPCA`, Dashed Purple Plus Line):** Averages **`94.6%`** (`80.5%` to `100.0%`, exceeding `70.0%` on 8/8 peaks), isolating concentrated sector and derivatives fragility.
      - **LEI Percentile Diffusion Pre-Peak Max (`I_peak^Diff`, Dash-Dot Green Triangle Line):** Averages **`90.1%`** (`82.6%` to `96.1%`, exceeding `70.0%` on 8/8 peaks), proving broad cross-pillar participation before every crash.

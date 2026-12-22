@@ -1,17 +1,17 @@
 # Graph Report - Merrill  (2026-12-22)
 
 ## Corpus Check
-- 109 files · ~256,215 words
+- 109 files · ~256,510 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 23 file(s) not represented in the graph (top: .parquet 13, .csv 6, (none) 2)
 
 ## Summary
-- 1578 nodes · 3327 edges · 114 communities (94 shown, 20 thin omitted)
+- 1580 nodes · 3329 edges · 127 communities (103 shown, 24 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 201 edges (avg confidence: 0.87)
 - Token cost: 64,000 input · 3,600 output
 
 ## Graph Freshness
-- Built from commit: `43f5a7b3`
+- Built from commit: `39695d4f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - Implied Volatility Metrics Table (July 2026)
 - 📋 Changelog
 - panel_dashboard.py
-- lttb_downsample
+- Changelog
 - market-bubble-detector
 - B.1 False Alarms & Full-Period Behavior Outside the Eight Peaks (2006–2026)
 - compute_gsadf_gpt_decomposition
@@ -40,7 +40,7 @@
 - StructuralBreakPredictor
 - test_no_gaussian_bumps.py
 - Appendix A: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)
-- precompile_wasm_parquet_datasets
+- polars
 - Section 1: Executive Summary of the Composite Indicators & Strategic Mandate
 - test_tda_wavelet_rigor.py
 - test_ui_ux_wasm_optimizations.py
@@ -52,14 +52,14 @@
 - System Architecture and Operational Rules for Agents
 - SectorDislocation_TechnicalReport.md
 - stage_provenance.py
-- date
+- compute_tda_wavelet_complexity
 - sw.js
 - FredETL
 - DataIngestor
 - _prune_unused_bokeh_defs
-- .load_data
+- generate_wasm_dataset
 - B.4 Model Construction, Pre-2006 Crises, Damper Ablations, Parameter Sensitivity & Version Lineage
-- conftest.py
+- pytest
 - Appendix: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)
 - Section 3: 8-Dislocation Popperian Falsification & Peak-vs-Trough Regime Separation
 - Section 1: Executive Summary of the Composite Indicators & Strategic Mandate
@@ -80,7 +80,7 @@
 - Section 3: Mapping 20 Years of Market Regimes — Scale-Invariant Log-Growth & Dislocation Corridors
 - B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasury-Bill Rerun
 - Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)
-- test_pane_tech_exuberance_in_dashboard_tabs
+- test_wasm_tech_exuberance.py
 - Q1.5: Why Does the Raw Daily Master Composite Oscillate, and How Is It Filtered to Predict a New Dislocation Without Whipsaw?
 - Section 8: IP-Protected Mathematical & Econometric Architecture — Orthogonal Basis & Crash Damping
 - CompositeSummaryEngine
@@ -90,7 +90,7 @@
 - Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)
 - numpy
 - Q2.1, Q2.2, Q2.3 & Q2.4: Definition of Advance Warning Lead, `180d` vs. `252d` vs. Uncapped Windows, and Intra-Window Dropouts
-- stage_provenance.py
+- config.py
 - HighFidelityEventStudy_WhitePaper.md
 - Appendix A: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)
 - test_wasm_full_script_pyodide_execution
@@ -104,21 +104,33 @@
 - Section 6: Popperian Falsification Across Twelve Historical Crises — Modern (2006–2026) & Pre-2006 (1987–2002)
 - Section 7: Universal Cycle Geometry — Homotopic Phase-Time Superposed Epoch Analysis ($\theta \in [-1, +1]$)
 - Section 9: Institutional Deployment, Portfolio Integration & Strategic Partnership Opportunities
+- validation_table.py
 - Section 4: Homotopic Phase-Time Superposed Epoch Analysis Across Dislocation Cycles
 - Q4.3: Pre-Peak and Trough Scores with the Crash-Liquidation Damper (`Λ_Crash`) Switched OFF
 - Q4.5: Why Intermediate `~10%` Corrections (Early 2018 Volmageddon, Autumn 2023, Spring 2012) Were Excluded from `D1`–`D8`, and How the Model Performed on Them
 - Q1.3: Forward 6-, 12-, and 18-Month Index Returns & Worst Drawdowns for Every Crossing Above `70.0%`
 - Q4.4: Sensitivity of Results to Higher Warning Gates (`75%`, `80%`, `85%`), Trough Gates (`10%–30%`), and Lookback Windows (`126d`, `180d`, `252d`)
+- BubbleDetectorError
+- postprocess_wasm_content
 - 📊 8 Interactive Dashboard Modules
 - 📉 Multidimensional Market Bubble Detector & Structural Break System
 - 🔬 Mathematical Formulations
+- steps
 - _strip_wasm_python
-- pytest
 - 💻 Local Setup & Execution Guide
+- deploy
+- wasm_canary.yml
 - test_composite_summary_tab8.py
+- steps
+- Overview of Completed Implementation: Multidimensional Market Bubble Detector
 - [v3.2.0] - 2026-11-03
+- _date_seeded_normals
 - precompile_wasm_parquet_datasets
-- stage_sector_data.py
+- test_all_indicators_numerical_parity
+- _start_static_server
+- compute_composite_validation_metrics
+- _QuietHandler
+- test_template_and_cards_reconstruction
 
 ## God Nodes (most connected - your core abstractions)
 1. `DashboardState` - 47 edges
@@ -129,19 +141,19 @@
 6. `compute_tda_wavelet_complexity()` - 27 edges
 7. `compute_gsadf_gpt_decomposition()` - 26 edges
 8. `build_tech_exuberance_fig()` - 24 edges
-9. `test_all_7_tabs_plot_trace_parity()` - 24 edges
-10. `precompile_wasm_parquet_datasets()` - 24 edges
+9. `precompile_wasm_parquet_datasets()` - 24 edges
+10. `test_all_7_tabs_plot_trace_parity()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
-  CHANGELOG.md → bubble_detector/ui/postprocess_wasm.py
-- `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
-  README.md → bubble_detector/ui/postprocess_wasm.py
+- `5. Machine Learning Model (`structural_breaks.py`):` --references--> `StructuralBreakPredictor`  [INFERRED]
+  ImplementationOverview_DDFv100.md → bubble_detector/models/structural_breaks.py
 - `3. Data Ingestion & Storage (`ingestor.py`):` --references--> `DataIngestor`  [INFERRED]
   ImplementationOverview_DDFv100.md → bubble_detector/data/ingestor.py
 - `Fixed` --references--> `DataIngestor`  [INFERRED]
   README.md → bubble_detector/data/ingestor.py
 - `Added` --references--> `test_all_tabs_legends_right_flushed()`  [INFERRED]
+  README.md → tests/test_mahalanobis.py
+- `Added` --references--> `test_tda_normalization_tabs_5_and_6()`  [INFERRED]
   README.md → tests/test_mahalanobis.py
 
 ## Import Cycles
@@ -153,19 +165,19 @@
 - **Implied Volatility Term Structure Components** — impliedvolatilitymetric_vix1d, impliedvolatilitymetric_vix_spot, impliedvolatilitymetric_vix3m, impliedvolatilitymetric_vix1y [EXTRACTED 1.00]
 - **FINRA Margin Debt Metrics** — finra_margin_debt_tracker, finra_may_2026_nominal_value, finra_may_2026_mom_change, finra_may_2026_yoy_change [INFERRED 0.85]
 
-## Communities (114 total, 20 thin omitted)
+## Communities (127 total, 24 thin omitted)
 
 ### Community 0 - "Market Bubble Structural Analysis Report"
 Cohesion: 0.08
 Nodes (35): NiceGUI Layout & Plotly Dashboard, Data Ingestion (DataIngestor), AGVI Implementation Plan Document, Feature Engineering Pipeline, XGBoost Model Training & Walk-Forward CV, AGVI Technical Specification Document, NiceGUI Dashboard UI, Polars DataFrame Integration (+27 more)
 
 ### Community 1 - "test_mahalanobis.py"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (14): fast_ledoit_wolf_cov(), MacroMahalanobisDetector, test_drawdown_probability_not_in_covariance(), test_p_cape_elimination(), test_anomaly_driver_attribution(), test_dynamic_exposure_bounds_and_monotonicity(), test_mahalanobis_distance_non_negative(), test_mahalanobis_no_early_rank_singularity() (+6 more)
 
 ### Community 2 - "deploy.yml"
-Cohesion: 0.07
-Nodes (31): runs-on, steps, concurrency, cancel-in-progress, group, environment, needs, runs-on (+23 more)
+Cohesion: 0.15
+Nodes (12): concurrency, cancel-in-progress, group, name, on, push, workflow_dispatch, permissions (+4 more)
 
 ### Community 3 - "Implied Volatility Metrics Table (July 2026)"
 Cohesion: 0.60
@@ -176,20 +188,20 @@ Cohesion: 0.11
 Nodes (18): Added, Added, Added, Added, Added, Added, Added, 📋 Changelog (+10 more)
 
 ### Community 5 - "panel_dashboard.py"
-Cohesion: 0.09
-Nodes (26): normalize_tda_indicator(), build_composite_summary_fig(), build_econometric_fig(), build_leverage_fig(), build_macro_valuation_fig(), build_mahalanobis_fig(), _build_packaging_proxy_fig(), build_sector_health_fig() (+18 more)
+Cohesion: 0.12
+Nodes (24): normalize_tda_indicator(), build_band_polygon(), build_composite_summary_fig(), build_composite_validation_fig(), build_econometric_fig(), build_leverage_fig(), build_macro_valuation_fig(), build_mahalanobis_fig() (+16 more)
 
-### Community 6 - "lttb_downsample"
-Cohesion: 0.22
-Nodes (4): lttb_downsample(), test_lttb_downsample_edge_cases(), test_lttb_downsample_extrema_retention(), test_lttb_downsample_monotonic_dates()
+### Community 6 - "Changelog"
+Cohesion: 0.10
+Nodes (20): [3.0.0] - 2026-09-03, [3.2.0] - 2026-11-03, [3.3.0] - 2026-11-05, [3.4.0] - 2026-11-05, [3.5.0] - 2026-11-05, [3.6.0] - 2026-11-14, [3.8.0] - 2026-11-17, [3.9.0] - 2026-11-18 (+12 more)
 
 ### Community 8 - "B.1 False Alarms & Full-Period Behavior Outside the Eight Peaks (2006–2026)"
 Cohesion: 0.20
 Nodes (10): B.1 False Alarms & Full-Period Behavior Outside the Eight Peaks (2006–2026), Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, IP-Protected Technical Justification, IP-Protected Technical Justification & Structural Comparison Table (`2012–2023` Waves vs. `D4` & `D5`), IP-Protected Technical Justification & Year-by-Year Audit, Q1.1 & Q1.2: Full-Period Daily Score Distribution (2006–2026) & Share of Days at or Above `70.0%` (+2 more)
 
 ### Community 9 - "compute_gsadf_gpt_decomposition"
-Cohesion: 0.10
-Nodes (10): _batch_adf_from_log_windows(), compute_gsadf_gpt_decomposition(), _in_window_coint_adf(), compute_wild_bootstrap_critical_values(), _rolling_adf_vectorized(), calculate_adf_stat(), test_wild_bootstrap_critical_value_bounds(), test_compute_gsadf_gpt_decomposition() (+2 more)
+Cohesion: 0.09
+Nodes (12): _batch_adf_from_log_windows(), _in_window_coint_adf(), compute_wild_bootstrap_critical_values(), _rolling_adf_vectorized(), calculate_adf_stat(), [3.1.0] - 2026-10-05, Added, Changed (+4 more)
 
 ### Community 11 - "B.4 Model Construction, Pre-2006 Crises, Damper Ablations, Parameter Sensitivity & Version Lineage"
 Cohesion: 0.17
@@ -208,12 +220,12 @@ Cohesion: 0.17
 Nodes (14): causal_gram_schmidt(), causal_zscore(), compute_8_sector_pillars_and_5_engines(), evaluate_sleeve_suite(), fast_bsadf_proxy(), fast_lppls_acceleration(), fast_tda_persistence_entropy(), fast_wavelet_spectral_entropy() (+6 more)
 
 ### Community 17 - "test_full_indicator_parity.py"
-Cohesion: 0.12
-Nodes (23): build_composite_summary_chart(), build_composite_validation_chart(), build_dislocation_fidelity_chart(), build_econometric_chart(), build_leverage_chart(), build_macro_valuation_chart(), build_mahalanobis_chart(), build_sector_health_chart() (+15 more)
+Cohesion: 0.10
+Nodes (23): build_composite_summary_chart(), build_econometric_chart(), build_leverage_chart(), build_macro_valuation_chart(), build_mahalanobis_chart(), build_sector_health_chart(), build_sentiment_vol_chart(), build_tech_exuberance_chart() (+15 more)
 
 ### Community 18 - "etl_finra.py"
-Cohesion: 0.21
-Nodes (3): get_finra_margin_debt(), parse_finra_margin_debt_series(), test_finra_margin_publication_lag()
+Cohesion: 0.20
+Nodes (4): FinraETL, parse_finra_margin_debt_series(), test_finra_margin_publication_lag(), test_authentic_finra_margin_debt()
 
 ### Community 19 - "HighFidelityEventStudy_Executive_Report.md"
 Cohesion: 0.15
@@ -232,24 +244,24 @@ Cohesion: 0.17
 Nodes (12): B.4 Model Construction, Pre-2006 Crises, Damper Ablations, Parameter Sensitivity & Version Lineage, Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, IP-Protected Technical Justification & Damper Ablation Table, IP-Protected Technical Justification & Intermediate Correction Scorecard, IP-Protected Technical Justification & Pre-2006 Empirical Scorecard (+4 more)
 
 ### Community 23 - "composite_summary.py"
-Cohesion: 0.12
-Nodes (11): van_herk_forward_min(), van_herk_rolling_max(), causal_ffill_clean(), causal_gram_schmidt(), causal_stationary_unit_variance(), compute_orthogonal_basis_and_summaries_numpy(), _compute_orthogonal_basis_matrix(), norm_cdf_numpy() (+3 more)
+Cohesion: 0.08
+Nodes (18): van_herk_forward_min(), van_herk_rolling_max(), causal_ffill_clean(), causal_gram_schmidt(), causal_stationary_unit_variance(), compute_orthogonal_basis_and_summaries_numpy(), _compute_orthogonal_basis_matrix(), norm_cdf_numpy() (+10 more)
 
 ### Community 24 - "StructuralBreakPredictor"
-Cohesion: 0.05
-Nodes (20): BubbleDetectorError, DataFetchError, ModelTrainingError, ValidationError, StructuralBreakPredictor, 10. Institutional Code Commentary, Packaging & Agent Navigation:, 1. System, Configuration & Date Horizons (`config.py` & `date_horizons.py`):, 3. Data Ingestion & Storage (`ingestor.py`): (+12 more)
+Cohesion: 0.12
+Nodes (6): StructuralBreakPredictor, test_predict_drawdown_probability(), test_structural_break_predictor_walk_forward(), test_structural_breaks_embargo_no_lookahead(), test_reliability_diagram_monotonicity(), test_walk_forward_brier_score()
 
 ### Community 25 - "test_no_gaussian_bumps.py"
-Cohesion: 0.17
-Nodes (3): get_shiller_data(), parse_shiller_excel(), test_shiller_provenance_schema_and_bounds()
+Cohesion: 0.20
+Nodes (4): parse_shiller_excel(), ShillerETL, test_shiller_provenance_schema_and_bounds(), test_authentic_shiller_provenance_workbook()
 
 ### Community 26 - "Appendix A: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)"
 Cohesion: 0.29
 Nodes (7): A.1 Scope & Intellectual Property Boundary, A.2 Stage I: Eliminating Look-Ahead Bias & Non-Stationary Drift via Strictly Causal Standardization, A.3 Stage II: Eliminating Multicollinearity via Sequential Cross-Domain Orthogonalization, A.4 Stage III: Structural Mechanics of the Five Complementary Summary Engines, A.5 Stage IV: Directional Polarity Alignment & The Crash-Liquidation Damper, A.6 License & Confidentiality Attestation, Appendix A: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)
 
-### Community 27 - "precompile_wasm_parquet_datasets"
-Cohesion: 0.08
-Nodes (15): IndicatorComputationError, compute_margin_leverage_metrics(), compute_macro_valuations(), compute_options_volatility_metrics(), compute_technical_indicators(), test_compute_macro_valuations(), test_compute_margin_leverage_metrics(), test_compute_options_volatility_metrics() (+7 more)
+### Community 27 - "polars"
+Cohesion: 0.12
+Nodes (5): compute_technical_indicators(), main(), test_margin_leverage_alias_parity(), test_options_volatility_alias_parity(), test_technical_alias_parity()
 
 ### Community 28 - "Section 1: Executive Summary of the Composite Indicators & Strategic Mandate"
 Cohesion: 0.40
@@ -257,11 +269,11 @@ Nodes (5): 1.1 The Core Institutional Challenge: Information Redundancy vs. Stru
 
 ### Community 29 - "test_tda_wavelet_rigor.py"
 Cohesion: 0.10
-Nodes (13): _compute_morlet_wavelet_energy_and_entropy(), _compute_persistence_landscape_and_entropy(), _compute_rips_persistence_diagrams(), compute_tda_wavelet_complexity(), _get_morlet_toeplitz_matrices(), _takens_embedding(), takens_embedding(), test_compute_tda_wavelet_complexity() (+5 more)
+Nodes (12): _compute_morlet_wavelet_energy_and_entropy(), _compute_persistence_landscape_and_entropy(), _compute_rips_persistence_diagrams(), _get_morlet_toeplitz_matrices(), _takens_embedding(), takens_embedding(), 4. Quantitative Indicator Modules (`features/` & `features/utils.py`):, test_bubenik_l2_norm_and_persistence_entropy() (+4 more)
 
 ### Community 30 - "test_ui_ux_wasm_optimizations.py"
-Cohesion: 0.10
-Nodes (9): _format_driver_label(), test_keyboard_operability_and_aria_landmarks(), test_kpi_typography_and_driver_formatting(), test_responsive_legend_layout_logic(), test_solomd_sync_gitignored(), test_tab7_and_tab83_annotation_clearance(), test_tabs_collapse_css_and_dynamic_false(), test_wasm_build_packaging_html_size() (+1 more)
+Cohesion: 0.08
+Nodes (13): lttb_downsample(), _format_driver_label(), test_keyboard_operability_and_aria_landmarks(), test_kpi_typography_and_driver_formatting(), test_lttb_downsample_edge_cases(), test_lttb_downsample_extrema_retention(), test_lttb_downsample_monotonic_dates(), test_responsive_legend_layout_logic() (+5 more)
 
 ### Community 31 - "re"
 Cohesion: 0.18
@@ -277,7 +289,7 @@ Nodes (25): get_palette(), main(), plot_1_scale_invariant_log_growth(), plot_2_p
 
 ### Community 34 - "config.py"
 Cohesion: 0.12
-Nodes (7): clamp_to_trading_day(), get_current_date(), get_dynamic_50yr_date_range(), get_dynamic_horizon_metadata(), test_dynamic_50yr_date_generator(), test_weekend_and_offline_clamping(), test_service_worker_file_validity()
+Nodes (10): clamp_to_trading_day(), get_current_date(), get_dynamic_50yr_date_range(), get_dynamic_horizon_metadata(), get_current_date(), get_dynamic_50yr_date_range(), get_dynamic_horizon_metadata(), test_dynamic_50yr_date_generator() (+2 more)
 
 ### Community 35 - "B.1 False Alarms & Full-Period Behavior Outside the Eight Peaks (2006–2026)"
 Cohesion: 0.12
@@ -292,28 +304,28 @@ Cohesion: 0.04
 Nodes (46): 1.1 The Cross-Sectional Dislocation Problem: Systemic Contagion vs. Asynchronous Sector Fractures, 1.2 Epistemological Enforcement of the $\ge 0.87$ Confidence & Non-Redundancy Gate, 1.3 Falsification of Naive Extensions (`< 0.87`) & Structural Reworking into Two-Tier Synthesis, 2.1 Mathematical Audit of Candidate Taxonomies (`K = 3..11`): Spanning Completeness vs. Variance Inflation, 2.2 Why Raw GICS-11, Coarse 3–4 Macro Sleeves, and Unconstrained Rolling PCA Fail (`< 0.87`), 2.3 Co-Primary Specifications: `S_6^⊥` (6-Sleeve Parsimony Core) & `T5 / S_7^⊥` (Granular Factor 7-Sleeve Splitting `XLY`), 2.4 High-Resolution 4K HUXGA Visualization: Taxonomy Pareto Frontier (`01_Sleeve_Taxonomy_Pareto_Frontier_white.png`), 2.5 Head-to-Head Structural Diagnostic: `S_6^⊥` vs. `T5` (`08_6Sleeve_vs_7Sleeve_XLY_Diagnostic_white.png`) (+38 more)
 
 ### Community 38 - "stage_provenance.py"
-Cohesion: 0.15
-Nodes (5): get_vxo_data(), parse_authentic_vxo_series(), VxoETL, test_vxo_authenticity_and_black_monday(), test_authentic_cboe_vxo_black_monday()
+Cohesion: 0.10
+Nodes (11): parse_authentic_vxo_series(), VxoETL, precompile_wasm_parquet_datasets(), refresh_upstream_raw_provenance(), _serialize_df_to_json_dict(), stage_all(), sync_parquet_to_json(), test_vxo_authenticity_and_black_monday() (+3 more)
 
-### Community 39 - "date"
-Cohesion: 0.53
-Nodes (3): get_current_date(), get_dynamic_50yr_date_range(), get_dynamic_horizon_metadata()
+### Community 39 - "compute_tda_wavelet_complexity"
+Cohesion: 0.16
+Nodes (6): compute_gsadf_gpt_decomposition(), compute_tda_wavelet_complexity(), test_compute_gsadf_gpt_decomposition(), test_compute_tda_wavelet_complexity(), test_canonical_monthly_gsadf_dotcom_spike(), test_ripser_persistence_landscapes_causal()
 
 ### Community 41 - "FredETL"
-Cohesion: 0.13
-Nodes (6): get_fred_data(), parse_fred_macro_series(), test_fred_publication_lags(), test_central_bank_balance_sheet_splicing_continuity(), test_global_liquidity_derived_metrics(), test_global_liquidity_schema_and_publication_lags()
+Cohesion: 0.12
+Nodes (8): FredETL, get_fred_data(), parse_fred_macro_series(), test_fred_publication_lags(), test_central_bank_balance_sheet_splicing_continuity(), test_global_liquidity_derived_metrics(), test_global_liquidity_schema_and_publication_lags(), test_authentic_fred_gdp_and_housing()
 
 ### Community 42 - "DataIngestor"
-Cohesion: 0.08
-Nodes (11): DataIngestor, ingestor(), test_dashboard_state_horizon_switching(), test_option_1_50yr_data_ingestion(), test_option_2_modern_data_ingestion(), test_option_3_20yr_data_ingestion(), sample_df(), ingestor() (+3 more)
+Cohesion: 0.09
+Nodes (11): DataIngestor, ingestor(), test_option_1_50yr_data_ingestion(), test_option_2_modern_data_ingestion(), test_option_3_20yr_data_ingestion(), sample_df(), ingestor(), test_fetch_market_data_schema_and_downcasting() (+3 more)
 
 ### Community 43 - "_prune_unused_bokeh_defs"
 Cohesion: 0.40
 Nodes (3): _prune_unused_bokeh_defs(), _collect_strings(), test_prune_unused_bokeh_defs_transitive_and_idempotent()
 
-### Community 44 - ".load_data"
+### Community 44 - "generate_wasm_dataset"
 Cohesion: 0.09
-Nodes (10): generate_wasm_dataset(), test_all_indicators_numerical_parity(), test_dislocation_fidelity_chart_light_dark_contrast(), test_wasm_fallback_numerical_parity(), test_tab6_figure_traces_and_right_flushed_legend(), test_tda_normalization_tabs_5_and_6(), test_wasm_loads_exact_parquet_dataset(), test_date_horizon_selector_robust_against_year_shift() (+2 more)
+Nodes (14): compute_margin_leverage_metrics(), compute_macro_valuations(), compute_options_volatility_metrics(), generate_wasm_dataset(), test_compute_macro_valuations(), test_compute_margin_leverage_metrics(), test_compute_options_volatility_metrics(), test_compute_technical_indicators() (+6 more)
 
 ### Community 45 - "B.4 Model Construction, Pre-2006 Crises, Damper Ablations, Parameter Sensitivity & Version Lineage"
 Cohesion: 0.20
@@ -357,7 +369,7 @@ Nodes (17): B.1 False Alarms & Full-Period Behavior Outside the Eight Peaks (200
 
 ### Community 57 - "Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)"
 Cohesion: 0.25
-Nodes (7): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`November 23, 2026`), Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0`, IP-Protected Technical Justification & Live November 23, 2026 Telemetry Table, Q6.1: What Is the Master Score Today (`November 23, 2026`)?
+Nodes (7): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`December 21, 2026`), Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0`, IP-Protected Technical Justification & Live December 21, 2026 Telemetry Table, Q6.1: What Is the Master Score Today (`December 21, 2026`)?
 
 ### Community 59 - "Section 5: Full-Cycle Signal Selectivity — Duty Cycles, The Causal Warning Envelope & QE Pullbacks"
 Cohesion: 0.33
@@ -369,7 +381,7 @@ Nodes (4): 4.1 Executive Explanation of the Composite Indicator in This View, 4.
 
 ### Community 61 - "Section 1: The Fiduciary Mandate — Overcoming the Compounding Trap & Sequence-of-Returns Risk"
 Cohesion: 0.40
-Nodes (5): 1.1 Why Asymmetric Drawdowns Destroy Generational Wealth, 1.2 Why Conventional Risk Models Fail Family Offices and Wealth Managers, 1.3 Executive Overview of the Five Complementary Composite Summary Indicators, 1.4 The 20-Year Empirical Scorecard (2006–2026) & Live November 23, 2026 Market Posture, Section 1: The Fiduciary Mandate — Overcoming the Compounding Trap & Sequence-of-Returns Risk
+Nodes (5): 1.1 Why Asymmetric Drawdowns Destroy Generational Wealth, 1.2 Why Conventional Risk Models Fail Family Offices and Wealth Managers, 1.3 Executive Overview of the Five Complementary Composite Summary Indicators, 1.4 The 20-Year Empirical Scorecard (2006–2026) & Live December 21, 2026 Market Posture, Section 1: The Fiduciary Mandate — Overcoming the Compounding Trap & Sequence-of-Returns Risk
 
 ### Community 62 - "Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)"
 Cohesion: 0.50
@@ -397,7 +409,11 @@ Nodes (6): B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasur
 
 ### Community 69 - "Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)"
 Cohesion: 0.15
-Nodes (13): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasury-Bill Rerun, B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`November 23, 2026`), Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0` (+5 more)
+Nodes (13): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasury-Bill Rerun, B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`December 21, 2026`), Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0` (+5 more)
+
+### Community 70 - "test_wasm_tech_exuberance.py"
+Cohesion: 0.17
+Nodes (5): test_pane_tech_exuberance_in_dashboard_tabs(), test_tech_exuberance_columns_in_core_wasm(), test_tech_exuberance_fig_structure_desktop(), test_tech_exuberance_fig_structure_mobile(), test_tech_exuberance_fig_structure_option_3()
 
 ### Community 71 - "Q1.5: Why Does the Raw Daily Master Composite Oscillate, and How Is It Filtered to Predict a New Dislocation Without Whipsaw?"
 Cohesion: 0.50
@@ -408,16 +424,16 @@ Cohesion: 0.40
 Nodes (5): 8.1 Causal Expanding Standardization & Point-in-Time Publication Lags (`1975–2026` Master Warm-Up), 8.2 Eliminating Multicollinearity via Sequential Gram-Schmidt Orthogonalization ($\tau_j \ge 0.87$), 8.3 Mathematical Mechanics of the Five Complementary Summary Engines, 8.4 Positive Upper-Orthant Projection, The Crash-Liquidation Damper ($\Lambda_{\text{Crash}}$) & Ablation Proof, Section 8: IP-Protected Mathematical & Econometric Architecture — Orthogonal Basis & Crash Damping
 
 ### Community 74 - "CompositeSummaryEngine"
-Cohesion: 0.05
-Nodes (27): _date_seeded_normals(), CompositeSummaryEngine, [3.0.0] - 2026-09-03, [3.1.0] - 2026-10-05, [3.2.0] - 2026-11-03, [3.3.0] - 2026-11-05, [3.4.0] - 2026-11-05, [3.5.0] - 2026-11-05 (+19 more)
+Cohesion: 0.15
+Nodes (3): CompositeSummaryEngine, test_orthogonal_basis_13_spectral_entropy_and_vif_20yr(), test_strict_causal_filtration_zero_lookahead()
 
 ### Community 75 - "wasm_manifest.py"
-Cohesion: 0.12
-Nodes (9): _download_bytes(), local_wheel_urls(), _normalize_pkg(), _sha256_file(), stage_wasm_wheels(), verify_manifest_against_pyodide_lock(), wheel_map_by_filename(), WheelSpec (+1 more)
+Cohesion: 0.13
+Nodes (7): _download_bytes(), local_wheel_urls(), manifest_lock_hash(), _sha256_file(), stage_wasm_wheels(), wheel_map_by_filename(), WheelSpec
 
 ### Community 77 - "PortfolioBacktestEngine"
-Cohesion: 0.07
-Nodes (9): BacktestResult, PortfolioBacktestEngine, _compute_empirical_false_alarm_rate(), compute_validation_summary_statistics(), generate_historical_validation_table(), market_simulation_df(), test_backtest_fee_deduction(), test_exposure_rule_vs_naive_cape() (+1 more)
+Cohesion: 0.11
+Nodes (6): BacktestResult, PortfolioBacktestEngine, market_simulation_df(), test_backtest_fee_deduction(), test_exposure_rule_vs_naive_cape(), test_strictly_causal_one_day_execution_lag()
 
 ### Community 78 - "Q4.4: Sensitivity of Results to Higher Warning Gates (`75%`, `80%`, `85%`), Trough Gates (`10%–30%`), and Lookback Windows (`126d`, `180d`, `252d`)"
 Cohesion: 0.50
@@ -425,19 +441,19 @@ Nodes (4): Executive-Level Answer, High-Resolution 4K Visualization: Multi-Thres
 
 ### Community 79 - "Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)"
 Cohesion: 0.15
-Nodes (13): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasury-Bill Rerun, B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`November 23, 2026`), Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0` (+5 more)
+Nodes (13): Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit), B.3 Defensive Backtest Mechanics, Re-Entry Causality & Actual Treasury-Bill Rerun, B.5 Resolution of Report & Chart Conventions Flagged in Section 5 (`v1.2.0` Harmonization), B.6 Current Live Regime Readings (`December 21, 2026`), Executive-Level Answer, Executive-Level Answer, Executive-Level Answer, Executive-Level Summary of All Six Harmonizations Applied in `v1.2.0` (+5 more)
 
 ### Community 81 - "numpy"
-Cohesion: 0.10
-Nodes (9): test_adf_lag_selection_k0_vs_k1(), test_adf_stat_explosive_vs_stationary(), test_recursive_backward_supremum_grid(), test_cross_horizon_date_invariance_and_zero_nulls(), mock_indicators_df(), test_walk_forward_brier_score(), test_spy_backward_compounding_no_cliff(), test_vxo_vix_seam_continuity() (+1 more)
+Cohesion: 0.14
+Nodes (6): backward_splice(), test_cross_horizon_date_invariance_and_zero_nulls(), mock_indicators_df(), test_spy_backward_compounding_no_cliff(), test_vxo_vix_seam_continuity(), test_xlk_backward_compounding_no_cliff()
 
 ### Community 82 - "Q2.1, Q2.2, Q2.3 & Q2.4: Definition of Advance Warning Lead, `180d` vs. `252d` vs. Uncapped Windows, and Intra-Window Dropouts"
 Cohesion: 0.50
 Nodes (4): B.2 Lead Times, Window Caps & Pre-Peak Duty Cycles, Executive-Level Answer, IP-Protected Technical Justification & Complete Lead-Time Comparison Table, Q2.1, Q2.2, Q2.3 & Q2.4: Definition of Advance Warning Lead, `180d` vs. `252d` vs. Uncapped Windows, and Intra-Window Dropouts
 
-### Community 83 - "stage_provenance.py"
-Cohesion: 0.10
-Nodes (13): FinraETL, FredETL, ShillerETL, precompile_wasm_parquet_datasets(), refresh_upstream_raw_provenance(), _serialize_df_to_json_dict(), stage_all(), sync_parquet_to_json() (+5 more)
+### Community 83 - "config.py"
+Cohesion: 0.15
+Nodes (3): get_finra_margin_debt(), get_shiller_data(), get_vxo_data()
 
 ### Community 85 - "HighFidelityEventStudy_WhitePaper.md"
 Cohesion: 0.50
@@ -448,16 +464,16 @@ Cohesion: 0.29
 Nodes (7): A.1 Scope & Intellectual Property Boundary, A.2 Stage I: Eliminating Look-Ahead Bias & Non-Stationary Drift via Strictly Causal Standardization, A.3 Stage II: Eliminating Multicollinearity via Sequential Cross-Domain Orthogonalization, A.4 Stage III: Structural Mechanics of the Five Complementary Summary Engines, A.5 Stage IV: Directional Polarity Alignment & The Crash-Liquidation Damper, A.6 License & Confidentiality Attestation, Appendix A: Architectural Principles & Methodological Justification (IP-Protected Technical Overview)
 
 ### Community 89 - "verify_wasm_e2e.py"
-Cohesion: 0.07
-Nodes (28): runs-on, steps, timeout-minutes, jobs, canary, name, on, schedule (+20 more)
+Cohesion: 0.23
+Nodes (9): _assert_visible_plot_height(), _check_kpi_overflow(), _check_tab7_overlap(), _check_tab83_clearance(), _check_tabs_host_height(), _click_tab_by_substring(), main(), run_e2e() (+1 more)
 
 ### Community 90 - "features/__init__.py"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (4): compute_exuberance_spans(), compute_tech_exuberance_metrics(), test_compute_exuberance_spans(), test_dual_conditions_logic()
 
 ### Community 91 - "postprocess_wasm.py"
-Cohesion: 0.11
-Nodes (9): _build_runtime_enhancements_js(), _dedupe_head_assets(), _get_data_stamp(), postprocess_wasm_content(), clean_bokeh_templates(), postprocess_wasm_html(), _render_stamped_sw(), sync_wasm_build_directories() (+1 more)
+Cohesion: 0.19
+Nodes (4): _get_data_stamp(), postprocess_wasm_html(), _render_stamped_sw(), sync_wasm_build_directories()
 
 ### Community 93 - "Section 1: Executive Summary of the Composite Indicators & Strategic Mandate"
 Cohesion: 0.40
@@ -483,6 +499,10 @@ Nodes (4): 7.1 Normalizing Diverse Crisis Timelines onto Canonical Phase Time $\
 Cohesion: 0.50
 Nodes (4): 9.1 Turnkey Fiduciary Integration Pathways for Family Offices & Wealth Management Firms, 9.2 Production-Grade Dual-Runtime Architecture (NiceGUI Server + Zero-Server WebAssembly), 9.3 Strategic Licensing, Sub-Advisory Overlay & Capital Partnership Opportunities, Section 9: Institutional Deployment, Portfolio Integration & Strategic Partnership Opportunities
 
+### Community 99 - "validation_table.py"
+Cohesion: 0.23
+Nodes (3): _compute_empirical_false_alarm_rate(), compute_validation_summary_statistics(), generate_historical_validation_table()
+
 ### Community 100 - "Section 4: Homotopic Phase-Time Superposed Epoch Analysis Across Dislocation Cycles"
 Cohesion: 0.50
 Nodes (4): 4.1 Executive Explanation of the Composite Indicator in This View, 4.2 High-Resolution 4K Visualization: Homotopic Phase-Time Analysis (`4096 × 3072`), 4.3 Detailed Walkthrough of the Plot, Axes & Labeled Callouts, Section 4: Homotopic Phase-Time Superposed Epoch Analysis Across Dislocation Cycles
@@ -503,6 +523,14 @@ Nodes (3): Executive-Level Answer, IP-Protected Technical Justification & Comple
 Cohesion: 0.50
 Nodes (4): Executive-Level Answer, High-Resolution 4K Visualization: Multi-Threshold Stratified Pre-Peak Warning Corridors (`75%`, `80%`, `85%`) & Dislocation Risk (`4096 × 3072`), IP-Protected Technical Justification & Multi-Threshold Sensitivity Matrix, Q4.4: Sensitivity of Results to Higher Warning Gates (`75%`, `80%`, `85%`), Trough Gates (`10%–30%`), and Lookback Windows (`126d`, `180d`, `252d`)
 
+### Community 105 - "BubbleDetectorError"
+Cohesion: 0.21
+Nodes (7): BubbleDetectorError, DataFetchError, IndicatorComputationError, ModelTrainingError, ValidationError, 1. System, Configuration & Date Horizons (`config.py` & `date_horizons.py`):, Group 1: Key Findings (Group Confidence Score: 0.94)
+
+### Community 106 - "postprocess_wasm_content"
+Cohesion: 0.17
+Nodes (5): _build_runtime_enhancements_js(), _dedupe_head_assets(), postprocess_wasm_content(), clean_bokeh_templates(), cdn_wheel_urls()
+
 ### Community 107 - "📊 8 Interactive Dashboard Modules"
 Cohesion: 0.25
 Nodes (8): 1. Macro Valuation Anchors, 2. Systemic Liquidity & Leverage, 3. Econometric Explosive Bubble Diagnostics, 4. Options Sentiment & Behavioral Tracking, 5. Sector Vulnerability & Topological Dynamics, 6. Signed Macro Mahalanobis Distance & Dynamic Equity Exposure, 7. Tech Exuberance Score: Macro Decoupling vs Statistical Singularity, 📊 8 Interactive Dashboard Modules
@@ -515,41 +543,61 @@ Nodes (7): Benchmark Comparison (50-Year Multi-Decade Horizon), 📅 Dynamic 50-
 Cohesion: 0.25
 Nodes (8): 1. Continuous Backward Compounding (Cliff Eradication), 2. Signed Macro Mahalanobis Distance & Directional Projection, 3. Dynamic Portfolio Equity Sizing ($w_{\text{equity}}$), 4. Canonical PSY Recursive Right-Tailed Unit Root Testing (GSADF / BSADF), 5. Topological Data Analysis (TDA) & Wavelet Spectral Entropy, 6. Log-Periodic Power Law Singularity (LPPLS) Subordination Model, 7. Global Liquidity Index & Dual-Condition Conjoint Exuberance, 🔬 Mathematical Formulations
 
-### Community 112 - "pytest"
-Cohesion: 0.24
-Nodes (5): manifest_lock_hash(), _reference_lttb(), test_lttb_prefix_sum_exact_parity_and_inf_guard(), test_manifest_live_pyodide_lock_if_online(), test_manifest_matches_pyproject_requirements_and_venv()
+### Community 110 - "steps"
+Cohesion: 0.22
+Nodes (10): steps, steps, id, name, run, timeout-minutes, uses, with (+2 more)
 
 ### Community 113 - "💻 Local Setup & Execution Guide"
 Cohesion: 0.29
 Nodes (7): 1. Prerequisites & Virtual Environment, 2. Run the High-Performance NiceGUI Application, 3. Run the Local HoloViz Panel Dashboard, 4. Build and Run Client-Side WebAssembly (Pyodide), 5. Run the Automated Test Suite, 6. Synchronize Repository Knowledge Graph, 💻 Local Setup & Execution Guide
 
+### Community 114 - "deploy"
+Cohesion: 0.22
+Nodes (9): runs-on, environment, needs, runs-on, name, url, jobs, build (+1 more)
+
+### Community 115 - "wasm_canary.yml"
+Cohesion: 0.22
+Nodes (8): jobs, name, on, schedule, workflow_dispatch, permissions, contents, cron
+
 ### Community 116 - "test_composite_summary_tab8.py"
 Cohesion: 0.07
-Nodes (19): build_band_polygon(), compute_composite_validation_metrics(), compute_dislocation_fidelity_metrics(), build_band_polygon(), build_composite_validation_fig(), build_dislocation_fidelity_fig(), compute_composite_validation_metrics(), compute_dislocation_fidelity_metrics() (+11 more)
+Nodes (19): build_band_polygon(), compute_composite_validation_metrics(), compute_dislocation_fidelity_metrics(), build_composite_validation_chart(), build_dislocation_fidelity_chart(), build_dislocation_fidelity_fig(), compute_dislocation_fidelity_metrics(), Added (+11 more)
+
+### Community 117 - "steps"
+Cohesion: 0.22
+Nodes (9): runs-on, steps, timeout-minutes, canary, name, run, uses, with (+1 more)
+
+### Community 118 - "Overview of Completed Implementation: Multidimensional Market Bubble Detector"
+Cohesion: 0.22
+Nodes (8): 10. Institutional Code Commentary, Packaging & Agent Navigation:, 3. Data Ingestion & Storage (`ingestor.py`):, 5. Machine Learning Model (`structural_breaks.py`):, 6. Macro Mahalanobis Distance Engine (`regime_mahalanobis.py`):, 7. Interactive Dashboards & Dual-Runtime Architecture:, 8. Data Red Team Remediation & Institutional Hardening:, 9. Comprehensive Verification Suite:, Overview of Completed Implementation: Multidimensional Market Bubble Detector
 
 ### Community 119 - "[v3.2.0] - 2026-11-03"
 Cohesion: 0.67
 Nodes (3): Added, Changed, [v3.2.0] - 2026-11-03
 
+### Community 120 - "_date_seeded_normals"
+Cohesion: 0.33
+Nodes (3): _date_seeded_normals(), [3.7.0] - 2026-11-15, Fixed & Enhanced (Red Team Remediation Release `RT-CRIT-01` – `RT-LOW-28`)
+
 ## Knowledge Gaps
 - **16 isolated node(s):** `market-bubble-detector`, `Polars DataFrame Integration`, `Margin Debt Growth Velocity`, `May 2026 Month-over-Month Change (+8.53%)`, `May 2026 Margin Debt Nominal Value ($1.416T)` (+11 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 823 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 824 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `compute_gsadf_gpt_decomposition()` connect `compute_gsadf_gpt_decomposition` to `panel_dashboard.py`, `run_full_sector_study.py`, `test_full_indicator_parity.py`, `precompile_wasm_parquet_datasets`, `.load_data`, `CompositeSummaryEngine`, `numpy`, `stage_provenance.py`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Why does `8. Composite Summary Indicators: Information-Maximizing Orthogonal Synthesis ($\mathcal{B}_{13}^{\perp}$)` connect `test_composite_summary_tab8.py` to `📊 8 Interactive Dashboard Modules`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DashboardState` (e.g. with `test_all_7_tabs_plot_trace_parity()` and `test_all_indicators_numerical_parity()`) actually correct?**
   _`DashboardState` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `market-bubble-detector`, `Polars DataFrame Integration`, `Margin Debt Growth Velocity` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Market Bubble Structural Analysis Report` be split into smaller, more focused modules?**
   _Cohesion score 0.07563025210084033 - nodes in this community are weakly interconnected._
-- **Why does `StructuralBreakPredictor` connect `StructuralBreakPredictor` to `📋 Changelog`, `panel_dashboard.py`, `test_full_indicator_parity.py`, `precompile_wasm_parquet_datasets`, `config.py`, `.load_data`, `CompositeSummaryEngine`, `numpy`, `stage_provenance.py`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Why does `📊 8 Interactive Dashboard Modules` connect `📊 8 Interactive Dashboard Modules` to `📉 Multidimensional Market Bubble Detector & Structural Break System`, `test_composite_summary_tab8.py`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `test_mahalanobis.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.07312925170068027 - nodes in this community are weakly interconnected._
-- **Why does `8. Composite Summary Indicators: Information-Maximizing Orthogonal Synthesis ($\mathcal{B}_{13}^{\perp}$)` connect `test_composite_summary_tab8.py` to `test_full_indicator_parity.py`, `📊 8 Interactive Dashboard Modules`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
+- **Why does `sync_wasm_build_directories()` connect `postprocess_wasm.py` to `Changelog`, `config.py`, `wasm_manifest.py`, `[v3.2.0] - 2026-11-03`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._

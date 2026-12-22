@@ -35,7 +35,7 @@ Averaging the S&P 500 trajectory (indexed to `100.0` at `θ = 0.0`) alongside al
 2. **Phase I (`θ ∈ [-1.0, 0.0]`): The Pre-Peak Divergence Between Rising Prices and Elevated Risk:**
    - **Buildup Origin (`θ = -1.0`, 180 Business Days Before Peak):** Roughly eight calendar months before the average market peak, the S&P 500 stands at **`86.9`** (meaning the index will rally another **`+15.1%`** before topping at `100.0`). Yet even at `θ = -1.0`, all five in-window causal 126-day trailing warning envelopes (`E_126(t) = min(max_{τ ∈ [t-125, t]} I(τ), I_peak,180)`) are already firmly entrenched above the `70.0%` warning gate—and strictly bounded by each indicator's 180-day pre-peak maximum average in full compliance with Jensen's inequality (`max_θ E[E_126(θ)] ≤ E[max_θ I(θ)]`):
      - **Directional Mahalanobis (`I^Mahal`):** `96.0%` at `θ = -1.0` (`max = 96.4% ≤ 96.4%` mean peak)
-     - **Master Composite (`I^*`):** `91.4%` at `θ = -1.0` (`max = 94.1% ≤ 94.2%` mean peak)
+     - **Master Composite (`I^*`):** `91.4%` at `θ = -1.0` (`max = 94.1% ≤ 94.3%` mean peak)
      - **LEI Percentile Diffusion (`I^Diff`):** `87.4%` at `θ = -1.0` (`max = 89.0% ≤ 90.1%` mean peak)
      - **Sparse PCA (`I^SPCA`):** `86.9%` at `θ = -1.0` (`max = 93.8% ≤ 94.6%` mean peak)
      - **Dynamic Factor Nowcast (`I^DFM`):** `77.8%` at `θ = -1.0` (`max = 85.6% ≤ 87.7%` mean peak)

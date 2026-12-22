@@ -8,7 +8,7 @@
 
 ## Executive Summary Abstract
 
-Over the past twenty years (**January 2, 2006 – November 23, 2026**), global equity markets have navigated eight major structural dislocations—spanning the **2007–09 Global Financial Crisis (`D1`, `-55.2%` total-return drawdown)**, the **2010 Eurozone & Flash Crash (`D2`, `-15.7%`)**, the **2011 U.S. Sovereign Debt Downgrade (`D3`, `-18.6%`)**, the **2015–16 China & Energy Devaluation (`D4`, `-13.0%`)**, the **2018 Q4 Federal Reserve Quantitative Tightening & Trade-War Shock (`D5`, `-19.3%`)**, the **2020 COVID-19 Liquidity Shock (`D6`, `-33.7%`)**, the **2022 Rate-Tightening & Technology Reset (`D7`, `-24.5%`)**, and the **Early-2025 Tariff & AI CapEx Reset (`D8`, `-18.8%`)**.
+Over the past twenty years (**January 2, 2006 – December 21, 2026**), global equity markets have navigated eight major structural dislocations—spanning the **2007–09 Global Financial Crisis (`D1`, `-55.2%` total-return drawdown)**, the **2010 Eurozone & Flash Crash (`D2`, `-15.7%`)**, the **2011 U.S. Sovereign Debt Downgrade (`D3`, `-18.6%`)**, the **2015–16 China & Energy Devaluation (`D4`, `-13.0%`)**, the **2018 Q4 Federal Reserve Quantitative Tightening & Trade-War Shock (`D5`, `-19.3%`)**, the **2020 COVID-19 Liquidity Shock (`D6`, `-33.7%`)**, the **2022 Rate-Tightening & Technology Reset (`D7`, `-24.5%`)**, and the **Early-2025 Tariff & AI CapEx Reset (`D8`, `-18.8%`)**.
 
 Traditional single-domain market indicators consistently fail institutional fiduciaries in two ways:
 1. **Multicollinear Redundancy & False Alarms:** Conventional valuation, volatility, and momentum indicators often measure overlapping market phenomena, generating premature or conflicting signals during healthy multi-year expansions.
@@ -16,10 +16,10 @@ Traditional single-domain market indicators consistently fail institutional fidu
 
 To solve both structural failures, this study introduces an **Information-Maximizing Orthogonal Synthesis Architecture** that distills seven distinct analytical domains into **13 mutually uncorrelated risk pillars**, and synthesizes those pillars into **Five Complementary Composite Summary Indicators** governed by a unified **Master Composite Summary Index**.
 
-Tested strictly out-of-sample with zero look-ahead bias across all **5,451 weekday business sessions (`5,256` NYSE exchange sessions with causal holiday forward-fill)** of the 20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-11-23`), our Composite Summary Indicator framework achieves:
-- **100% Early-Warning Sensitivity (`8 / 8` Dislocations Captured):** Every major market peak from 2007 to 2026 was preceded by an explicit composite bubble warning exceeding the `70.0%` critical alert gate (while spending only `14.82%` of all days at or above `70.0%` across the full 20-year timeline, with today's November 23, 2026 reading at **`7.4%`** following the late-November `VIX = 35.89` Crash-Liquidation Damper reset).
-- **225.2 Business Days (`89.4%` of a 252-Day Year) Mean Advance Warning Lead:** Institutional allocators receive nearly eleven calendar months of advance runway prior to cycle peaks to execute orderly, low-impact portfolio hedging.
-- **93.2% Mean Peak-to-Trough Regime Separation (`94.2%` Pre-Peak Average vs. `1.1%` Trough Average):** At every single crash trough (`D1`–`D8`), our directional crash-liquidation damper drives the composite risk score to `≤ 5.4%` (`0.0%`–`5.4%`, well beneath the `< 25.0%` accumulation floor), completely eliminating crash-bottom liquidations and triggering disciplined contrarian re-entry.
+Tested strictly out-of-sample with zero look-ahead bias across all **5,471 weekday business sessions (`5,275` NYSE exchange sessions with causal holiday forward-fill)** of the 20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-12-21`), our Composite Summary Indicator framework achieves:
+- **100% Early-Warning Sensitivity (`8 / 8` Dislocations Captured):** Every major market peak from 2007 to 2026 was preceded by an explicit composite bubble warning exceeding the `70.0%` critical alert gate (while spending only `14.71%` of all days at or above `70.0%` across the full 20-year timeline, with today's December 21, 2026 reading at **`29.2%`** following recovery from the mid-December `VIX = 25.40` pullback as `Λ_Crash` normalized to `100.0%`).
+- **225.1 Business Days (`89.3%` of a 252-Day Year) Mean Advance Warning Lead:** Institutional allocators receive nearly eleven calendar months of advance runway prior to cycle peaks to execute orderly, low-impact portfolio hedging.
+- **93.3% Mean Peak-to-Trough Regime Separation (`94.3%` Pre-Peak Average vs. `1.1%` Trough Average):** At every single crash trough (`D1`–`D8`), our directional crash-liquidation damper drives the composite risk score to `≤ 5.3%` (`0.0%`–`5.3%`, well beneath the `< 25.0%` accumulation floor), completely eliminating crash-bottom liquidations and triggering disciplined contrarian re-entry.
 - **75.8% Mean Drawdown Reduction (`+18.8%` Average Capital Saved per Dislocation):** Across the eight historical dislocations, an unhedged S&P 500 total-return allocation (`SPY`) suffered an average peak-to-trough loss of **`-24.9%`** (and up to **`-55.2%`** in the GFC), whereas the Composite-Hedged defensive allocation restricted average drawdowns to **`-6.0%`** (`-6.5%` under historical 3-month Treasury bill cash yields), saving **`+40.8` percentage points** of capital during the 2007–09 GFC and **`+25.8` percentage points** during the 2020 COVID crash, net of transaction friction and strictly causal 1-day execution lag.
 
 ---
@@ -74,7 +74,7 @@ Tested strictly out-of-sample with zero look-ahead bias across all **5,451 weekd
    - *B.3 Defensive Backtest Mechanics, Re-Entry Causality, 20-Year Portfolio Metrics & Actual T-Bill Rerun*
    - *B.4 Out-of-Sample Walk-Forward Integrity, Pre-2006 Crises (1987–2002), Damper Ablation, 4K Multi-Threshold (`75%/80%/85%`) Stratified Corridor Plot (`06_Multi_Threshold_Warning_Corridors_75_80_85_white.png`) & Version Lineage*
    - *B.5 Resolution of Calendar, Total-Return Scaling, Envelope Jensen Inequality & Event Nomenclature Conventions*
-   - *B.6 Current Live Regime Readings (November 23, 2026)*
+   - *B.6 Current Live Regime Readings (December 21, 2026)*
 
 ---
 
@@ -119,7 +119,7 @@ To ensure complete structural resilience across diverse market regimes—from cr
 
 ### 1.4 High-Level Empirical Scorecard Across the 20-Year Horizon (2006–2026)
 
-Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-11-23`, `N = 5,451` weekday business sessions / `5,256` NYSE exchange sessions)**, the table below summarizes the empirical performance of our Composite Summary Indicator suite across all eight historical market dislocations (`D1`–`D8`, where drawdowns reflect dividend-reinvested S&P 500 total-return series `SPY`):
+Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006-01-02` through `2026-12-21`, `N = 5,471` weekday business sessions / `5,275` NYSE exchange sessions)**, the table below summarizes the empirical performance of our Composite Summary Indicator suite across all eight historical market dislocations (`D1`–`D8`, where drawdowns reflect dividend-reinvested S&P 500 total-return series `SPY`):
 
 | Dislocation ID & Historical Event | Cycle Peak Date | Cycle Trough Date | Unhedged S&P 500 Total-Return Drawdown | Composite-Hedged Drawdown | Net Capital Saved (`ΔDD`) | Master Pre-Peak Max (`≥70%` Gate) | Master Trough Min (`<25%` Gate) | Advance Warning Lead (252d Window / 180d Window) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -131,7 +131,7 @@ Evaluated across the complete **20-Year Global Crisis & Expansion Horizon (`2006
 | **D6: 2020 COVID-19 Liquidity Shock** | `2020-02-19` | `2020-03-23` | `-33.7%` | `-7.9%` | **`+25.8%`** | `97.5%` | `5.4%` | **217d** (`86.1%`) / `155d` |
 | **D7: 2022 Rate Tightening & Tech Reset** | `2022-01-03` | `2022-10-12` | `-24.5%` | `-5.4%` | **`+19.1%`** | `98.7%` | `0.0%` | **252d** (`100.0%`) / `180d` |
 | **D8: Early-2025 Tariff & AI CapEx Reset** | `2025-02-19` | `2025-04-08` | `-18.8%` | `-3.7%` | **`+15.0%`** | `99.1%` | `0.0%` | **252d** (`100.0%`) / `144d` |
-| **20-Year Ensemble Mean (`D1`–`D8`)** | — | — | **`-24.9%`** | **`-6.0%`** | **`+18.8%`** | **`94.2%`** | **`1.1%`** | **225.2d** (`89.4%`) / `141.1d` |
+| **20-Year Ensemble Mean (`D1`–`D8`)** | — | — | **`-24.9%`** | **`-6.0%`** | **`+18.8%`** | **`94.3%`** | **`1.1%`** | **225.1d** (`89.3%`) / `141.1d` |
 
 In the four sections that follow, we examine each of the four flagship high-resolution 4K event-study visualizations from **Tab 8 ("Composite Summary Indicators")**, demonstrating visually and empirically how our Composite Indicators capture all eight market dislocations with extraordinary fidelity.
 
@@ -145,7 +145,7 @@ In the four sections that follow, we examine each of the four flagship high-reso
 
 ### 2.1 Executive Explanation of the Composite Indicator in This View
 
-When evaluating twenty years of equity market performance (**January 2, 2006 through November 23, 2026**), a standard linear chart introduces a severe optical distortion: because the S&P 500 price index compounded nearly sixfold from `1,268.80` in early January 2006 to **`7,237.17`** on November 23, 2026—and a `$100` dividend-reinvested S&P 500 total-return investment (`SPY`) compounded **`8.469×`** from `$100.0` to **`$846.9`**—early historical crises such as the **2007–09 Global Financial Crisis (`-55.2%` total-return drawdown)** appear compressed into flat, visually insignificant ripples at the bottom left of a linear chart, while routine percentage pullbacks in 2025–2026 appear towering by comparison.
+When evaluating twenty years of equity market performance (**January 2, 2006 through December 21, 2026**), a standard linear chart introduces a severe optical distortion: because the S&P 500 price index compounded nearly sixfold from `1,268.80` in early January 2006 to **`7,349.16`** on December 21, 2026—and a `$100` dividend-reinvested S&P 500 total-return investment (`SPY`) compounded **`8.605×`** from `$100.0` to **`$860.5`**—early historical crises such as the **2007–09 Global Financial Crisis (`-55.2%` total-return drawdown)** appear compressed into flat, visually insignificant ripples at the bottom left of a linear chart, while routine percentage pullbacks in 2025–2026 appear towering by comparison.
 
 To eliminate this compounding illusion and evaluate our **Master Composite Summary Index (`I^*`)** on a level playing field across all two decades, **Executive View I** transforms the S&P 500 into a **Scale-Invariant Logarithmic Growth Index (`L_SPY(t)`)** anchored at `100.0` at the start of 2006. On this scale, an equal percentage drawdown (for example, `-20%`) produces the **exact same vertical drop** whether it occurs in 2008, 2018, 2020, or 2025.
 
@@ -166,9 +166,9 @@ Within this unified view, the **Master Composite Summary Index** operates as an 
 ### 2.3 Detailed Walkthrough of the Plot, Axes & Labeled Callouts
 
 1. **Horizontal & Vertical Axis Architecture:**
-   - **Horizontal Axis (X):** Displays the daily timeline across **5,451 weekday business sessions (`5,256` NYSE exchange sessions with causal holiday forward-fill)** from **January 2, 2006 through November 23, 2026**, featuring major annual tick marks (`2006`–`2026`) and minor quarterly tick marks (`Q2`, `Q3`, `Q4`) for precise chronological inspection.
-   - **Primary Left Vertical Axis (Y1):** Displays the **Scale-Invariant Total-Return Log-Growth Index (`L_SPY(t) = 100 × [1 + ln(SPY_t / SPY_0)]`)** with major ticks every `25` units (`25` to `350`) and minor ticks every `5` units. Starting at `100.0` on January 2, 2006, the index drops to a 20-year low of **`45.7`** at the March 9, 2009 GFC trough (`D1`) and reaches **`313.6`** by November 23, 2026.
-   - **Secondary Right Vertical Axis (Y2):** Provides an intuitive executive cross-reference by mapping the logarithmic index directly onto a **Cumulative `$100` Total-Return Wealth Scale (`$100 × SPY_t / SPY_0`)**, ranging from `$58.1` at the March 2009 GFC trough and `$100.0` at January 2, 2006 to **`$846.9`** on November 23, 2026 (corresponding to the S&P 500 price index closing at **`7,237.17`**).
+   - **Horizontal Axis (X):** Displays the daily timeline across **5,471 weekday business sessions (`5,275` NYSE exchange sessions with causal holiday forward-fill)** from **January 2, 2006 through December 21, 2026**, featuring major annual tick marks (`2006`–`2026`) and minor quarterly tick marks (`Q2`, `Q3`, `Q4`) for precise chronological inspection.
+   - **Primary Left Vertical Axis (Y1):** Displays the **Scale-Invariant Total-Return Log-Growth Index (`L_SPY(t) = 100 × [1 + ln(SPY_t / SPY_0)]`)** with major ticks every `25` units (`25` to `350`) and minor ticks every `5` units. Starting at `100.0` on January 2, 2006, the index drops to a 20-year low of **`45.7`** at the March 9, 2009 GFC trough (`D1`) and reaches **`315.2`** by December 21, 2026.
+   - **Secondary Right Vertical Axis (Y2):** Provides an intuitive executive cross-reference by mapping the logarithmic index directly onto a **Cumulative `$100` Total-Return Wealth Scale (`$100 × SPY_t / SPY_0`)**, ranging from `$58.1` at the March 2009 GFC trough and `$100.0` at January 2, 2006 to **`$860.5`** on December 21, 2026 (corresponding to the S&P 500 price index closing at **`7,349.16`**).
 
 2. **Visual Proof of 100% Early-Warning Pairing (`Amber → Crimson` Sequence):**
    - Inspecting the timeline from left to right reveals an unbroken visual law across all twenty years: **not a single crimson contraction corridor (`D1` through `D8`) ever occurs "out of the blue."**
@@ -180,7 +180,7 @@ Within this unified view, the **Master Composite Summary Index** operates as an 
    - **`D4 (Jul 2015, -13.0%)` & `D5 (Q4 2018 Fed QT & Trade-War Shock, Sep 2018, -19.3%)`:** Highlights the 2015–16 China/energy industrial recession (`251d` lead in the 252d window; `42d` in the 180d window) and the Q4 2018 Federal Reserve Quantitative Tightening bear market (`210d` lead in the 252d window; `150d` in the 180d window).
    - **`D6: COVID-19 Peak (Feb 19, 2020, L_SPY = 228.3, -33.7%)`:** Demonstrates that even when an exogenous catalyst triggers a rapid crash, internal market fragility (repo-market strain, extreme options skew, and valuation stretch) had already illuminated a **217-day** (`155d` in the 180d window) amber warning corridor prior to February 2020, followed by an immediate bottom re-entry signal (`5.4%` composite score) at the March 23, 2020 trough (`L_SPY = 187.2`).
    - **`D7: 2022 Rate Reset (Jan 3, 2022, L_SPY = 266.0, -24.5%)`:** Preceded by a **252-day** (`180d` in the 180d window) amber corridor throughout the 2021 liquidity-fueled valuation peak, followed by a clean trough reset (`0.0%` composite score) in October 2022 (`L_SPY = 237.9`).
-   - **`D8: Early-2025 Tariff & AI CapEx Reset (Feb 19, 2025, L_SPY = 295.3, -18.8%)` & `Nov 23, 2026 Regime (L_SPY = 313.6, Master Score = 7.4%)`:** Captures the February–April 2025 tariff and AI valuation reset preceded by a **252-day** (`144d` in the 180d window) warning corridor, and tracks the subsequent expansion and late-November 2026 volatility flush (`$846.9` total-return wealth; S&P 500 closing at **`7,237.17`**, with the live Master Composite Score at **`7.4%`** following the `VIX = 35.89` Crash-Liquidation Damper reset).
+   - **`D8: Early-2025 Tariff & AI CapEx Reset (Feb 19, 2025, L_SPY = 295.3, -18.8%)` & `Dec 21, 2026 Regime (L_SPY = 315.2, Master Score = 29.2%)`:** Captures the February–April 2025 tariff and AI valuation reset preceded by a **252-day** (`144d` in the 180d window) warning corridor, and tracks the subsequent expansion and mid-December 2026 rebound (`$860.5` total-return wealth; S&P 500 closing at **`7,349.16`**, with the live Master Composite Score at **`29.2%`** — Neutral `25%–50%` zone after recovering from the Dec 15 `VIX = 25.40` dip as `Λ_Crash` normalized to `100.0%`).
 
 ---
 
@@ -220,7 +220,7 @@ By plotting the **Pre-Peak Maximum** of each of the five indicators alongside th
 
 2. **Cross-Indicator Consensus Above the `70.0%` Pre-Peak Warning Gate (`100%` Master Hit Rate Across `D1`–`D8`):**
    - Examining the five upper trajectories across `D1` through `D8` reveals strong multi-indicator consensus above the `70.0%` red dashed warning gate:
-     - **Master Composite Pre-Peak Max (`I_peak^*`, Solid Blue Circle Line):** Exceeds `70.0%` on **8 out of 8 dislocations (`100%` hit rate)**, averaging **`94.2%`** across the eight peaks (`81.6%` to `99.1%`).
+     - **Master Composite Pre-Peak Max (`I_peak^*`, Solid Blue Circle Line):** Exceeds `70.0%` on **8 out of 8 dislocations (`100%` hit rate)**, averaging **`94.3%`** across the eight peaks (`81.6%` to `99.1%`).
      - **Directional Mahalanobis Pre-Peak Max (`I_peak^Mahal`, Dashed Vermilion Square Line):** Averages **`96.4%`** (`75.9%` to `100.0%`, exceeding `70.0%` on 8/8 peaks), demonstrating high sensitivity to multidimensional tail coincidence.
      - **Sparse PCA Pre-Peak Max (`I_peak^SPCA`, Dashed Purple Plus Line):** Averages **`94.6%`** (`80.5%` to `100.0%`, exceeding `70.0%` on 8/8 peaks), isolating concentrated sector and derivatives fragility.
      - **LEI Percentile Diffusion Pre-Peak Max (`I_peak^Diff`, Dash-Dot Green Triangle Line):** Averages **`90.1%`** (`82.6%` to `96.1%`, exceeding `70.0%` on 8/8 peaks), proving broad cross-pillar participation before every crash.
@@ -269,7 +269,7 @@ Averaging the S&P 500 trajectory (indexed to `100.0` at `θ = 0.0`) alongside al
 2. **Phase I (`θ ∈ [-1.0, 0.0]`): The Pre-Peak Divergence Between Rising Prices and Elevated Risk:**
    - **Buildup Origin (`θ = -1.0`, 180 Business Days Before Peak):** Roughly eight calendar months before the average market peak, the S&P 500 stands at **`86.9`** (meaning the index will rally another **`+15.1%`** before topping at `100.0`). Yet even at `θ = -1.0`, all five in-window causal 126-day trailing warning envelopes (`E_126(t) = min(max_{τ ∈ [t-125, t]} I(τ), I_peak,180)`) are already firmly entrenched above the `70.0%` warning gate—and strictly bounded by each indicator's 180-day pre-peak maximum average in full compliance with Jensen's inequality (`max_θ E[E_126(θ)] ≤ E[max_θ I(θ)]`):
      - **Directional Mahalanobis (`I^Mahal`):** `96.0%` at `θ = -1.0` (`max = 96.4% ≤ 96.4%` mean peak)
-     - **Master Composite (`I^*`):** `91.4%` at `θ = -1.0` (`max = 94.1% ≤ 94.2%` mean peak)
+     - **Master Composite (`I^*`):** `91.4%` at `θ = -1.0` (`max = 94.1% ≤ 94.3%` mean peak)
      - **LEI Percentile Diffusion (`I^Diff`):** `87.4%` at `θ = -1.0` (`max = 89.0% ≤ 90.1%` mean peak)
      - **Sparse PCA (`I^SPCA`):** `86.9%` at `θ = -1.0` (`max = 93.8% ≤ 94.6%` mean peak)
      - **Dynamic Factor Nowcast (`I^DFM`):** `77.8%` at `θ = -1.0` (`max = 85.6% ≤ 87.7%` mean peak)
@@ -284,7 +284,7 @@ Averaging the S&P 500 trajectory (indexed to `100.0` at `θ = 0.0`) alongside al
 
 # Section 5: Institutional Capital Preservation & Early-Warning Lead Cushion Profile
 
-> **Section Summary:** *Translating our Master Composite signals into a disciplined, cost-inclusive (`15 bps`, 1-day execution lag) defensive allocation cuts average dislocation drawdowns by `75.8%`—reducing the mean S&P 500 loss from `-24.9%` to `-6.0%` (`+18.8%` capital saved per event)—while providing a `225.2`-day (`89.4%` of a trading year) average advance warning cushion.*
+> **Section Summary:** *Translating our Master Composite signals into a disciplined, cost-inclusive (`15 bps`, 1-day execution lag) defensive allocation cuts average dislocation drawdowns by `75.8%`—reducing the mean S&P 500 loss from `-24.9%` to `-6.0%` (`+18.8%` capital saved per event)—while providing a `225.1`-day (`89.3%` of a trading year) average advance warning cushion.*
 
 ---
 
@@ -294,7 +294,7 @@ For an investment committee, endowment, pension fund, or family office, the ulti
 1. **How much drawdown capital does the indicator actually save during major market dislocations?** When factoring in realistic institutional trading friction (`15 bps` turnover cost) and defensive cash yields (`4.0%` annualized), how effectively does scaling equity exposure via the Master Composite Summary Index protect the portfolio compared to an unhedged S&P 500 benchmark?
 2. **How much advance lead time does the committee have to act?** Institutional portfolios cannot pivot billions of dollars overnight without incurring severe market-impact slippage. They require months—not hours—of advance warning before a liquidity freeze begins.
 
-**Executive View IV** directly answers both questions across all eight dislocations (`D1`–`D8`) from 2006 through November 2026 by contrasting the **Realized Unhedged S&P 500 Dislocation Drawdown (`|DD_SPY|`)** against the **Composite-Hedged Defensive Portfolio Drawdown (`|DD_Def|`)**, quantifying the **Net Dislocation Capital Saved (`ΔDD_saved = |DD_SPY| - |DD_Def|`)**, and plotting the **Early-Warning Lead Cushion** both as a percentage of a standard `252`-day trading year and in exact trading days.
+**Executive View IV** directly answers both questions across all eight dislocations (`D1`–`D8`) from 2006 through December 2026 by contrasting the **Realized Unhedged S&P 500 Dislocation Drawdown (`|DD_SPY|`)** against the **Composite-Hedged Defensive Portfolio Drawdown (`|DD_Def|`)**, quantifying the **Net Dislocation Capital Saved (`ΔDD_saved = |DD_SPY| - |DD_Def|`)**, and plotting the **Early-Warning Lead Cushion** both as a percentage of a standard `252`-day trading year and in exact trading days.
 
 ---
 
@@ -325,8 +325,8 @@ For an investment committee, endowment, pension fund, or family office, the ulti
      - **`D5 (2018 Q4 Fed QT & Trade-War Shock)`:** Unhedged loss of `19.3%` cut to `5.5%` → **`+13.8%` capital saved**.
      - **`D2 (2010 Euro/Flash)` & `D4 (2015–16 China/Energy)`:** **`+12.3%`** and **`+9.0%`** capital saved, respectively.
 
-3. **Institutional Execution Runway (`225.2`-Day / `89.4%` Mean Early-Warning Lead Cushion):**
-   - **Early-Warning Lead Cushion (Dotted Amber Triangle Line at Top):** Demonstrates that the Master Composite Summary Index crosses the `70.0%` warning threshold between **125 trading days (`49.6%` of a trading year in `D3`)** and **252 trading days (`100.0%` of a trading year in `D2`, `D7`, `D8`)** prior to every cycle peak—averaging **225.2 trading days (`89.4%` of a full trading year)**.
+3. **Institutional Execution Runway (`225.1`-Day / `89.3%` Mean Early-Warning Lead Cushion):**
+   - **Early-Warning Lead Cushion (Dotted Amber Triangle Line at Top):** Demonstrates that the Master Composite Summary Index crosses the `70.0%` warning threshold between **125 trading days (`49.6%` of a trading year in `D3`)** and **252 trading days (`100.0%` of a trading year in `D2`, `D7`, `D8`)** prior to every cycle peak—averaging **225.1 trading days (`89.3%` of a full trading year)**.
    - This consistent multi-month runway ensures that institutional investment committees never have to chase liquidity during a panic; defensive hedges and allocation shifts can be staged methodically into strength months before the market turns.
 
 ---
@@ -407,7 +407,7 @@ In a conventional risk model, indicators are combined without regard to whether 
 ### A.6 License & Confidentiality Attestation
 
 - **Document Title:** *High-Fidelity 20-Year Dislocation Event Study & Composite Regime Synthesis (2006–2026)*
-- **Version:** `v1.2.0` (SemVer, Engine `v3.9.0`) — Data Horizon Updated Through **November 23, 2026**
+- **Version:** `v1.2.0` (SemVer, Engine `v3.9.3`) — Data Horizon Updated Through **December 21, 2026**
 - **Security Classification:** **CONFIDENTIAL — PROPRIETARY INTELLECTUAL PROPERTY**
 - **License Terms:** Licensed under **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (`CC-BY-NC-ND 4.0`)**.
   - **Attribution (`BY`):** Any permitted internal reference must credit the *Market Bubble Detector & Structural Break System Research Team*.
@@ -418,7 +418,7 @@ In a conventional risk model, indicators are combined without regard to whether 
 
 # Appendix B: Institutional Due-Diligence & Third-Party Technical Q&A (IP-Protected Audit)
 
-> **Appendix B Summary & IP Notice:** *This Appendix addresses the six categories of institutional due-diligence inquiries submitted during external review—spanning (1) Full-Period False-Alarm & Forward Return/Drawdown Profiles, (2) Lead-Time Definitions & Window Alignment, (3) Defensive Backtest Mechanics & Historical Treasury-Bill Reruns, (4) Out-of-Sample Walk-Forward Integrity, Pre-2006 Crisis Audits, Damper Ablations & Parameter Sensitivity, (5) Report Harmonization & Scaling Conventions, and (6) Live November 23, 2026 Regime Readings. Every inquiry is answered first at the **Executive Summary Level**, followed by an **IP-Protected Technical Justification** that substantiates all empirical claims while safeguarding proprietary parameterizations under `CC-BY-NC-ND 4.0` Confidential IP protection.*
+> **Appendix B Summary & IP Notice:** *This Appendix addresses the six categories of institutional due-diligence inquiries submitted during external review—spanning (1) Full-Period False-Alarm & Forward Return/Drawdown Profiles, (2) Lead-Time Definitions & Window Alignment, (3) Defensive Backtest Mechanics & Historical Treasury-Bill Reruns, (4) Out-of-Sample Walk-Forward Integrity, Pre-2006 Crisis Audits, Damper Ablations & Parameter Sensitivity, (5) Report Harmonization & Scaling Conventions, and (6) Live December 21, 2026 Regime Readings. Every inquiry is answered first at the **Executive Summary Level**, followed by an **IP-Protected Technical Justification** that substantiates all empirical claims while safeguarding proprietary parameterizations under `CC-BY-NC-ND 4.0` Confidential IP protection.*
 
 ---
 
@@ -427,20 +427,20 @@ In a conventional risk model, indicators are combined without regard to whether 
 ### Q1.1 & Q1.2: Full-Period Daily Score Distribution (2006–2026) & Share of Days at or Above `70.0%`
 
 #### Executive-Level Answer
-A natural concern with any early-warning system that captures `8 out of 8` major market dislocations is whether the indicator simply stays elevated ("cries wolf") most of the time. Across the entire 20-year horizon (**January 2, 2006 – November 23, 2026**, `N = 5,451` business-day sessions), the **Master Composite Summary Index (`I^*`)** spends **only `14.82%` of all days (`808 / 5,451` sessions)** at or above the `70.0%` warning gate, while spending **`85.18%` of all days below `70.0%`** (and **`44.41%` of all days (`2,421` sessions) below the `25.0%` accumulation floor**). The full-period mean of the Master Composite is **`34.70%`** (median **`32.01%`**), confirming that `≥ 70.0%` alerts are selective, high-conviction regime warnings rather than a permanently elevated bias.
+A natural concern with any early-warning system that captures `8 out of 8` major market dislocations is whether the indicator simply stays elevated ("cries wolf") most of the time. Across the entire 20-year horizon (**January 2, 2006 – December 21, 2026**, `N = 5,471` business-day sessions), the **Master Composite Summary Index (`I^*`)** spends **only `14.71%` of all days (`805 / 5,471` sessions)** at or above the `70.0%` warning gate, while spending **`85.29%` of all days below `70.0%`** (and **`44.64%` of all days (`2,442` sessions) below the `25.0%` accumulation floor**). The full-period mean of the Master Composite is **`34.64%`** (median **`31.99%`**), confirming that `≥ 70.0%` alerts are selective, high-conviction regime warnings rather than a permanently elevated bias.
 
 #### IP-Protected Technical Justification & Year-by-Year Audit
-Each of the five Composite Summary Indicators is calibrated so that its unconditional distribution remains centered in benign territory (`26%–39%` mean) and crosses `70.0%` only when multiple orthogonal risk pillars simultaneously enter upper-tail territory (`~13%–17%` of historical sessions). When unanimous five-indicator agreement (`ALL 5 ON ≥ 70.0%`) is required, the active duty cycle drops to just **`3.91%` of all days (`213 / 5,451` sessions)**.
+Each of the five Composite Summary Indicators is calibrated so that its unconditional distribution remains centered in benign territory (`26%–39%` mean) and crosses `70.0%` only when multiple orthogonal risk pillars simultaneously enter upper-tail territory (`~13%–17%` of historical sessions). When unanimous five-indicator agreement (`ALL 5 ON ≥ 70.0%`) is required, the active duty cycle drops to just **`3.89%` of all days (`213 / 5,471` sessions)**.
 
-**Table B.1a — Full-Period Duty Cycle & Distributional Moments Across All 5 Summary Indicators (`2006-01-02` to `2026-11-23`, `N = 5,451`)**
+**Table B.1a — Full-Period Duty Cycle & Distributional Moments Across All 5 Summary Indicators (`2006-01-02` to `2026-12-21`, `N = 5,471`)**
 
-| Summary Indicator | Sessions `≥ 70.0%` (Alert) | Share `≥ 70.0%` | Sessions `< 25.0%` (Accumulation) | Share `< 25.0%` | 20-Year Mean | 20-Year Median | Live Reading (`2026-11-23`) |
+| Summary Indicator | Sessions `≥ 70.0%` (Alert) | Share `≥ 70.0%` | Sessions `< 25.0%` (Accumulation) | Share `< 25.0%` | 20-Year Mean | 20-Year Median | Live Reading (`2026-12-21`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Master Composite (`I^*`)** | `808 / 5,451` | **`14.82%`** | `2,421 / 5,451` | **`44.41%`** | `34.70%` | `32.01%` | **`7.36%`** |
-| **2. Directional Mahalanobis (`I^Mahal`)** | `814 / 5,451` | **`14.93%`** | `2,748 / 5,451` | **`50.41%`** | `32.12%` | `24.71%` | **`5.08%`** |
-| **3. Dynamic Factor Nowcast (`I^DFM`)** | `823 / 5,451` | **`15.10%`** | `2,696 / 5,451` | **`49.46%`** | `32.23%` | `25.69%` | **`8.47%`** |
-| **4. LEI Percentile Diffusion (`I^Diff`)** | `953 / 5,451` | **`17.48%`** | `1,994 / 5,451` | **`36.58%`** | `39.04%` | `38.52%` | **`30.68%`** |
-| **5. Sparse PCA Concentration (`I^SPCA`)** | `704 / 5,451` | **`12.92%`** | `3,224 / 5,451` | **`59.15%`** | `26.45%` | `13.53%` | **`3.25%`** |
+| **1. Master Composite (`I^*`)** | `805 / 5,471` | **`14.71%`** | `2,442 / 5,471` | **`44.64%`** | `34.64%` | `31.99%` | **`29.18%`** |
+| **2. Directional Mahalanobis (`I^Mahal`)** | `815 / 5,471` | **`14.90%`** | `2,766 / 5,471` | **`50.56%`** | `32.05%` | `24.59%` | **`39.88%`** |
+| **3. Dynamic Factor Nowcast (`I^DFM`)** | `823 / 5,471` | **`15.04%`** | `2,717 / 5,471` | **`49.66%`** | `32.13%` | `25.42%` | **`7.13%`** |
+| **4. LEI Percentile Diffusion (`I^Diff`)** | `953 / 5,471` | **`17.42%`** | `2,013 / 5,471` | **`36.79%`** | `38.95%` | `38.47%` | **`54.95%`** |
+| **5. Sparse PCA Concentration (`I^SPCA`)** | `704 / 5,471` | **`12.87%`** | `3,243 / 5,471` | **`59.28%`** | `26.36%` | `13.39%` | **`1.57%`** |
 
 To provide full visibility into the daily behavior of the Master Composite Score across every calendar year from 2006 through 2026 without disclosing proprietary daily weight trajectories, **Table B.1b** reports the complete annual distribution alongside each year's realized S&P 500 total-return performance and maximum intra-year drawdown:
 
@@ -468,7 +468,7 @@ To provide full visibility into the daily behavior of the Master Composite Score
 | **2023** | `260` | `31.9%` | `29.7%` | `89.4%` | `0.0%` | `33` | `12.7%` | `+26.2%` | `-10.0%` |
 | **2024** | `262` | `41.5%` | `46.4%` | `99.1%` | `0.0%` | `56` | `21.4%` | `+24.9%` | `-8.4%` |
 | **2025** | `261` | `32.5%` | `26.8%` | `97.5%` | `0.0%` | `34` | `13.0%` | `+17.7%` | `-18.8%` |
-| **2026** *(to Nov 23)* | `233` | `41.6%` | `46.0%` | `98.6%` | `0.0%` | `33` | `14.2%` | `+6.7%` | `-11.5%` |
+| **2026** *(to Dec 21)* | `253` | `39.2%` | `41.6%` | `98.6%` | `0.0%` | `33` | `13.0%` | `+8.5%` | `-11.6%` |
 
 ---
 
@@ -480,7 +480,7 @@ Because the daily Master Composite Index fluctuates near the `70.0%` boundary du
 2. **Low Standalone False-Alarm Cost:** In the minority of crossings (`2013–2014` QE expansion and `2016–2017` low-vol grind) where a `>10%` drawdown did not materialize within 18 months, the market experienced intermediate `-5.7%` to `-10.1%` pullbacks while defensive cash earned positive yield—and requiring either **multi-day persistence (`≥ 5` active days)** or **multi-indicator consensus (`≥ 4 of 5` indicators ON)** filters out transient 1–2 day spikes entirely.
 
 #### IP-Protected Technical Justification & Complete 66-Crossing Audit Table
-**Table B.1c** enumerates all **66 de-clustered crossing episodes (`C01`–`C66`)** above `70.0%` from January 2006 through November 2026, reporting the onset date, end date, number of active sessions `≥ 70.0%`, peak Master Score, and exact forward **6-month (`126d`)**, **12-month (`252d`)**, and **18-month (`378d`)** cumulative total return (`Ret`) and worst peak-to-trough drawdown (`MaxDD`) within each forward window:
+**Table B.1c** enumerates all **66 de-clustered crossing episodes (`C01`–`C66`)** above `70.0%` from January 2006 through December 2026, reporting the onset date, end date, number of active sessions `≥ 70.0%`, peak Master Score, and exact forward **6-month (`126d`)**, **12-month (`252d`)**, and **18-month (`378d`)** cumulative total return (`Ret`) and worst peak-to-trough drawdown (`MaxDD`) within each forward window:
 
 **Table B.1c — Complete Audit of All 66 Separate Crossing Episodes (`I^* ≥ 70.0%`, `>20d` Cool-Off Gap, `2006–2026`)**
 
@@ -575,7 +575,7 @@ If an allocator requires that a pre-peak warning occur when the index is *above*
 ### Q1.5: Why Does the Raw Daily Master Composite Oscillate, and How Is It Filtered to Predict a New Dislocation Without Whipsaw?
 
 #### Executive-Level Answer: The "Seismograph vs. Structural Envelope" Principle
-When raw, unsmoothed daily observations of the **Master Composite Index (`I^*`)** are plotted across a 20-year (`5,451`-session) axis, they appear to oscillate rapidly for two structural reasons:
+When raw, unsmoothed daily observations of the **Master Composite Index (`I^*`)** are plotted across a 20-year (`5,471`-session) axis, they appear to oscillate rapidly for two structural reasons:
 1. **Optical Compression (`252` Trading Days per Inch):** On a 20-year chart, an entire calendar month (`21` trading days) is narrower than a millimeter. Even a warning regime that remains elevated above `70%` for **6 to 8 weeks** (`30–40` trading days) looks like a thin vertical spike when plotted as raw daily points.
 2. **High-Frequency Derivatives & Microstructure Sensors ("Market Seismograph"):** Unlike slow-moving quarterly valuation ratios (such as CAPE alone), our 13 orthogonal pillars intentionally include **daily options tail-risk skew (`^SKEW`), VIX term-structure inversions (`VIX1D/VIX3M`), cross-asset volatility ratios (`OVX/VIX`), and 3D topological herding (`TDA`)**. When institutional options desks suddenly bid up crash protection or dealer gamma flips, the raw daily Master Composite registers an immediate **"seismic tremor" (`80%–99%`)**. When short-term volatility mean-reverts a few days later while the equity index keeps grinding higher, the raw daily reading relaxes toward its `~32%` baseline.
 
@@ -596,7 +596,7 @@ To predict a **new** dislocation in real time at day $t$ with zero look-ahead bi
 
 #### High-Resolution 4K Visualization: Scale-Invariant Log-Growth vs. Smooth Causal Master Composite Envelope (`4096 × 3072`)
 
-To visually audit the full-period behavior of the **Master Composite Index (`I^*`)** across all 5,451 business-day sessions—both inside and outside the eight dislocation windows—**Appendix B View I** below plots the **Scale-Invariant Total-Return Log-Growth Index (`L_SPY(t)`)** on the **Primary Left Vertical Axis (Y1)** (`25` to `350`, major ticks every `25` units, minor ticks every `5` units; `100.0` on January 2, 2006, `45.7` at the March 9, 2009 GFC trough `D1`, and `313.6` on November 23, 2026) directly against the bold **Smooth Causal Master Composite Warning Envelope / 21-Day Regime Trajectory (`I^*`)** on the **Secondary Right Vertical Axis (Y2)** (`0%` to `100%`), preserving all amber early-warning corridors, crimson contraction corridors (`D1`–`D8`), and red/green peak and trough callout arrows:
+To visually audit the full-period behavior of the **Master Composite Index (`I^*`)** across all 5,471 business-day sessions—both inside and outside the eight dislocation windows—**Appendix B View I** below plots the **Scale-Invariant Total-Return Log-Growth Index (`L_SPY(t)`)** on the **Primary Left Vertical Axis (Y1)** (`25` to `350`, major ticks every `25` units, minor ticks every `5` units; `100.0` on January 2, 2006, `45.7` at the March 9, 2009 GFC trough `D1`, and `315.2` on December 21, 2026) directly against the bold **Smooth Causal Master Composite Warning Envelope / 21-Day Regime Trajectory (`I^*`)** on the **Secondary Right Vertical Axis (Y2)** (`0%` to `100%`), preserving all amber early-warning corridors, crimson contraction corridors (`D1`–`D8`), and red/green peak and trough callout arrows:
 
 ![Appendix B View I: Scale-Invariant S&P 500 Log-Growth vs. Smooth Causal Master Composite Envelope (I*)](./05_Log_Growth_vs_Master_Composite_white.png)
 
@@ -670,7 +670,7 @@ Why did `D4` and `D5` appear to have slightly shorter pulses on an unadjusted 21
 | **D6 (`2020-02-19`)** | `2019-07-17` | **`155d`** | `70 / 181d` (`38.7%`) | `2019-04-22` | **`217d`** | `73 / 253d` (`28.9%`) | `2019-01-04` | `293d` |
 | **D7 (`2022-01-03`)** | `2021-04-26` | **`180d`** | `119 / 181d` (`65.7%`) | `2021-01-14` | **`252d`** | `187 / 253d` (`73.9%`) | `2020-06-05` | `411d` |
 | **D8 (`2025-02-19`)** | `2024-08-01` | **`144d`** | `25 / 181d` (`13.8%`) | `2024-03-04` | **`252d`** | `34 / 253d` (`13.4%`) | `2023-01-12` | `549d` |
-| **Ensemble Mean** | — | **`141.1d`** | **`34.6 / 181d` (`19.1%`)** | — | **`225.2d`** | **`52.3 / 253d` (`20.7%`)** | — | **`457.8d`** |
+| **Ensemble Mean** | — | **`141.1d`** | **`34.6 / 181d` (`19.1%`)** | — | **`225.1d`** | **`52.3 / 253d` (`20.7%`)** | — | **`457.8d`** |
 
 ---
 
@@ -692,7 +692,7 @@ Why did `D4` and `D5` appear to have slightly shorter pulses on an unadjusted 21
 ### Q3.3 & Q3.4: 20-Year Return, Volatility & Turnover vs. Buy-and-Hold, and Rerun with Actual Historical T-Bill Yields (`2006–2026`)
 
 #### Executive-Level Answer
-We evaluate all three portfolio rules across the full 20-year horizon (`2006-01-02` to `2026-11-23`, net of `15 bps` transaction costs and `1`-day execution lag) under **both** the baseline flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (`DTB3`, which averaged `1.88%` from 2006 to 2026, including the `0.03%–0.15%` ZIRP era during 2009–2015 and 2020–2021)**:
+We evaluate all three portfolio rules across the full 20-year horizon (`2006-01-02` to `2026-12-21`, net of `15 bps` transaction costs and `1`-day execution lag) under **both** the baseline flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (`DTB3`, which averaged `1.88%` from 2006 to 2026, including the `0.03%–0.15%` ZIRP era during 2009–2015 and 2020–2021)**:
 1. **Rerun of Plot 4 Dislocation Drawdowns with Actual Historical T-Bill Yields:** Replacing the flat `4.00%` cash rate with actual historical 3-month T-Bill yields changes the 8-event mean defensive drawdown by only **`+0.50` percentage points**—from **`-6.01%` (`+18.84%` saved)** to **`-6.51%` (`+18.34%` saved, a `73.8%` drawdown reduction)**—because most crash windows are short (`1–7` months) and `D1` (`2007–08`) began when T-Bill yields were still `4.36%–1.37%`.
 2. **Full 20-Year Portfolio Trade-Off across Rules:**
    - **Pure Capital-Preservation Envelope Rule (`w_def`, Plot 4):** Designed as an ultra-low-volatility tail-hedge overlay (`4.84%` annualized volatility vs. `18.85%` for Buy-and-Hold, MaxDD **`-14.41%`** vs. **`-55.19%`**, low turnover of **`19.3% / yr`**, and higher Sharpe ratio **`0.53` vs. `0.46`** under actual T-Bills), trading off upside bull-market participation (`4.31%–6.14%` CAGR) for a `74%` reduction in volatility and maximum drawdown.
@@ -700,11 +700,11 @@ We evaluate all three portfolio rules across the full 20-year horizon (`2006-01-
    - **Signed Mahalanobis Dynamic Exposure (`w_mahal`, Tab 6, `2%` Rebalance Deadband):** Achieves **`9.17%` CAGR (`4%` cash) / `8.75%` CAGR (actual T-Bills)** with **`14.84%` volatility** (a `21.3%` volatility reduction) and **`-43.42%` MaxDD**.
 
 #### IP-Protected Technical Justification & Comparative Backtest Tables
-**Table B.3a — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-11-23`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical 3M T-Bill Yields)**
+**Table B.3a — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-12-21`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical 3M T-Bill Yields)**
 
 | Portfolio Strategy & Cash-Yield Assumption | Final `$100` Wealth | CAGR (`%`) | Annualized Vol (`%`) | Max Drawdown (`%`) | Sharpe Ratio | Annual Turnover (`%/yr`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$846.9`** | **`10.38%`** | `18.89%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(TBill)* | `0.0%` |
+| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$860.5`** | **`10.42%`** | `18.89%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(TBill)* | `0.0%` |
 | **2a. Dynamic Consensus Tactical Overlay (`w_tac`, `4.0%` Cash)** | **`$753.7`** | **`10.16%`** | `19.27%` | **`-44.95%`** | `0.32` | `1,548.4%` |
 | **2b. Dynamic Consensus Tactical Overlay (`w_tac`, Actual T-Bill)** | **`$737.5`** | **`10.05%`** | `19.27%` | **`-45.30%`** | **`0.43`** | `1,548.4%` |
 | **3a. Signed Mahalanobis Exposure (`w_mahal`, `4.0%` Cash, `2%` Deadband)** | **`$665.1`** | **`9.17%`** | **`14.84%`** | **`-43.42%`** | `0.35` | `824.2%` |
@@ -793,8 +793,8 @@ The framework is highly robust to threshold and window perturbations—there is 
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`W = 126` Business Days (~6 Months)** | **`8 / 8` Hits** (`96.5d`) | **`8 / 8` Hits** (`96.0d`) | **`8 / 8` Hits** (`96.0d`) | **`8 / 8` Hits** (`96.0d`) | `7 / 8` Hits (`89.2d`) | `6 / 8` Hits (`79.5d`) |
 | **`W = 180` Business Days (~8.5 Months)** | **`8 / 8` Hits** (`144.8d`) | **`8 / 8` Hits** (`144.1d`) | **`8 / 8` Hits** (`141.1d`) | **`8 / 8` Hits** (`139.9d`) | **`8 / 8` Hits** (`127.9d`) | `7 / 8` Hits (`110.0d`) |
-| **`W = 252` Business Days (~1 Year)** | **`8 / 8` Hits** (`225.8d`) | **`8 / 8` Hits** (`225.2d`) | **`8 / 8` Hits** (`225.2d`) | **`8 / 8` Hits** (`224.4d`) | **`8 / 8` Hits** (`224.4d`) | **`8 / 8` Hits** (`223.0d`) |
-| **Full-Horizon Duty Cycle (`% of All Days`)** | `24.19%` | `19.34%` | `14.86%` | **`10.93%`** | **`7.79%`** | **`5.22%`** |
+| **`W = 252` Business Days (~1 Year)** | **`8 / 8` Hits** (`225.8d`) | **`8 / 8` Hits** (`225.1d`) | **`8 / 8` Hits** (`225.1d`) | **`8 / 8` Hits** (`224.4d`) | **`8 / 8` Hits** (`224.4d`) | **`8 / 8` Hits** (`223.0d`) |
+| **Full-Horizon Duty Cycle (`% of All Days`)** | `24.19%` | `19.34%` | `14.71%` | **`10.88%`** | **`7.80%`** | **`5.23%`** |
 | **Conditional 18m Dislocation Risk (`P(DD ≤ -12.5% given I^* ≥ Gate)`)** | `60.4%` | `63.1%` | `66.0%` | **`69.6%`** | **`71.2%`** | **`75.4%`** |
 
 #### High-Resolution 4K Visualization: Multi-Threshold Stratified Pre-Peak Warning Corridors (`75%`, `80%`, `85%`) & Dislocation Risk (`4096 × 3072`)
@@ -853,22 +853,22 @@ Every single presentation inconsistency identified by the reviewer in Section 5 
 
 ---
 
-## B.6 Current Live Regime Readings (`November 23, 2026`)
+## B.6 Current Live Regime Readings (`December 21, 2026`)
 
-### Q6.1: What Is the Master Score Today (`November 23, 2026`)?
+### Q6.1: What Is the Master Score Today (`December 21, 2026`)?
 
 #### Executive-Level Answer
-As of the terminal close on **Monday, November 23, 2026** (with the S&P 500 at **`7,237.17`**, `SPY` at **`$722.29`**, and `L_SPY = 313.6`, rebounding `+4.71%` after Friday November 20's sharp `VIX = 35.89` volatility flush to `SPY = $689.81`), the **Master Composite Summary Index (`I^*`) stands at `7.36%` (`7.4%`)**—inside the **Damper-Active / Accumulation Floor (`< 25.0%`)**! This provides a live out-of-sample demonstration of our **Crash-Liquidation Damper (`Λ_Crash = 47.80%` on Nov 23)**: rather than misinterpreting the Friday `VIX = 35.89` volatility spike as a bubble sell-signal at the local low, the damper automatically attenuated the summary engines (`0 / 5` above `70.0%`), preventing whipsaw liquidation into Monday's rebound.
+As of the terminal close on **Monday, December 21, 2026** (with the S&P 500 at **`7,349.16`**, `SPY` at **`$731.48`**, and `L_SPY = 315.2`, recovering `+6.58%` off the December 15 pullback low of `SPY = $686.33` as `VIX` cooled from `25.40` to **`17.00`**), the **Master Composite Summary Index (`I^*`) stands at `29.18%` (`29.2%`)**—inside the **Neutral / Low-Risk Zone (`[25.0%, 50.0%)`)** with **`0 / 5` summary engines above `70.0%`**. This extends the live out-of-sample demonstration of our **Crash-Liquidation Damper**: during the Dec 15 volatility flush (`VIX = 25.40`), `Λ_Crash` automatically engaged to `34.95%` (driving `I^*` down to `1.4%`), preventing panic liquidation into the mid-December trough, before smoothly releasing back to **`100.00%`** as volatility normalized.
 
-#### IP-Protected Technical Justification & Live November 23, 2026 Telemetry Table
-**Table B.6 — Live Institutional Telemetry Snapshot as of Market Close on `November 23, 2026`**
+#### IP-Protected Technical Justification & Live December 21, 2026 Telemetry Table
+**Table B.6 — Live Institutional Telemetry Snapshot as of Market Close on `December 21, 2026`**
 
-| Indicator / Portfolio Metric | Live Reading (`2026-11-23`) | Operational Zone / Threshold | Current Regime Interpretation |
+| Indicator / Portfolio Metric | Live Reading (`2026-12-21`) | Operational Zone / Threshold | Current Regime Interpretation |
 | :--- | :---: | :---: | :--- |
-| **1. Master Composite Summary Index (`I^*`)** | **`7.36%`** | `< 25.0%` Floor (`Damper Reset`) | Post-`VIX 35.89` liquidation damper active; zero bubble exhaustion |
-| **2. Directional Mahalanobis Index (`I^Mahal`)** | **`5.08%`** | `< 25.0%` Floor (`Damper Reset`) | Panic volatility spike filtered out by `Λ_Crash` |
-| **3. LEI Percentile Diffusion Index (`I^Diff`)** | **`30.68%`** | `< 70.0%` Gate (`Low-Neutral`) | Cross-pillar breadth moderated into low-neutral zone |
-| **4. Dynamic Factor Nowcast Index (`I^DFM`)** | **`8.47%`** | `< 25.0%` (`Low Macro Stress`) | Latent macro-cycle stress attenuated during pullback |
-| **5. Sparse PCA Concentration Index (`I^SPCA`)** | **`3.25%`** | `< 25.0%` (`Quiescent`) | Low localized bubble concentration (`Active Coalition = 5 / 13` pillars) |
-| **6. Crash-Liquidation Damper (`Λ_Crash`)** | **`47.80%`** | `Active Attenuation` (`< 100%`) | Engaged during Nov 20 `VIX = 35.89` pullback (`SPY -8.6%` off Nov peak) |
+| **1. Master Composite Summary Index (`I^*`)** | **`29.18%`** | `[25%–50%)` (`Neutral / Low-Risk`) | Post-Dec 15 recovery normalized; well below `70.0%` alert gate |
+| **2. Directional Mahalanobis Index (`I^Mahal`)** | **`39.88%`** | `[25%–50%)` (`Neutral`) | Joint precision distance moderated after `VIX 17.00` normalization |
+| **3. LEI Percentile Diffusion Index (`I^Diff`)** | **`54.95%`** | `< 70.0%` Gate (`Mid-Neutral`) | Cross-pillar breadth rebounding but still well below warning threshold |
+| **4. Dynamic Factor Nowcast Index (`I^DFM`)** | **`7.13%`** | `< 25.0%` (`Low Macro Stress`) | Latent macro-cycle stress muted across funding & liquidity pillars |
+| **5. Sparse PCA Concentration Index (`I^SPCA`)** | **`1.57%`** | `< 25.0%` (`Quiescent`) | Low localized bubble concentration (`Active Coalition = 4 / 13` pillars) |
+| **6. Crash-Liquidation Damper (`Λ_Crash`)** | **`100.00%`** | `Normalized / Inactive` (`100%`) | Released after engaging at `34.95%` on Dec 15 (`SPY -5.8%` off Nov 4 peak) |
 | **7. Recommended Tactical Equity Exposure** | **`100.0%` (`w_def`) / `105.0%` (`w_tac`)** | `100%–105%` (`Full Exposure`) | `w_def` holds `100%` (`E_180 < 70%`); zero panic de-risking |

@@ -396,7 +396,7 @@ def _get_data_stamp() -> str:
         from bubble_detector.data.date_horizons import _STAGED_TERMINAL_TRADING_DATE
         return _STAGED_TERMINAL_TRADING_DATE.isoformat()
     except ImportError:
-        return "2026-11-23"
+        return "2026-12-21"
 
 
 def postprocess_wasm_content(content: str) -> str:

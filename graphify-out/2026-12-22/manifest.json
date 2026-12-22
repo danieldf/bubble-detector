@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/ui/panel_dashboard.py": {
-    "mtime": 1797954167.396516,
-    "seen": 1797954486.025795,
-    "ast_hash": "30b23392d6ad043b9480d43da6e76a07",
+    "mtime": 1797954695.1424124,
+    "seen": 1797954777.885851,
+    "ast_hash": "0b3c432a39b4ec26cd6209446fec9bbf",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795048561.7024407,
-    "seen": 1795048628.832507,
-    "ast_hash": "7f131d887f967b88ed7b2183daf21f32",
+    "mtime": 1797956381.3082993,
+    "seen": 1797956836.560265,
+    "ast_hash": "2ded13ed1e9da7b381d0bad367864284",
     "semantic_hash": ""
   },
   "tests/test_full_indicator_parity.py": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/data/date_horizons.py": {
-    "mtime": 1795473610.5366192,
-    "seen": 1795476246.960345,
-    "ast_hash": "48c6c196e40a760d04d0b438045ceba1",
+    "mtime": 1797956095.1964977,
+    "seen": 1797956836.560216,
+    "ast_hash": "b4bb0611688b1f5a73d2c7cdb6438ac3",
     "semantic_hash": ""
   },
   "bubble_detector/features/utils.py": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/data/etl_fred.py": {
-    "mtime": 1795473613.042155,
-    "seen": 1795476246.9603462,
-    "ast_hash": "ee95acbc07450775c2da28fc2b7f4f1a",
+    "mtime": 1797956095.212043,
+    "seen": 1797956836.5602171,
+    "ast_hash": "6457f3311d906f91f2dcdc0e29945a68",
     "semantic_hash": ""
   },
   "bubble_detector/data/etl_shiller.py": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/data/etl_vxo.py": {
-    "mtime": 1795473647.4383216,
-    "seen": 1795476246.960347,
-    "ast_hash": "0bdacb99eed4c64c9bb0a019e732a231",
+    "mtime": 1797956095.2236426,
+    "seen": 1797956836.560218,
+    "ast_hash": "3803db6c95667a7438cf2b96707e0f46",
     "semantic_hash": ""
   },
   "stage_provenance.py": {
@@ -384,15 +384,15 @@
     "semantic_hash": ""
   },
   "data/provenance/market_data_50yr.json": {
-    "mtime": 1797954334.7465112,
-    "seen": 1797954486.0258,
-    "ast_hash": "891ff6ebdc0c84e43dfb2ec8c2e6e34e",
+    "mtime": 1797956772.8231735,
+    "seen": 1797956836.5602329,
+    "ast_hash": "b92f498ce1b7e3ff11e4a8bda80d9a34",
     "semantic_hash": ""
   },
   "data/provenance/market_data_modern.json": {
-    "mtime": 1797954334.986242,
-    "seen": 1797954486.0258,
-    "ast_hash": "0a570d22f869eeceb7bac2e0aa09a2e3",
+    "mtime": 1797956773.060913,
+    "seen": 1797956836.5602329,
+    "ast_hash": "bca6bf4f8682151cb2793cace81dd864",
     "semantic_hash": ""
   },
   "tests/test_wasm_pyodide_sandbox.py": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "bubble_detector/ui/postprocess_wasm.py": {
-    "mtime": 1797954167.3874285,
-    "seen": 1797954486.0257962,
-    "ast_hash": "efe5fec27dc6984aa05d385135fb3ab2",
+    "mtime": 1797956095.2334626,
+    "seen": 1797956836.5602298,
+    "ast_hash": "66288de19501df49dceb8e5160d5babe",
     "semantic_hash": ""
   },
   ".agents/rules/system_architecture.md": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797951771.8761563,
-    "seen": 1797952371.4051368,
-    "ast_hash": "fee1cbd7d5738c382b16ff2ff78efaeb",
+    "mtime": 1797956381.3179889,
+    "seen": 1797956836.560255,
+    "ast_hash": "9dc9d7ed6261fe2e25520f50bc4b96c6",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -528,327 +528,327 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/generate_high_fidelity_plots.py": {
-    "mtime": 1795475874.681254,
-    "seen": 1795476246.960337,
-    "ast_hash": "fb6fe8694b476b4178bd99ca7ce26291",
+    "mtime": 1797956786.9126885,
+    "seen": 1797956836.5602088,
+    "ast_hash": "8f268e30bfccb2e0b35213a647b82015",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/00_Front_Matter.md": {
-    "mtime": 1795475878.2673674,
-    "seen": 1795476246.960395,
-    "ast_hash": "3ad3873695ebfb7c9e984fb718a80092",
+    "mtime": 1797956381.220598,
+    "seen": 1797956836.560256,
+    "ast_hash": "e678f4005f2059a68022384b6392cf65",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/01_Executive_Summary_Composite_Indicators.md": {
-    "mtime": 1795474568.656867,
-    "seen": 1795476246.960395,
-    "ast_hash": "a22e4c3017656b28d5f17a510107ef81",
+    "mtime": 1797956381.2328985,
+    "seen": 1797956836.560257,
+    "ast_hash": "7aad020804daaff420ccad3c6f56b58d",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/02_Scale_Invariant_Log_Growth.md": {
-    "mtime": 1795475924.3840237,
-    "seen": 1795476246.960396,
-    "ast_hash": "5216a7736a0fcf2dda37d4e04a503e4c",
+    "mtime": 1797956381.246364,
+    "seen": 1797956836.5602582,
+    "ast_hash": "b651d3239302ab06de124b3158805a5d",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/03_Popperian_Regime_Separation.md": {
-    "mtime": 1794795317.346554,
-    "seen": 1794796233.0745301,
-    "ast_hash": "853e20370dadac1e7adeb036685912f1",
+    "mtime": 1797956518.2294586,
+    "seen": 1797956836.5602582,
+    "ast_hash": "14daee8a8b4ac145fb5cc0d3ee11f311",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/04_Homotopic_Phase_Time_Analysis.md": {
-    "mtime": 1794795318.8007438,
-    "seen": 1794796233.0745301,
-    "ast_hash": "ae2dad90d3c137468a863fa4f9354296",
+    "mtime": 1797956518.229631,
+    "seen": 1797956836.560259,
+    "ast_hash": "dc1db8255dfb0e0207daf8b11ceb939c",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/05_Dislocation_Capital_Preservation.md": {
-    "mtime": 1794795319.996851,
-    "seen": 1794796233.074531,
-    "ast_hash": "c738bc825b3e989239fa0d81e9eef29e",
+    "mtime": 1797956518.2297406,
+    "seen": 1797956836.560259,
+    "ast_hash": "1b7836dbbe791ccc979c86b0503f09de",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/06_Appendix_Technical_Architecture_IP_Safe.md": {
-    "mtime": 1795474571.6101623,
-    "seen": 1795476246.9603992,
-    "ast_hash": "0b906c4f3201680d9ff17edb0c093b3b",
+    "mtime": 1797956381.2593474,
+    "seen": 1797956836.560259,
+    "ast_hash": "b550788d4f1e5565654c67bf49192189",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.md": {
-    "mtime": 1795476191.7038763,
-    "seen": 1795476246.9604008,
-    "ast_hash": "1a01af0719d5b6ca04ac64753e7b085e",
+    "mtime": 1797956689.726969,
+    "seen": 1797956836.560261,
+    "ast_hash": "21ae93e527096014a1efa03fcb22f849",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/README.md": {
-    "mtime": 1795476191.7040045,
-    "seen": 1795476246.960402,
-    "ast_hash": "1a01af0719d5b6ca04ac64753e7b085e",
+    "mtime": 1797956689.7271087,
+    "seen": 1797956836.560262,
+    "ast_hash": "21ae93e527096014a1efa03fcb22f849",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/01_Scale_Invariant_Log_Growth_black.png": {
-    "mtime": 1795476120.5634553,
-    "seen": 1795476246.9604118,
-    "ast_hash": "d0aeda2f1750b9fab909b4136f8b761e",
+    "mtime": 1797956813.5626202,
+    "seen": 1797956836.56027,
+    "ast_hash": "edc3f73cb42531853fe95cfe4b74feed",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/01_Scale_Invariant_Log_Growth_white.png": {
-    "mtime": 1795476117.8136747,
-    "seen": 1795476246.9604118,
-    "ast_hash": "19945ae76c1adf208accc934f745fb2c",
+    "mtime": 1797956810.9082055,
+    "seen": 1797956836.56027,
+    "ast_hash": "30b28d995f315be32573650b72e2eb20",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/02_8_Dislocation_Popperian_black.png": {
-    "mtime": 1795476120.9176311,
-    "seen": 1795476246.960413,
-    "ast_hash": "447d5bfc831684cf2e91d5fbbdad6b9f",
+    "mtime": 1797956813.9016302,
+    "seen": 1797956836.560271,
+    "ast_hash": "356208e04a1fb0ba3b28e5ff74b39176",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/02_8_Dislocation_Popperian_white.png": {
-    "mtime": 1795476118.1791635,
-    "seen": 1795476246.960413,
-    "ast_hash": "6f2242126d45af86719132daa2e682b2",
+    "mtime": 1797956811.260913,
+    "seen": 1797956836.560271,
+    "ast_hash": "f3e2d8cbd616f1e0a4fad54944be5721",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/03_Homotopic_Phase_Time_black.png": {
-    "mtime": 1795476121.2741067,
-    "seen": 1795476246.960414,
-    "ast_hash": "63d0d265dc22e6535d4bffca378ee607",
+    "mtime": 1797956814.2471104,
+    "seen": 1797956836.560272,
+    "ast_hash": "e7de4cb10d95d0ac200376ad622c48c8",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/03_Homotopic_Phase_Time_white.png": {
-    "mtime": 1795476118.5482037,
-    "seen": 1795476246.960414,
-    "ast_hash": "cd3f94e198e902ae966c253d648410ee",
+    "mtime": 1797956811.6185825,
+    "seen": 1797956836.560272,
+    "ast_hash": "097282aacd9f0ccac23432ea400efccd",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/04_Dislocation_Capital_black.png": {
-    "mtime": 1795476121.6372635,
-    "seen": 1795476246.960415,
-    "ast_hash": "db06535aa21f481e277310081ba07952",
+    "mtime": 1797956814.5960693,
+    "seen": 1797956836.560273,
+    "ast_hash": "1bddc6e2bbebdaa2900e3ada0366a5ce",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/04_Dislocation_Capital_white.png": {
-    "mtime": 1795476118.9140756,
-    "seen": 1795476246.960415,
-    "ast_hash": "08d1de714c36125a3e980a611f372b9f",
+    "mtime": 1797956811.9763877,
+    "seen": 1797956836.560273,
+    "ast_hash": "307da9496361826084733d6ea80c1e26",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/generate_executive_pdf.py": {
-    "mtime": 1795474743.380336,
-    "seen": 1795476246.960336,
-    "ast_hash": "e641e773753ef959e2e7d90e117d7bd9",
+    "mtime": 1797956381.2713165,
+    "seen": 1797956836.5602078,
+    "ast_hash": "1d4ae59c2a07d62fcece67e903c38102",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.pdf": {
-    "mtime": 1795476193.4869072,
-    "seen": 1795476246.96041,
-    "ast_hash": "5867026da84a26bc7469bc8f219f43b5",
+    "mtime": 1797956816.7377143,
+    "seen": 1797956836.560268,
+    "ast_hash": "9e3ec1ff41868fc5a46acaf6b17868c3",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/07_Appendix_B_Third_Party_Inquiries_QA.md": {
-    "mtime": 1795475929.0281098,
-    "seen": 1795476246.9603999,
-    "ast_hash": "5c6d539a71db2dc33bb23df7b466ebfd",
+    "mtime": 1797956689.7264497,
+    "seen": 1797956836.56026,
+    "ast_hash": "c80bc978e65105cf42f96ae96ef61472",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/05_Log_Growth_vs_Master_Composite_black.png": {
-    "mtime": 1795476122.2035873,
-    "seen": 1795476246.960416,
-    "ast_hash": "5736bb0f88a816d9ef2c6cc742fc10e4",
+    "mtime": 1797956815.1354578,
+    "seen": 1797956836.560274,
+    "ast_hash": "a688b60ab79f3a1e4f3dbdce5dc5b5cb",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/05_Log_Growth_vs_Master_Composite_white.png": {
-    "mtime": 1795476119.5068321,
-    "seen": 1795476246.960416,
-    "ast_hash": "885d141fb76972a4152c0a6b4fed965b",
+    "mtime": 1797956812.5553122,
+    "seen": 1797956836.560274,
+    "ast_hash": "86d78d6d2f10df4d7a1474042ce9361b",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/06_Multi_Threshold_Warning_Corridors_75_80_85_black.png": {
-    "mtime": 1795476122.7579014,
-    "seen": 1795476246.960417,
-    "ast_hash": "0b40061ad349b5dc1383fcb78e09cd92",
+    "mtime": 1797956815.6696217,
+    "seen": 1797956836.5602748,
+    "ast_hash": "816a6f583d337fcb169b991a15b0f1bf",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/06_Multi_Threshold_Warning_Corridors_75_80_85_white.png": {
-    "mtime": 1795476120.0804858,
-    "seen": 1795476246.960418,
-    "ast_hash": "ececd00c9858a7bcddaeae7110ed916a",
+    "mtime": 1797956813.0987496,
+    "seen": 1797956836.5602748,
+    "ast_hash": "48c390cc22adaa35d1151e58f0b01cb4",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/generate_whitepaper_pdf.py": {
-    "mtime": 1795475876.3857312,
-    "seen": 1795476246.9603379,
-    "ast_hash": "3530fcabeeeb3842b7ae1b2d444344b2",
+    "mtime": 1797956381.282567,
+    "seen": 1797956836.56021,
+    "ast_hash": "7c8ec4594b4dfea89f74f09b2d62e6dc",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.md": {
-    "mtime": 1795475973.2393134,
-    "seen": 1795476246.960402,
-    "ast_hash": "8c05ae451500e02e68411cda76b018f2",
+    "mtime": 1797956707.8443854,
+    "seen": 1797956836.560262,
+    "ast_hash": "2b057e5c4febaf4e51709b401590a674",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.pdf": {
-    "mtime": 1795476194.1354551,
-    "seen": 1795476246.9604108,
-    "ast_hash": "46d7ebc04ab01ce0299b1c9ea7a7179f",
+    "mtime": 1797956817.3312225,
+    "seen": 1797956836.560269,
+    "ast_hash": "81fec3bc3627434afd63cd14b802574a",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/data/empirical_study_results.json": {
-    "mtime": 1795475846.564199,
-    "seen": 1795476246.9603379,
-    "ast_hash": "2b99c37bc54f341459327a5bd8f9f5c7",
+    "mtime": 1797956202.7488837,
+    "seen": 1797956836.56021,
+    "ast_hash": "120d1054cfaa2a1e55f1b388850b7ddf",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/scripts/generate_sector_4k_plots.py": {
-    "mtime": 1795474345.568869,
-    "seen": 1795476246.9603388,
-    "ast_hash": "845cd250653246596792c915a126a004",
+    "mtime": 1797956225.4755104,
+    "seen": 1797956836.560211,
+    "ast_hash": "0b445bda5a67c51e2b66f602bb891bcc",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/scripts/generate_sector_pdf.py": {
-    "mtime": 1795474746.4681616,
-    "seen": 1795476246.9603388,
-    "ast_hash": "615b3369cd625ff468e753f039ae890a",
+    "mtime": 1797956381.2959216,
+    "seen": 1797956836.560211,
+    "ast_hash": "c0b1ad6510765c888978c3ce7cfc8738",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/scripts/run_full_sector_study.py": {
-    "mtime": 1795474002.538271,
-    "seen": 1795476246.96034,
-    "ast_hash": "9ec60550bc67a83073a28c8e7c2a996d",
+    "mtime": 1797956125.164916,
+    "seen": 1797956836.560212,
+    "ast_hash": "f7cbf3488ef51e97a41fb58c2b8c295b",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/scripts/stage_sector_data.py": {
-    "mtime": 1795473983.456052,
-    "seen": 1795476246.96034,
-    "ast_hash": "ac24bf32428876780de18dc63af35731",
+    "mtime": 1797956225.4527917,
+    "seen": 1797956836.560212,
+    "ast_hash": "91c8520ab100a99d814c9e3b2315ce36",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/SectorDislocation_TechnicalReport.md": {
-    "mtime": 1795476083.744219,
-    "seen": 1795476246.960407,
-    "ast_hash": "a0ce61c318c854b6431285c5160f46d2",
+    "mtime": 1797956707.8446658,
+    "seen": 1797956836.560266,
+    "ast_hash": "775949f503aa011b3fc27fb5e66f01ba",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/01_Sleeve_Taxonomy_Pareto_Frontier_black.png": {
-    "mtime": 1795476141.1959326,
-    "seen": 1795476246.960418,
-    "ast_hash": "aafd8315aa82144dddd17cf59ae38bff",
+    "mtime": 1797956252.6257684,
+    "seen": 1797956836.560276,
+    "ast_hash": "164a4d6d7655638062d2d3f8a895cee0",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/01_Sleeve_Taxonomy_Pareto_Frontier_white.png": {
-    "mtime": 1795476135.173215,
-    "seen": 1795476246.960418,
-    "ast_hash": "3f7fa8e378de3d7af87ba8130d88e9b1",
+    "mtime": 1797956246.7693977,
+    "seen": 1797956836.560276,
+    "ast_hash": "e8f66fc7532880cc1f4af8bdbed9c72a",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/02_Flagship_Sector_Dislocation_Trajectories_black.png": {
-    "mtime": 1795476141.8563054,
-    "seen": 1795476246.9604192,
-    "ast_hash": "d570a6bc304a4b6ee0743a76f256d65d",
+    "mtime": 1797956253.266445,
+    "seen": 1797956836.560277,
+    "ast_hash": "094d046554c2d40bb6e510379958a71c",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/02_Flagship_Sector_Dislocation_Trajectories_white.png": {
-    "mtime": 1795476135.8625255,
-    "seen": 1795476246.9604192,
-    "ast_hash": "dc117490ed653f22502121de0787dfe7",
+    "mtime": 1797956247.43436,
+    "seen": 1797956836.560277,
+    "ast_hash": "291c0ccf24ae88aee66348dbade343dd",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/03_12_Event_Sector_Popperian_Matrix_black.png": {
-    "mtime": 1795476142.3870363,
-    "seen": 1795476246.9604201,
-    "ast_hash": "2e9e5df4f8f3b813ee98613ee22dc36c",
+    "mtime": 1797956253.7876208,
+    "seen": 1797956836.560278,
+    "ast_hash": "d7ac87dcba68d1c135aaadafc70faea0",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/03_12_Event_Sector_Popperian_Matrix_white.png": {
-    "mtime": 1795476136.4340074,
-    "seen": 1795476246.9604201,
-    "ast_hash": "3974f11607ba4bb6ca335a3db43f9774",
+    "mtime": 1797956247.9903376,
+    "seen": 1797956836.560278,
+    "ast_hash": "6ef5e023c9dc4d87994c353318080e66",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/04_Sector_ETFs_vs_Single_Stocks_Granularity_black.png": {
-    "mtime": 1795476142.9795218,
-    "seen": 1795476246.960421,
-    "ast_hash": "6365ee683ab9386613ed958c3186cc66",
+    "mtime": 1797956254.3848498,
+    "seen": 1797956836.5602791,
+    "ast_hash": "b9d4f66ee9b3545fe5cffe508aa7dae8",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/04_Sector_ETFs_vs_Single_Stocks_Granularity_white.png": {
-    "mtime": 1795476137.174291,
-    "seen": 1795476246.9604218,
-    "ast_hash": "02e8d538b694b8bc676c3cf0d9c9a56d",
+    "mtime": 1797956248.7180226,
+    "seen": 1797956836.5602791,
+    "ast_hash": "b9e5e9c4765442e03146fd887e064f4c",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/05_Signal_Mapping_Portfolio_Wealth_Drawdown_black.png": {
-    "mtime": 1795476143.6273801,
-    "seen": 1795476246.9604218,
-    "ast_hash": "28765e5d2c7365ac1a5ad26d0395174c",
+    "mtime": 1797956255.0234964,
+    "seen": 1797956836.56028,
+    "ast_hash": "ea05d0f99c7b1a506df894e4be298453",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/05_Signal_Mapping_Portfolio_Wealth_Drawdown_white.png": {
-    "mtime": 1795476137.8237476,
-    "seen": 1795476246.960423,
-    "ast_hash": "cb71e6ce6b2aed7b8aab0d81383a3d5a",
+    "mtime": 1797956249.351141,
+    "seen": 1797956836.56028,
+    "ast_hash": "7e1fe3ee54c56c1c291d6990716791b8",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/06_Sector_8Pillar_Coalition_Anatomy_black.png": {
-    "mtime": 1795476144.383637,
-    "seen": 1795476246.960423,
-    "ast_hash": "c2e67eaebe6b2c67799d9fbe740544a3",
+    "mtime": 1797956255.750198,
+    "seen": 1797956836.560281,
+    "ast_hash": "83f310613ac9b717ea14d4f501c6cd8d",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/06_Sector_8Pillar_Coalition_Anatomy_white.png": {
-    "mtime": 1795476138.6202679,
-    "seen": 1795476246.960424,
-    "ast_hash": "6c490f2bbda8140fc2da72b278739286",
+    "mtime": 1797956250.1117299,
+    "seen": 1797956836.560281,
+    "ast_hash": "544241a05716a9930a93e3fe655f7a78",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/07_Sector_5Engines_Homotopic_SEA_black.png": {
-    "mtime": 1795476145.0425289,
-    "seen": 1795476246.960424,
-    "ast_hash": "1c79af96c95c49c1dac039affd934914",
+    "mtime": 1797956256.3971574,
+    "seen": 1797956836.5602822,
+    "ast_hash": "f6c5861d7f15d3e11a1cb257004ab468",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/07_Sector_5Engines_Homotopic_SEA_white.png": {
-    "mtime": 1795476139.2879474,
-    "seen": 1795476246.960425,
-    "ast_hash": "ab71810ead82eeb1852ccd5fc96b390a",
+    "mtime": 1797956250.7537258,
+    "seen": 1797956836.5602822,
+    "ast_hash": "64855215074299b1474576eddce04976",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/08_6Sleeve_vs_7Sleeve_XLY_Diagnostic_black.png": {
-    "mtime": 1795476145.692313,
-    "seen": 1795476246.960425,
-    "ast_hash": "59e1f3761eea5bf4ac2ba70b4266dd15",
+    "mtime": 1797956257.0442853,
+    "seen": 1797956836.5602822,
+    "ast_hash": "30dd74eebd4f3e96153e41d8b68844bb",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/08_6Sleeve_vs_7Sleeve_XLY_Diagnostic_white.png": {
-    "mtime": 1795476139.9452055,
-    "seen": 1795476246.960426,
-    "ast_hash": "3b2e3b60bd8e7922a8dc07399ebfac9d",
+    "mtime": 1797956251.4047408,
+    "seen": 1797956836.560283,
+    "ast_hash": "56d90d3a1d7a9417f6d2c28d671d787d",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/09_20Yr_Cross_Sector_Regime_Thermogram_black.png": {
-    "mtime": 1795476146.2451043,
-    "seen": 1795476246.960426,
-    "ast_hash": "b8664d28a55deda7b08db328e7060de2",
+    "mtime": 1797956257.5968482,
+    "seen": 1797956836.560284,
+    "ast_hash": "f276bdf51a0f19e954f0410629214352",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/09_20Yr_Cross_Sector_Regime_Thermogram_white.png": {
-    "mtime": 1795476140.5015616,
-    "seen": 1795476246.960427,
-    "ast_hash": "48791ace5c4515efe54fb6a1fc19bf47",
+    "mtime": 1797956251.942391,
+    "seen": 1797956836.560284,
+    "ast_hash": "16c1577683ea3a87aa36bb393385fcb0",
     "semantic_hash": ""
   },
   "data/provenance/market_data_20yr.json": {
-    "mtime": 1797954335.2097907,
-    "seen": 1797954486.0257988,
-    "ast_hash": "8627a0645f561487b45dc28e1cb58ac7",
+    "mtime": 1797956773.2818594,
+    "seen": 1797956836.560232,
+    "ast_hash": "86806a250e683d1f4f3cecc3be20c9e2",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/SectorDislocation_TechnicalReport.pdf": {
-    "mtime": 1795476219.7107415,
-    "seen": 1795476246.9604108,
-    "ast_hash": "deaa9da9f16d8c4071d66a37ad995f1c",
+    "mtime": 1797956709.5758784,
+    "seen": 1797956836.560269,
+    "ast_hash": "0fbd0c2acec2cb834ce6b3fb18ac707b",
     "semantic_hash": ""
   },
   ".github/workflows/wasm_canary.yml": {

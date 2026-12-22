@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.3] - 2026-12-22
+
+### Updated (2026-12-21 Close-of-Business Data & Documentation Cycle + WASM Visual Polish)
+- **Full Provenance & Sector Data Refresh Through `2026-12-21` (Monday Close-of-Business)**:
+  - Advanced date anchors in `date_horizons.py`, `etl_fred.py`, `etl_vxo.py`, `postprocess_wasm.py`, `stage_sector_data.py`, and `run_full_sector_study.py`; refreshed FRED, FINRA (`815` rows, latest `$1,360.71B`), Shiller, `gspc_raw.parquet` (`14,365` rows, `^GSPC = 7,349.16`), `yf_quotes_raw.parquet` (`SPY = $731.48`, `XLK = $168.59`, `VIX = 17.00`), and `SectorDislocationStudy` (`XLRE` seam `0.8274%`, `XLC` seam `0.5781% < 3%`).
+  - Precompiled `market_data_50yr` (`N = 13,045`), `market_data_20yr` (`N = 5,471` / `5,275` NYSE sessions), and `market_data_modern` (`N = 3,123`) across `data/provenance/`, `build/`, and `dist/` (`0.0` cross-horizon terminal diff).
+  - Live `2026-12-21` Master Composite `I* = 29.18%` (`29.2%`, Neutral `25%–50%`, `Λ_Crash = 100.0%`, `0/5` engines `≥ 70%`, `TR wealth = $860.5`); `T5-S1` Compute = `9.7%`, `T5-S2` Consumer `XLY` = `26.5%`.
+- **Regenerated 30 4K Study Plots, Reports & Compiled PDFs**:
+  - Rebuilt all 12 4K HXGA (`4096×3072`) event-study PNGs, all 18 4K HUXGA (`6400×4800`) sector PNGs, all active Markdown reports (`HighFidelityEventStudy/00..07`, `HighFidelityEventStudy_Executive_Report.md`, `HighFidelityEventStudy/README.md`, `HighFidelityEventStudy_WhitePaper.md`, `SectorDislocation_TechnicalReport.md`, `README.md`), and all 3 institutional Typst PDFs.
+- **WASM Visual Polish (`v3.9.3` Release)**:
+  - Collapsed inactive Shadow-DOM tab panels (`Tabs` host `590 px <= 640 px` on Tabs 1 & 6), fixed KPI row wrapping & humanized `Primary Anomaly Driver` (`TDA Persistence L2 Norm`), cleared Tab 7 & Tab 8.3 overlaps (mirrored in NiceGUI), ignored `.solomd-sync/`, and pruned 17 unused Bokeh JSON `defs` (`dist/index.html` = `117.32 KB` local / `117.37 KB` CI).
+
 ## [3.9.2] - 2026-12-22
 
 ### Fixed & Improved (WASM Vertical Aspect-Ratio Fix, Tab 8 Sub-Tabs, Shadow-DOM Responsive Legends & Dual-UI Parity)
