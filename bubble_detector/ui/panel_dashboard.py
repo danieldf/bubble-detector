@@ -732,7 +732,8 @@ horizon_selector = pn.widgets.Select(
     label="Select Date Horizon",
     options={meta["label"]: h_id for h_id, meta in HORIZON_METADATA.items()},
     value=HORIZON_OPTION_1_ID,
-    sizing_mode="stretch_width"
+    sizing_mode="stretch_width",
+    styles={"max-width": "100%", "overflow": "hidden"},
 )
 
 _DATASET_CACHE: Dict[str, Dict[str, Any]] = {}
@@ -794,6 +795,23 @@ def _prepare_trace(dates, values, target_points: int = 1000) -> Tuple[list, np.n
     return lttb_downsample(dates, values, target_points=target_points)
 
 
+def _get_range_selector() -> dict:
+    """Return compact one-click historical zoom buttons for single-panel Tabs 1–6."""
+    return dict(
+        bgcolor="rgba(30, 41, 59, 0.9)",
+        activecolor="#0288D1",
+        font=dict(color="#F8FAFC", size=10),
+        buttons=[
+            dict(count=1, label="1Y", step="year", stepmode="backward"),
+            dict(count=3, label="3Y", step="year", stepmode="backward"),
+            dict(count=5, label="5Y", step="year", stepmode="backward"),
+            dict(count=10, label="10Y", step="year", stepmode="backward"),
+            dict(count=20, label="20Y", step="year", stepmode="backward"),
+            dict(step="all", label="All"),
+        ],
+    )
+
+
 def build_macro_valuation_fig(horizon_id: str, is_mobile: bool = False) -> go.Figure:
     """Build Plotly figure for Macro Valuation Dashboard (matching NiceGUI 100%)."""
     if os.environ.get("WASM_BUILD_PACKAGING") == "1":
@@ -812,14 +830,17 @@ def build_macro_valuation_fig(horizon_id: str, is_mobile: bool = False) -> go.Fi
     d_buff, v_buff = _prepare_trace(dates, buffett / 5.0)
     fig.add_trace(go.Scatter(x=d_buff, y=v_buff, mode="lines", name="Buffett Indicator (scaled) [REAL]", line=dict(color="#F57C00", width=2.0)))
 
-    fig.add_hline(y=26.4, line_dash="dot", line_color="#B0B0B0", annotation_text="CAPE High Quintile (26.4)", annotation_font_color="#E0E0E0")
-    fig.add_hline(y=40.0, line_dash="dash", line_color="#FF5252", annotation_text="Extreme Overvaluation Threshold (40.0)", annotation_font_color="#E0E0E0")
+    fig.add_hline(y=26.4, line_dash="dot", line_color="#B0B0B0", annotation_text="CAPE High Quintile (26.4)", annotation_position="top left", annotation_font_color="#E0E0E0")
+    fig.add_hline(y=40.0, line_dash="dash", line_color="#FF5252", annotation_text="Extreme Overvaluation Threshold (40.0)", annotation_position="top left", annotation_font_color="#E0E0E0")
 
     fig.update_layout(
         template=PLOTLY_TEMPLATE,
         title="Macro Valuation Anchors: Shiller CAPE, P-CAPE & Buffett Indicator",
         xaxis_title="Date",
         yaxis_title="Valuation Multiple / Indicator Score",
+        xaxis=dict(rangeselector=_get_range_selector()),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -845,6 +866,9 @@ def build_leverage_fig(horizon_id: str, is_mobile: bool = False) -> go.Figure:
         title="Systemic Leverage: FINRA Margin Debt Velocity & Capacity Exhaustion",
         xaxis_title="Date",
         yaxis_title="Margin Debt ($ Billion)",
+        xaxis=dict(rangeselector=_get_range_selector()),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -875,6 +899,9 @@ def build_econometric_fig(horizon_id: str, is_mobile: bool = False) -> go.Figure
         title="Econometric Bubble Detection: GSADF t-Stat & GPT Fundamental Decomposition",
         xaxis_title="Date",
         yaxis_title="t-Statistic / Explosive Signal",
+        xaxis=dict(rangeselector=_get_range_selector()),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -903,6 +930,9 @@ def build_sentiment_vol_fig(horizon_id: str, is_mobile: bool = False) -> go.Figu
         title="Options Market Sentiment: VIX Suppressed Spot vs SKEW Tail-Risk Divergence",
         xaxis_title="Date",
         yaxis_title="Index Level / Ratio",
+        xaxis=dict(rangeselector=_get_range_selector()),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -931,6 +961,9 @@ def build_sector_health_fig(horizon_id: str, is_mobile: bool = False) -> go.Figu
         title="Sector Health & Topological Complexity: Housing Affordability & Tech CapEx",
         xaxis_title="Date",
         yaxis_title="Ratio / Valuation Level",
+        xaxis=dict(rangeselector=_get_range_selector()),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -974,7 +1007,10 @@ def build_mahalanobis_fig(horizon_id: str, is_mobile: bool = False) -> go.Figure
         title="Macro Mahalanobis Distance & Multi-Dimensional Regime Signals vs. Key Valuation Benchmarks",
         xaxis_title="Date",
         yaxis_title="Statistical Distance (σ) / Scaled Multiple",
+        xaxis=dict(rangeselector=_get_range_selector()),
         yaxis=dict(rangemode="tozero"),
+        hovermode="x unified",
+        height=540 if not is_mobile else 620,
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile)
     )
@@ -1110,6 +1146,7 @@ def build_tech_exuberance_fig(horizon_id: str, is_mobile: bool = False) -> go.Fi
     fig.update_layout(
         template=PLOTLY_TEMPLATE,
         title="Tech Exuberance Score: Macro Liquidity Decoupling vs Statistical Singularity Signatures",
+        hovermode="x unified",
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile),
         height=850 if not is_mobile else 1050
@@ -1171,6 +1208,7 @@ def build_composite_summary_fig(horizon_id: str, is_mobile: bool = False) -> go.
     fig.update_layout(
         template=PLOTLY_TEMPLATE,
         title="Composite Summary Indicators: 13-Indicator Orthogonal Basis (B_13^⊥) & 5-Architecture Comparison",
+        hovermode="x unified",
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile),
         height=780 if not is_mobile else 950
@@ -1248,6 +1286,7 @@ def build_composite_validation_fig(horizon_id: str, is_mobile: bool = False) -> 
     fig.update_layout(
         template=PLOTLY_TEMPLATE,
         title="Composite Summary S&P 500 Validation Suite: 6-Color Bubble Regime Date Bands & Tactical Wealth",
+        hovermode="x unified",
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile),
         height=920 if not is_mobile else 1100
@@ -1400,6 +1439,7 @@ def build_dislocation_fidelity_fig(horizon_id: str, is_mobile: bool = False) -> 
     fig.update_layout(
         template=PLOTLY_TEMPLATE,
         title="20-Year 8-Dislocation High-Fidelity Event-Study & Popperian Falsification Suite",
+        hovermode="x unified",
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile),
         height=960 if not is_mobile else 1150
@@ -1407,20 +1447,26 @@ def build_dislocation_fidelity_fig(horizon_id: str, is_mobile: bool = False) -> 
     return fig
 
 
-# Reactive Panel Bindings Pre-initialized with Option 1 Figures
-pane_macro = pn.pane.Plotly(build_macro_valuation_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_leverage = pn.pane.Plotly(build_leverage_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_econometric = pn.pane.Plotly(build_econometric_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_sentiment = pn.pane.Plotly(build_sentiment_vol_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_sector = pn.pane.Plotly(build_sector_health_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_mahalanobis = pn.pane.Plotly(build_mahalanobis_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=420)
-pane_tech_exuberance = pn.pane.Plotly(build_tech_exuberance_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=650)
-pane_composite_summary = pn.pane.Plotly(build_composite_summary_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=650)
-pane_composite_validation = pn.pane.Plotly(build_composite_validation_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=820)
-pane_dislocation_fidelity = pn.pane.Plotly(build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID), sizing_mode='stretch_both', min_height=860)
+# Reactive Panel Bindings Pre-initialized with Option 1 Figures (explicit per-tab heights prevent vertical stretch)
+_PLOTLY_CONFIG = {"responsive": True, "displaylogo": False}
+pane_macro = pn.pane.Plotly(build_macro_valuation_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_leverage = pn.pane.Plotly(build_leverage_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_econometric = pn.pane.Plotly(build_econometric_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_sentiment = pn.pane.Plotly(build_sentiment_vol_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_sector = pn.pane.Plotly(build_sector_health_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_mahalanobis = pn.pane.Plotly(build_mahalanobis_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=540, min_height=420, config=_PLOTLY_CONFIG)
+pane_tech_exuberance = pn.pane.Plotly(build_tech_exuberance_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=850, min_height=650, config=_PLOTLY_CONFIG)
+pane_composite_summary = pn.pane.Plotly(build_composite_summary_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=780, min_height=650, config=_PLOTLY_CONFIG)
+pane_composite_validation = pn.pane.Plotly(build_composite_validation_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=920, min_height=760, config=_PLOTLY_CONFIG)
+pane_dislocation_fidelity = pn.pane.Plotly(build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=960, min_height=800, config=_PLOTLY_CONFIG)
 
 def generate_explanatory_markdown(horizon_id: str) -> str:
     meta = HORIZON_METADATA[horizon_id]
+    data = fetch_dataset(horizon_id)
+    has_real_dates = bool(data.get("Date")) and not _IS_SYNTHETIC_FALLBACK_ACTIVE
+    actual_start = str(data["Date"][0])[:10] if has_real_dates else meta["start_date"]
+    actual_end = str(data["Date"][-1])[:10] if has_real_dates else meta["end_date"]
+    description = meta["description"].replace(meta["start_date"], actual_start).replace(meta["end_date"], actual_end)
     crashes_html = "".join([f"<li><b>{c}</b></li>" for c in meta["included_crashes"]])
 
     if horizon_id == HORIZON_OPTION_1_ID:
@@ -1450,9 +1496,9 @@ def generate_explanatory_markdown(horizon_id: str) -> str:
     return f"""
 ### {ICON_CALENDAR} Horizon Specification & Data Integrity: {meta['label']}
 **Native Feature Fidelity:** <span style="color:{badge_color}; font-weight:bold;">{meta['native_fidelity']} ({meta['fidelity_status']})</span>  
-*Time Bounds:* <code>{meta['start_date']}</code> to <code>{meta['end_date']}</code> ({meta['regimes_count']} Historical Regimes)
+*Time Bounds:* <code>{actual_start}</code> to <code>{actual_end}</code> ({meta['regimes_count']} Historical Regimes)
 
-{meta['description']}
+{description}
 
 #### Historical Regimes & Crashes Covered:
 <ul>
@@ -1558,7 +1604,14 @@ header_banner = pn.pane.Markdown(
 
 kpi_row = pn.Row(metric_dm, metric_prob, metric_exposure, metric_driver, sizing_mode="stretch_width")
 
-tab8_panel = pn.Column(pane_composite_summary, pane_composite_validation, pane_dislocation_fidelity, sizing_mode="stretch_both")
+tab8_panel = pn.Tabs(
+    ("8.1 Composite Summary (5 Architectures)", pane_composite_summary),
+    ("8.2 S&P 500 Regime Bands & Tactical Wealth", pane_composite_validation),
+    ("8.3 20-Year 8-Dislocation Event Study", pane_dislocation_fidelity),
+    dynamic=False,
+    sizing_mode="stretch_width",
+    stylesheets=[":host { height: auto !important; }"],
+)
 
 dashboard_tabs = pn.Tabs(
     ("Macro Valuation", pane_macro),
@@ -1569,13 +1622,15 @@ dashboard_tabs = pn.Tabs(
     ("Macro Mahalanobis Distance", pane_mahalanobis),
     ("Tech Exuberance Score", pane_tech_exuberance),
     ("Composite Summary Indicators", tab8_panel),
-    sizing_mode="stretch_both",
-    min_height=520
+    dynamic=False,
+    sizing_mode="stretch_width",
+    stylesheets=[":host { height: auto !important; }"],
 )
 
 template = pn.template.FastListTemplate(
     title="Market Bubble Detector (WebAssembly Edition)",
     theme="dark",
+    sidebar_width=300,
     sidebar=[
         pn.pane.Markdown(f"### {ICON_GEAR} Calibration Controls"),
         horizon_selector,
@@ -1594,8 +1649,8 @@ template = pn.template.FastListTemplate(
         red_fallback_banner,
         header_banner,
         kpi_row,
-        pn.Card(executive_summary_pane, title=f"{ICON_BUILDING} Executive Summary & Quantitative Architecture", collapsed=False),
-        pn.Card(note_pane, title=f"{ICON_CALENDAR} Horizon Specifications & Data Integrity", collapsed=False),
+        pn.Card(executive_summary_pane, title=f"{ICON_BUILDING} Executive Summary & Quantitative Architecture", collapsed=True, sizing_mode="stretch_width"),
+        pn.Card(note_pane, title=f"{ICON_CALENDAR} Horizon Specifications & Data Integrity", collapsed=True, sizing_mode="stretch_width"),
         dashboard_tabs
     ],
     accent_base_color="#0288D1",

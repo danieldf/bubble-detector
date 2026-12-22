@@ -6,12 +6,17 @@ Supports two modes:
   1. Local pre-deploy verification:  python scripts/verify_wasm_e2e.py --dir dist
   2. Live canary verification:       python scripts/verify_wasm_e2e.py --url https://danieldf.github.io/bubble-detector/
 
-Enforces strict ZERO-error gating:
+Enforces strict ZERO-error gating AND per-tab plot geometry verification:
   - Aborts ALL requests to `pypi.org` (proves 0 runtime PyPI dependency resolution).
   - Fails immediately if `#wasm-fatal-error` appears or splash fails to dismiss.
   - Fails on ANY `pageerror`, `console.error`, or HTTP status >= 400 (incl. favicon.ico).
-  - Verifies synthetic fallback banner is hidden, all 8 tabs exist, `.js-plotly-plot` renders
-    with non-zero bounding box, and horizon switching (`Option 1` -> `Option 3`) succeeds.
+  - Verifies synthetic fallback banner is hidden, all 8 tabs exist, and rendered Plotly heights
+    match calibrated envelopes (no 4.28x vertical distortion from Tab 8!):
+      * Tab 1 (Macro Valuation):             [460, 620] px
+      * Tab 6 (Macro Mahalanobis Distance):  [460, 620] px
+      * Tab 7 (Tech Exuberance Score):       [760, 960] px
+      * Tab 8.1 / 8.2 / 8.3 sub-tabs:        [700, 1060] px each
+  - Verifies Option 1 -> Option 3 horizon switching succeeds cleanly.
 """
 
 from __future__ import annotations
@@ -36,6 +41,12 @@ EXPECTED_TABS = (
     "Composite Summary Indicators",
 )
 
+EXPECTED_TAB8_SUBTABS = (
+    ("8.1 Composite Summary", 700, 900),
+    ("8.2 S&P 500 Regime Bands", 840, 1040),
+    ("8.3 20-Year 8-Dislocation", 880, 1080),
+)
+
 
 class _QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:  # noqa: A002
@@ -49,6 +60,83 @@ def _start_static_server(directory: Path) -> tuple[ThreadingHTTPServer, str]:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     return server, f"http://127.0.0.1:{port}/"
+
+
+def _snapshot_visible_dom(page) -> dict:
+    return page.evaluate(
+        """() => {
+            const texts = [];
+            const plots = [];
+            function walk(root) {
+                if (!root) return;
+                if (root.nodeType === Node.TEXT_NODE) {
+                    const v = (root.nodeValue || '').trim();
+                    if (v) texts.push(v);
+                    return;
+                }
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                    const st = window.getComputedStyle(root);
+                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
+                    if (root.classList && root.classList.contains('js-plotly-plot')) {
+                        const r = root.getBoundingClientRect();
+                        plots.push({ w: r.width, h: r.height, traces: root.querySelectorAll('.trace').length });
+                    }
+                    if (root.shadowRoot) walk(root.shadowRoot);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walk(ch);
+                }
+            }
+            walk(document.body);
+            return { allText: texts.join(' \\n '), plots };
+        }"""
+    )
+
+
+def _click_tab_by_substring(page, label_substr: str) -> bool:
+    return page.evaluate(
+        """(target) => {
+            let clicked = false;
+            function walk(root) {
+                if (!root || clicked) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                    const st = window.getComputedStyle(root);
+                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
+                    if (root.classList && (root.classList.contains('bk-tab') || root.getAttribute('role') === 'tab')) {
+                        const txt = (root.textContent || '').trim();
+                        if (txt.includes(target)) {
+                            root.click();
+                            clicked = true;
+                            return;
+                        }
+                    }
+                    if (root.shadowRoot) walk(root.shadowRoot);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walk(ch);
+                }
+            }
+            walk(document.body);
+            return clicked;
+        }""",
+        label_substr,
+    )
+
+
+def _assert_visible_plot_height(page, label: str, min_h: int, max_h: int, timeout_s: float = 12.0) -> dict | None:
+    deadline = time.monotonic() + timeout_s
+    last_plots: list[dict] = []
+    while time.monotonic() < deadline:
+        snap = _snapshot_visible_dom(page)
+        last_plots = snap["plots"]
+        matched = [pl for pl in last_plots if pl["w"] > 100 and min_h <= pl["h"] <= max_h and pl["traces"] > 0]
+        if matched:
+            return matched[0]
+        page.wait_for_timeout(400)
+    print(f"[E2E FAIL] {label}: expected plot height in [{min_h}, {max_h}] px with traces>0, got {last_plots}", file=sys.stderr, flush=True)
+    return None
 
 
 def run_e2e(url: str, timeout_s: int = 180) -> int:
@@ -70,116 +158,93 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             route.abort()
 
         page.route("**/pypi.org/**", _block_pypi)
-
         page.on("pageerror", lambda err: page_errors.append(str(err)))
-        page.on(
-            "console",
-            lambda msg: console_errors.append(msg.text) if msg.type == "error" else None,
-        )
-        page.on(
-            "response",
-            lambda resp: http_errors.append(f"{resp.status} {resp.url}") if resp.status >= 400 else None,
-        )
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("response", lambda resp: http_errors.append(f"{resp.status} {resp.url}") if resp.status >= 400 else None)
 
-        print(f"[E2E] Navigating to {url} (timeout={timeout_s}s, pypi.org ABORTED)...", flush=True)
+        print(f"[E2E] Navigating to {url} (timeout={timeout_s}s, viewport=1440x900, pypi.org ABORTED)...", flush=True)
         page.goto(url, wait_until="domcontentloaded", timeout=60_000)
 
-        # Race splash dismissal against fatal error overlay
         deadline = time.monotonic() + timeout_s
         booted = False
         while time.monotonic() < deadline:
             fatal = page.query_selector("#wasm-fatal-error")
             if fatal is not None:
-                fatal_txt = fatal.inner_text()
-                print(f"[E2E FAIL] Fatal error overlay appeared:\n{fatal_txt}", file=sys.stderr)
+                print(f"[E2E FAIL] Fatal error overlay appeared:\n{fatal.inner_text()}", file=sys.stderr, flush=True)
                 browser.close()
                 return 1
-            splash = page.query_selector("#wasm-splash-overlay")
-            if splash is None:
+            if page.query_selector("#wasm-splash-overlay") is None:
                 booted = True
                 break
             page.wait_for_timeout(500)
 
         if not booted:
             status = page.query_selector("#boot-status")
-            status_txt = status.inner_text() if status else "unknown"
-            print(f"[E2E FAIL] Splash overlay did not dismiss within {timeout_s}s (last status: {status_txt})", file=sys.stderr)
+            print(f"[E2E FAIL] Splash overlay did not dismiss within {timeout_s}s (last status: {status.inner_text() if status else 'unknown'})", file=sys.stderr, flush=True)
             browser.close()
             return 1
 
-        # Poll up to 10s after splash dismissal for Bokeh/Panel Shadow DOM & Plotly layout stabilization
-        render_deadline = time.monotonic() + 10.0
-        dom_snapshot = {"allText": "", "plots": [], "hasOption3": False}
+        # Poll up to 12s after splash dismissal for tabs + Tab 1 plot
+        render_deadline = time.monotonic() + 12.0
         missing_tabs = list(EXPECTED_TABS)
+        snap = {"allText": "", "plots": []}
         while True:
-            dom_snapshot = page.evaluate(
-                """() => {
-                    const texts = [];
-                    const plots = [];
-                    const selects = [];
-                    function walk(root) {
-                        if (!root) return;
-                        if (root.nodeType === Node.TEXT_NODE) {
-                            const v = (root.nodeValue || '').trim();
-                            if (v) texts.push(v);
-                            return;
-                        }
-                        if (root.nodeType === Node.ELEMENT_NODE) {
-                            if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
-                            const st = window.getComputedStyle(root);
-                            if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
-                            if (root.classList && root.classList.contains('js-plotly-plot')) {
-                                const r = root.getBoundingClientRect();
-                                plots.push({ w: r.width, h: r.height, traces: root.querySelectorAll('.trace').length });
-                            }
-                            if (root.tagName === 'SELECT') selects.push(root);
-                            if (root.shadowRoot) walk(root.shadowRoot);
-                        }
-                        if (root.childNodes) {
-                            for (const ch of root.childNodes) walk(ch);
-                        }
-                    }
-                    walk(document.body);
-                    return {
-                        allText: texts.join(' \\n '),
-                        plots,
-                        hasOption3: selects.some(s => Array.from(s.options).some(o => o.text.includes('Option 3') || o.value === 'option_3')),
-                    };
-                }"""
-            )
-            missing_tabs = [t for t in EXPECTED_TABS if t not in dom_snapshot["allText"]]
-            if (not missing_tabs and dom_snapshot["plots"]) or time.monotonic() >= render_deadline:
+            snap = _snapshot_visible_dom(page)
+            missing_tabs = [t for t in EXPECTED_TABS if t not in snap["allText"]]
+            if (not missing_tabs and snap["plots"]) or time.monotonic() >= render_deadline:
                 break
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(400)
 
-        all_text = dom_snapshot["allText"]
-        # Assert synthetic fallback alert is NOT visible
-        if "CRITICAL: Synthetic Fallback Data Engaged" in all_text:
+        if "CRITICAL: Synthetic Fallback Data Engaged" in snap["allText"]:
             print("[E2E FAIL] Synthetic fallback data banner is active!", file=sys.stderr, flush=True)
             browser.close()
             return 1
-
-        # Assert all 8 tab labels exist (piercing Shadow DOM)
         if missing_tabs:
             print(f"[E2E FAIL] Missing dashboard tabs: {missing_tabs}", file=sys.stderr, flush=True)
-            print(f"[E2E DEBUG] Sample text len={len(all_text)} head={all_text[:400]!r}", file=sys.stderr, flush=True)
             browser.close()
             return 1
 
-        # Assert rendered Plotly plot has non-zero bounding box & real traces
-        plots = dom_snapshot["plots"]
-        plot_count = len(plots)
-        if plot_count == 0:
-            print("[E2E FAIL] No .js-plotly-plot elements found (light + shadow DOM)!", file=sys.stderr, flush=True)
+        # 1. Verify Tab 1 (Macro Valuation) height is NOT vertically distorted!
+        p1 = _assert_visible_plot_height(page, "Tab 1 (Macro Valuation)", 460, 620)
+        if p1 is None:
             browser.close()
             return 1
-        visible_plots = [pl for pl in plots if pl["w"] > 100 and pl["h"] > 100 and pl["traces"] > 0]
-        if not visible_plots:
-            print(f"[E2E FAIL] None of {plot_count} .js-plotly-plot elements had non-zero dimensions with traces: {plots}", file=sys.stderr, flush=True)
-            browser.close()
-            return 1
+        print(f"[E2E] Tab 1 plot OK: {p1['w']:.0f}x{p1['h']:.0f} px ({p1['traces']} traces)", flush=True)
 
-        # Exercise horizon switch (Option 1 -> Option 3) piercing Shadow DOM
+        # 2. Verify Tab 6 (Macro Mahalanobis Distance) & Tab 7 (Tech Exuberance Score)
+        for tab_lbl, lo, hi in [
+            ("Macro Mahalanobis Distance", 460, 620),
+            ("Tech Exuberance Score", 760, 960),
+        ]:
+            if not _click_tab_by_substring(page, tab_lbl):
+                print(f"[E2E FAIL] Could not click tab '{tab_lbl}'", file=sys.stderr, flush=True)
+                browser.close()
+                return 1
+            pl = _assert_visible_plot_height(page, tab_lbl, lo, hi)
+            if pl is None:
+                browser.close()
+                return 1
+            print(f"[E2E] {tab_lbl} plot OK: {pl['w']:.0f}x{pl['h']:.0f} px ({pl['traces']} traces)", flush=True)
+
+        # 3. Verify Tab 8 (Composite Summary Indicators) & all 3 nested sub-tabs
+        if not _click_tab_by_substring(page, "Composite Summary Indicators"):
+            print("[E2E FAIL] Could not click Tab 8", file=sys.stderr, flush=True)
+            browser.close()
+            return 1
+        page.wait_for_timeout(800)
+        for sub_lbl, lo, hi in EXPECTED_TAB8_SUBTABS:
+            if not _click_tab_by_substring(page, sub_lbl):
+                print(f"[E2E FAIL] Could not click nested sub-tab '{sub_lbl}'", file=sys.stderr, flush=True)
+                browser.close()
+                return 1
+            pl = _assert_visible_plot_height(page, sub_lbl, lo, hi)
+            if pl is None:
+                browser.close()
+                return 1
+            print(f"[E2E] {sub_lbl} plot OK: {pl['w']:.0f}x{pl['h']:.0f} px ({pl['traces']} traces)", flush=True)
+
+        # 4. Return to Tab 1 and exercise horizon switch (Option 1 -> Option 3)
+        _click_tab_by_substring(page, "Macro Valuation")
         switched = page.evaluate(
             """() => {
                 let found = null;
@@ -209,7 +274,7 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             }"""
         )
         if not switched:
-            print("[E2E FAIL] Could not locate Option 3 select option (light + shadow DOM).", file=sys.stderr, flush=True)
+            print("[E2E FAIL] Could not locate Option 3 select option.", file=sys.stderr, flush=True)
             browser.close()
             return 1
         page.wait_for_timeout(1500)
@@ -232,7 +297,7 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             print(f"[E2E FAIL] {f}", file=sys.stderr, flush=True)
         return 1
 
-    print(f"[E2E PASS] {url} booted cleanly (plots={plot_count}, visible={len(visible_plots)}, 8/8 tabs, 0 PyPI calls, 0 console/page/HTTP errors)", flush=True)
+    print(f"[E2E PASS] {url} booted cleanly (8/8 tabs, 3/3 Tab 8 sub-tabs, exact heights OK, 0 PyPI calls, 0 console/page/HTTP errors)", flush=True)
     return 0
 
 

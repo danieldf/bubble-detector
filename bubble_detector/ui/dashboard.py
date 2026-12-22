@@ -207,6 +207,24 @@ def get_right_flushed_legend(theme_mode: str) -> dict:
         font=dict(size=10)
     )
 
+def _get_range_selector(theme_mode: str = "dark") -> dict:
+    """Return compact one-click historical zoom buttons styled for active theme."""
+    is_dark = theme_mode == "dark"
+    return dict(
+        bgcolor="rgba(30, 41, 59, 0.9)" if is_dark else "rgba(241, 245, 249, 0.95)",
+        activecolor="#0288D1",
+        font=dict(color="#F8FAFC" if is_dark else "#0F172A", size=10),
+        buttons=[
+            dict(count=1, label="1Y", step="year", stepmode="backward"),
+            dict(count=3, label="3Y", step="year", stepmode="backward"),
+            dict(count=5, label="5Y", step="year", stepmode="backward"),
+            dict(count=10, label="10Y", step="year", stepmode="backward"),
+            dict(count=20, label="20Y", step="year", stepmode="backward"),
+            dict(step="all", label="All"),
+        ],
+    )
+
+
 def build_macro_valuation_chart(state: DashboardState) -> go.Figure:
     """Build Plotly figure for Macro Valuation Dashboard (CAPE, P-CAPE, Buffett Indicator)."""
     df = state.df
@@ -225,14 +243,17 @@ def build_macro_valuation_chart(state: DashboardState) -> go.Figure:
     d_b, v_b = _prepare_trace(dates, buffett / 5.0)
     fig.add_trace(go.Scatter(x=d_b, y=v_b, mode="lines", name="Buffett Indicator (scaled) [REAL]", line=dict(color=palette["accent_amber"], width=2.0)))
 
-    fig.add_hline(y=26.4, line_dash="dot", line_color=palette["text_tertiary"], annotation_text="CAPE High Quintile (26.4)")
-    fig.add_hline(y=40.0, line_dash="dash", line_color=palette["accent_red"], annotation_text="Extreme Overvaluation Threshold (40.0)")
+    fig.add_hline(y=26.4, line_dash="dot", line_color=palette["text_tertiary"], annotation_text="CAPE High Quintile (26.4)", annotation_position="top left")
+    fig.add_hline(y=40.0, line_dash="dash", line_color=palette["accent_red"], annotation_text="Extreme Overvaluation Threshold (40.0)", annotation_position="top left")
 
     fig.update_layout(
         template=state.get_plotly_template(),
         title="Macro Valuation Anchors: Shiller CAPE, P-CAPE & Buffett Indicator",
         xaxis_title="Date",
         yaxis_title="Valuation Multiple / Indicator Score",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -258,6 +279,9 @@ def build_leverage_chart(state: DashboardState) -> go.Figure:
         title="Systemic Leverage: FINRA Margin Debt Velocity & Capacity Exhaustion",
         xaxis_title="Date",
         yaxis_title="Margin Debt ($ Billion)",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -288,6 +312,9 @@ def build_econometric_chart(state: DashboardState) -> go.Figure:
         title="Econometric Bubble Detection: GSADF t-Stat & GPT Fundamental Decomposition",
         xaxis_title="Date",
         yaxis_title="t-Statistic / Explosive Signal",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -316,6 +343,9 @@ def build_sentiment_vol_chart(state: DashboardState) -> go.Figure:
         title="Options Market Sentiment: VIX Suppressed Spot vs SKEW Tail-Risk Divergence",
         xaxis_title="Date",
         yaxis_title="Index Level / Ratio",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -344,6 +374,9 @@ def build_sector_health_chart(state: DashboardState) -> go.Figure:
         title="Sector Health & Topological Complexity: Housing Affordability & Tech CapEx",
         xaxis_title="Date",
         yaxis_title="Ratio / Valuation Level",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -427,7 +460,10 @@ def build_mahalanobis_chart(state: DashboardState) -> go.Figure:
         title="Macro Mahalanobis Distance & Multi-Dimensional Regime Signals vs. Key Valuation Benchmarks",
         xaxis_title="Date",
         yaxis_title="Statistical Distance (σ) / Scaled Index Level",
+        xaxis=dict(rangeselector=_get_range_selector(state.theme_mode)),
         yaxis=dict(rangemode="tozero"),
+        hovermode="x unified",
+        height=540,
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
     )
@@ -538,6 +574,7 @@ def build_tech_exuberance_chart(state: DashboardState) -> go.Figure:
     fig.update_layout(
         template=state.get_plotly_template(),
         title="Tech Exuberance Score: Macro Liquidity Decoupling vs Statistical Singularity Signatures",
+        hovermode="x unified",
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
         height=850
@@ -608,6 +645,7 @@ def build_composite_summary_chart(state: DashboardState) -> go.Figure:
     fig.update_layout(
         template=state.get_plotly_template(),
         title="Composite Summary Indicators: 13-Indicator Orthogonal Basis (B_13^⊥) & 5-Architecture Comparison",
+        hovermode="x unified",
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
         height=780
@@ -733,6 +771,7 @@ def build_composite_validation_chart(state: DashboardState) -> go.Figure:
     fig.update_layout(
         template=state.get_plotly_template(),
         title="Composite Summary S&P 500 Validation Suite: 6-Color Bubble Regime Date Bands & Tactical Wealth",
+        hovermode="x unified",
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
         height=920
@@ -984,6 +1023,7 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
     fig.update_layout(
         template=state.get_plotly_template(),
         title="20-Year 8-Dislocation High-Fidelity Event-Study & Popperian Falsification Suite",
+        hovermode="x unified",
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
         height=960

@@ -231,3 +231,69 @@ def test_lttb_prefix_sum_exact_parity_and_inf_guard():
     d_m, v_m = lttb_downsample(["2026-01-01"], np.array([], dtype=np.float64), target_points=2)
     assert d_m == ["2026-01-01"]
     assert len(v_m) == 0
+
+
+def test_tab_layout_heights_subtabs_cards_and_dual_ui_parity():
+    import panel as pn
+    from bubble_detector.data.date_horizons import _STAGED_TERMINAL_TRADING_DATE
+    from bubble_detector.ui import dashboard as ng
+    from bubble_detector.ui import panel_dashboard as pdash
+
+    # 1. Eager tabs (Pyodide static HTML compatible) + nested 3-sub-tab Tab 8 with auto-height isolation
+    assert pdash.dashboard_tabs.dynamic is False
+    assert pdash.dashboard_tabs.sizing_mode == "stretch_width"
+    assert isinstance(pdash.tab8_panel, pn.Tabs)
+    assert len(pdash.tab8_panel) == 3
+    assert pdash.tab8_panel.dynamic is False
+    assert pdash.tab8_panel.sizing_mode == "stretch_width"
+
+    # 2. Explicit calibrated pane heights & stretch_width (zero stretch_both vertical distortion)
+    for pane in (
+        pdash.pane_macro,
+        pdash.pane_leverage,
+        pdash.pane_econometric,
+        pdash.pane_sentiment,
+        pdash.pane_sector,
+        pdash.pane_mahalanobis,
+    ):
+        assert pane.sizing_mode == "stretch_width"
+        assert pane.height == 540
+    assert pdash.pane_tech_exuberance.sizing_mode == "stretch_width"
+    assert pdash.pane_tech_exuberance.height == 850
+    assert pdash.pane_composite_summary.height == 780
+    assert pdash.pane_composite_validation.height == 920
+    assert pdash.pane_dislocation_fidelity.height == 960
+
+    # 3. Above-the-fold collapsed cards, 300px sidebar, true staged terminal date in Time Bounds
+    assert pdash.template.sidebar_width == 300
+    cards = [item for item in pdash.template.main if isinstance(item, pn.Card)]
+    assert len(cards) == 2
+    assert all(c.collapsed is True for c in cards)
+    assert _STAGED_TERMINAL_TRADING_DATE.isoformat() in pdash.note_pane.object
+
+    # 4. Dual-UI parity: Tabs 1–6 height=540, hovermode='x unified', 6-button rangeselector
+    state = ng.DashboardState(load_data=False)
+    state.load_data("option_1")
+    for w_fn, n_fn in [
+        (pdash.build_macro_valuation_fig, ng.build_macro_valuation_chart),
+        (pdash.build_leverage_fig, ng.build_leverage_chart),
+        (pdash.build_econometric_fig, ng.build_econometric_chart),
+        (pdash.build_sentiment_vol_fig, ng.build_sentiment_vol_chart),
+        (pdash.build_sector_health_fig, ng.build_sector_health_chart),
+        (pdash.build_mahalanobis_fig, ng.build_mahalanobis_chart),
+    ]:
+        wf = w_fn("option_1")
+        nf = n_fn(state)
+        for fig in (wf, nf):
+            assert fig.layout.height == 540
+            assert fig.layout.hovermode == "x unified"
+            assert len(fig.layout.xaxis.rangeselector.buttons) == 6
+    for wf, n_fn in [
+        (pdash.build_tech_exuberance_fig("option_1"), ng.build_tech_exuberance_chart),
+        (pdash.build_composite_summary_fig("option_1"), ng.build_composite_summary_chart),
+        (pdash.build_composite_validation_fig("option_1"), ng.build_composite_validation_chart),
+        (pdash.build_dislocation_fidelity_fig("option_1"), ng.build_dislocation_fidelity_chart),
+    ]:
+        assert wf.layout.hovermode == "x unified"
+        assert n_fn(state).layout.hovermode == "x unified"
+

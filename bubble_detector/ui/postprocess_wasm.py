@@ -88,6 +88,15 @@ def _dedupe_head_assets(content: str) -> str:
         flags=re.IGNORECASE,
     )
 
+    # Strip HTML template comments & collapse redundant whitespace inside <style> blocks
+    content = re.sub(r"<!--.*?-->\s*", "", content, flags=re.DOTALL)
+    content = re.sub(
+        r"(<style\b[^>]*>)(.*?)(</style>)",
+        lambda m: m.group(1) + re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", m.group(2), flags=re.DOTALL)).strip() + m.group(3),
+        content,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+
     # Deduplicate identical :host(.pn-loading):before <style> blocks (keep first)
     seen_pn_style = False
 
@@ -187,25 +196,35 @@ def _build_runtime_enhancements_js() -> str:
         "const mn=document.querySelector('main,#main,.main,#content');if(mn)mn.setAttribute('role', 'main');"
         "if(!document.getElementById('a11y-status-announcer')){"
         "const a=document.createElement('div');a.id='a11y-status-announcer';a.setAttribute('aria-live', 'polite');a.setAttribute('aria-atomic','true');a.className='sr-only';document.body.appendChild(a);}}"
+        "function _qAll(sel,root=document){const out=[];(function w(n){if(!n)return;if(n.nodeType===1){if(n.matches&&n.matches(sel))out.push(n);if(n.shadowRoot)w(n.shadowRoot);}const ch=n.childNodes;if(ch)for(let i=0;i<ch.length;i++)w(ch[i]);})(root);return out;}"
+        "let _rlTimer=null;function scheduleLegendReflow(ms=180){clearTimeout(_rlTimer);_rlTimer=setTimeout(handleResponsiveLegends,ms);}"
         "function handleResponsiveLegends(){"
-        "const mob=window.innerWidth<1024;"
-        "document.querySelectorAll('.js-plotly-plot').forEach(el=>{"
-        "if(window.Plotly&&el._fullLayout){Plotly.relayout(el,mob?"
-        "{'legend.orientation':'h','legend.x':0,'legend.y':-0.25,'legend.xanchor':'left','legend.yanchor':'top','margin.l':40,'margin.r':40,'margin.t':60,'margin.b':80}:"
-        "{'legend.orientation':'v','legend.x':1.01,'legend.y':1,'legend.xanchor':'left','legend.yanchor':'top','margin.l':40,'margin.r':230,'margin.t':60,'margin.b':40});}});}"
-        "window.addEventListener('resize',handleResponsiveLegends);"
+        "if(!window.Plotly)return;"
+        "_qAll('.js-plotly-plot').forEach(el=>{"
+        "if(!el._fullLayout)return;"
+        "const w=(el.parentElement?el.parentElement.getBoundingClientRect().width:0)||el.getBoundingClientRect().width||window.innerWidth;"
+        "if(w<=0)return;"
+        "const nar=w<820||window.innerWidth<1024;"
+        "Plotly.relayout(el,nar?"
+        "{'legend.orientation':'h','legend.x':0,'legend.y':-0.22,'legend.xanchor':'left','legend.yanchor':'top','margin.l':45,'margin.r':20,'margin.t':60,'margin.b':90}:"
+        "{'legend.orientation':'v','legend.x':1.01,'legend.y':1,'legend.xanchor':'left','legend.yanchor':'top','margin.l':40,'margin.r':230,'margin.t':60,'margin.b':40});"
+        "try{Plotly.Plots.resize(el);}catch(_){}});"
+        "}"
+        "window.addEventListener('resize',()=>scheduleLegendReflow(120));"
         "function initHashRouting(){"
         "const slug=t=>(t||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');"
         "const parse=()=>{const q=new URLSearchParams(window.location.hash.replace(/^#/,''));return{tab:q.get('tab'),horizon:q.get('horizon')};};"
-        "const curTab=()=>{const a=document.querySelector('.bk-tab.bk-active,[role=\"tab\"][aria-selected=\"true\"],.tab.active');return a&&a.textContent?slug(a.textContent):null;};"
-        "const curH=()=>{const s=document.querySelector('#sidebar select,.sidenav select,select.bk-input');const v=s&&s.value||'';return v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1';};"
+        "const curTab=()=>{const a=_qAll('.bk-tab.bk-active,[role=\"tab\"][aria-selected=\"true\"],.tab.active')[0];return a&&a.textContent?slug(a.textContent):null;};"
+        "const curH=()=>{const s=_qAll('#sidebar select,.sidenav select,select.bk-input')[0];const v=s&&s.value||'';return v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1';};"
         "const setH=(t,h)=>{const nh='#tab='+(t||curTab()||'macro-valuation')+'&horizon='+(h||curH()||'option_1');if(window.location.hash!==nh)history.pushState(null,'',nh);};"
-        "const sync=()=>{const st=parse();if(st.tab)document.querySelectorAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(b.textContent&&slug(b.textContent).includes(slug(st.tab)))b.click();});"
-        "if(st.horizon)document.querySelectorAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));}}}});};"
-        "const bind=()=>{document.querySelectorAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);handleResponsiveLegends();},150));}});"
-        "document.querySelectorAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{if(!s.dataset.hashBound){s.dataset.hashBound='true';s.addEventListener('change',()=>{const v=s.value||'';setH(null,v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1');});}});};"
+        "const sync=()=>{const st=parse();if(st.tab)_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(b.textContent&&slug(b.textContent).includes(slug(st.tab)))b.click();});"
+        "if(st.horizon)_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true,composed:true}));}}}});scheduleLegendReflow(220);};"
+        "const bind=()=>{_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>{setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);},180);scheduleLegendReflow(220);setTimeout(bind,400);});}});"
+        "_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{if(!s.dataset.hashBound){s.dataset.hashBound='true';s.addEventListener('change',()=>{const v=s.value||'';setH(null,v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1');scheduleLegendReflow(260);});}});"
+        "const sb=document.getElementById('sidebar-button');if(sb&&!sb.dataset.rlBound){sb.dataset.rlBound='true';sb.addEventListener('click',()=>scheduleLegendReflow(240));}};"
         "window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);"
-        "let c=0;const tm=setInterval(()=>{bind();c++;if(c===3)sync();if(c>=12)clearInterval(tm);},500);}"
+        "try{new MutationObserver(()=>scheduleLegendReflow(220)).observe(document.body,{childList:true,subtree:true});}catch(_){}"
+        "let c=0;const tm=setInterval(()=>{bind();c++;if(c===3)sync();if(c>=16)clearInterval(tm);},500);}"
         "initHashRouting();"
         "if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW registration failed:',e));"
         "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initKeyboardAccessibility);else initKeyboardAccessibility();"
@@ -233,11 +252,13 @@ def _strip_wasm_python(raw_py: str) -> str:
             return node
 
         def visit_If(self, node: ast.If):
-            # Drop dead `if os.environ.get('WASM_BUILD_PACKAGING') == '1': ...` branches inside Pyodide runtime
+            # Drop dead `if os.environ.get('WASM_BUILD_PACKAGING') == '1': ...` and server-only `pn.serve` guards
             try:
                 test_src = ast.unparse(node.test)
             except Exception:
                 test_src = ""
+            if "__name__" in test_src and "PANEL_CONVERT" in test_src:
+                return None
             if "WASM_BUILD_PACKAGING" in test_src and "==" in test_src and "__name__" not in test_src:
                 if node.orelse:
                     visited_else = [self.visit(s) for s in node.orelse]
@@ -694,7 +715,7 @@ def sync_wasm_build_directories():
     try:
         from bubble_detector import __version__
     except ImportError:
-        __version__ = "3.9.1"
+        __version__ = "3.9.2"
 
     dist_dir = Path("dist")
     build_dir = Path("build")

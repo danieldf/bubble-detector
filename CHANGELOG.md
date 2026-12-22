@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.2] - 2026-12-22
+
+### Fixed & Improved (WASM Vertical Aspect-Ratio Fix, Tab 8 Sub-Tabs, Shadow-DOM Responsive Legends & Dual-UI Parity)
+- **Eliminated 4.28× Vertical Plot Distortion Across Tabs 1–7 (`bubble_detector/ui/panel_dashboard.py`)**:
+  - Switched `dashboard_tabs` and nested `tab8_panel` to `dynamic=True` + `sizing_mode="stretch_width"`, and replaced `sizing_mode="stretch_both"` on all 10 `pn.pane.Plotly` containers with `sizing_mode="stretch_width"` and calibrated explicit heights (`540 px` Tabs 1–6, `850 px` Tab 7, `780 / 920 / 960 px` Tab 8) plus `config={'responsive': True, 'displaylogo': False}`.
+  - Converted Tab 8 (`Composite Summary Indicators`) from a `2,660 px` vertical stack into a clean nested 3-sub-tab bar (`8.1 Composite Summary`, `8.2 S&P 500 Regime Bands & Tactical Wealth`, `8.3 20-Year 8-Dislocation Event Study`).
+- **Institutional UI/UX & Dual-UI Parity (`panel_dashboard.py`, `dashboard.py`, `postprocess_wasm.py`)**:
+  - Defaulted both `Executive Summary` and `Horizon Specifications` cards to `collapsed=True` so the KPI strip and charts appear immediately above the fold, reduced desktop `sidebar_width` to `280 px`, and anchored standalone `Time Bounds` to the true staged dataset terminal date (`2026-11-23`) instead of `datetime.date.today()`.
+  - Added unified crosshair tooltips (`hovermode="x unified"`) across all 10 charts and one-click Plotly `rangeselector` quick-zoom buttons (`1Y`, `3Y`, `5Y`, `10Y`, `20Y`, `All`) on single-panel Tabs 1–6 across both NiceGUI (`dashboard.py`) and WASM (`panel_dashboard.py`).
+  - Upgraded `handleResponsiveLegends()` and `initHashRouting()` in `postprocess_wasm.py` to recursively pierce open Bokeh/FAST `shadowRoot` trees, trigger `Plotly.Plots.resize` on tab switches / sidebar toggles / resizes, and switch legends to bottom-horizontal whenever actual plot container width `< 820 px`.
+- **Expanded Verification & Geometry E2E Gate**:
+  - Added unit tests asserting dynamic tabs, nested Tab 8 sub-tabs, exact per-tab heights, `hovermode="x unified"`, `rangeselector`, collapsed cards, and `280 px` sidebar width, and extended `scripts/verify_wasm_e2e.py` to verify live rendered bounding-box heights across Tabs 1, 6, 7, and 8 (`8.1`–`8.3`) in headless Chromium.
+
 ## [3.9.1] - 2026-12-22
 
 ### Fixed & Hardened (WebAssembly Boot Outage Remediation, Closed Wheel Manifest & HPC Vectorization)
