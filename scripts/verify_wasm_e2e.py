@@ -81,7 +81,7 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             lambda resp: http_errors.append(f"{resp.status} {resp.url}") if resp.status >= 400 else None,
         )
 
-        print(f"[E2E] Navigating to {url} (timeout={timeout_s}s, pypi.org ABORTED)...")
+        print(f"[E2E] Navigating to {url} (timeout={timeout_s}s, pypi.org ABORTED)...", flush=True)
         page.goto(url, wait_until="domcontentloaded", timeout=60_000)
 
         # Race splash dismissal against fatal error overlay
@@ -107,55 +107,62 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             browser.close()
             return 1
 
-        # Wait briefly for Bokeh/Panel Shadow DOM & Plotly layout stabilization
-        page.wait_for_timeout(2000)
-
-        # Recursively collect text across light DOM and all open shadowRoots (Bokeh/FAST use Shadow DOM!)
-        dom_snapshot = page.evaluate(
-            """() => {
-                const texts = [];
-                const plots = [];
-                const selects = [];
-                function walk(root) {
-                    if (!root) return;
-                    if (root.nodeType === Node.TEXT_NODE) {
-                        const v = (root.nodeValue || '').trim();
-                        if (v) texts.push(v);
-                        return;
-                    }
-                    if (root.nodeType === Node.ELEMENT_NODE) {
-                        if (root.classList && root.classList.contains('js-plotly-plot')) {
-                            const r = root.getBoundingClientRect();
-                            plots.push({ w: r.width, h: r.height, traces: root.querySelectorAll('.trace').length });
+        # Poll up to 10s after splash dismissal for Bokeh/Panel Shadow DOM & Plotly layout stabilization
+        render_deadline = time.monotonic() + 10.0
+        dom_snapshot = {"allText": "", "plots": [], "hasOption3": False}
+        missing_tabs = list(EXPECTED_TABS)
+        while True:
+            dom_snapshot = page.evaluate(
+                """() => {
+                    const texts = [];
+                    const plots = [];
+                    const selects = [];
+                    function walk(root) {
+                        if (!root) return;
+                        if (root.nodeType === Node.TEXT_NODE) {
+                            const v = (root.nodeValue || '').trim();
+                            if (v) texts.push(v);
+                            return;
                         }
-                        if (root.tagName === 'SELECT') selects.push(root);
-                        if (root.shadowRoot) walk(root.shadowRoot);
+                        if (root.nodeType === Node.ELEMENT_NODE) {
+                            if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                            const st = window.getComputedStyle(root);
+                            if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
+                            if (root.classList && root.classList.contains('js-plotly-plot')) {
+                                const r = root.getBoundingClientRect();
+                                plots.push({ w: r.width, h: r.height, traces: root.querySelectorAll('.trace').length });
+                            }
+                            if (root.tagName === 'SELECT') selects.push(root);
+                            if (root.shadowRoot) walk(root.shadowRoot);
+                        }
+                        if (root.childNodes) {
+                            for (const ch of root.childNodes) walk(ch);
+                        }
                     }
-                    if (root.childNodes) {
-                        for (const ch of root.childNodes) walk(ch);
-                    }
-                }
-                walk(document.body);
-                return {
-                    allText: texts.join(' \\n '),
-                    plots,
-                    hasOption3: selects.some(s => Array.from(s.options).some(o => o.text.includes('Option 3') || o.value === 'option_3')),
-                };
-            }"""
-        )
+                    walk(document.body);
+                    return {
+                        allText: texts.join(' \\n '),
+                        plots,
+                        hasOption3: selects.some(s => Array.from(s.options).some(o => o.text.includes('Option 3') || o.value === 'option_3')),
+                    };
+                }"""
+            )
+            missing_tabs = [t for t in EXPECTED_TABS if t not in dom_snapshot["allText"]]
+            if (not missing_tabs and dom_snapshot["plots"]) or time.monotonic() >= render_deadline:
+                break
+            page.wait_for_timeout(500)
 
         all_text = dom_snapshot["allText"]
         # Assert synthetic fallback alert is NOT visible
         if "CRITICAL: Synthetic Fallback Data Engaged" in all_text:
-            print("[E2E FAIL] Synthetic fallback data banner is active!", file=sys.stderr)
+            print("[E2E FAIL] Synthetic fallback data banner is active!", file=sys.stderr, flush=True)
             browser.close()
             return 1
 
         # Assert all 8 tab labels exist (piercing Shadow DOM)
-        missing_tabs = [t for t in EXPECTED_TABS if t not in all_text]
         if missing_tabs:
-            print(f"[E2E FAIL] Missing dashboard tabs: {missing_tabs}", file=sys.stderr)
-            print(f"[E2E DEBUG] Sample text len={len(all_text)} head={all_text[:400]!r}", file=sys.stderr)
+            print(f"[E2E FAIL] Missing dashboard tabs: {missing_tabs}", file=sys.stderr, flush=True)
+            print(f"[E2E DEBUG] Sample text len={len(all_text)} head={all_text[:400]!r}", file=sys.stderr, flush=True)
             browser.close()
             return 1
 
@@ -163,12 +170,12 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
         plots = dom_snapshot["plots"]
         plot_count = len(plots)
         if plot_count == 0:
-            print("[E2E FAIL] No .js-plotly-plot elements found (light + shadow DOM)!", file=sys.stderr)
+            print("[E2E FAIL] No .js-plotly-plot elements found (light + shadow DOM)!", file=sys.stderr, flush=True)
             browser.close()
             return 1
-        visible_plots = [pl for pl in plots if pl["w"] > 100 and pl["h"] > 100]
+        visible_plots = [pl for pl in plots if pl["w"] > 100 and pl["h"] > 100 and pl["traces"] > 0]
         if not visible_plots:
-            print(f"[E2E FAIL] None of {plot_count} .js-plotly-plot elements had non-zero dimensions: {plots}", file=sys.stderr)
+            print(f"[E2E FAIL] None of {plot_count} .js-plotly-plot elements had non-zero dimensions with traces: {plots}", file=sys.stderr, flush=True)
             browser.close()
             return 1
 
@@ -179,6 +186,9 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
                 function walk(root) {
                     if (!root || found) return;
                     if (root.nodeType === Node.ELEMENT_NODE) {
+                        if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                        const st = window.getComputedStyle(root);
+                        if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
                         if (root.tagName === 'SELECT') {
                             const opt = Array.from(root.options).find(o => o.text.includes('Option 3') || o.value === 'option_3');
                             if (opt) {
@@ -199,11 +209,11 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             }"""
         )
         if not switched:
-            print("[E2E FAIL] Could not locate Option 3 select option (light + shadow DOM).", file=sys.stderr)
+            print("[E2E FAIL] Could not locate Option 3 select option (light + shadow DOM).", file=sys.stderr, flush=True)
             browser.close()
             return 1
         page.wait_for_timeout(1500)
-        print(f"[E2E] Horizon switched cleanly to: {switched}")
+        print(f"[E2E] Horizon switched cleanly to: {switched}", flush=True)
 
         browser.close()
 
@@ -219,10 +229,10 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
 
     if failures:
         for f in failures:
-            print(f"[E2E FAIL] {f}", file=sys.stderr)
+            print(f"[E2E FAIL] {f}", file=sys.stderr, flush=True)
         return 1
 
-    print(f"[E2E PASS] {url} booted cleanly (plots={plot_count}, 8/8 tabs, 0 PyPI calls, 0 console/page/HTTP errors)")
+    print(f"[E2E PASS] {url} booted cleanly (plots={plot_count}, visible={len(visible_plots)}, 8/8 tabs, 0 PyPI calls, 0 console/page/HTTP errors)", flush=True)
     return 0
 
 
