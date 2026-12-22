@@ -1,7 +1,7 @@
 # Graph Report - Merrill  (2026-12-22)
 
 ## Corpus Check
-- 109 files · ~256,317 words
+- 109 files · ~256,215 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 23 file(s) not represented in the graph (top: .parquet 13, .csv 6, (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 64,000 input · 3,600 output
 
 ## Graph Freshness
-- Built from commit: `facf9930`
+- Built from commit: `43f5a7b3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -129,20 +129,20 @@
 6. `compute_tda_wavelet_complexity()` - 27 edges
 7. `compute_gsadf_gpt_decomposition()` - 26 edges
 8. `build_tech_exuberance_fig()` - 24 edges
-9. `precompile_wasm_parquet_datasets()` - 24 edges
-10. `test_all_7_tabs_plot_trace_parity()` - 24 edges
+9. `test_all_7_tabs_plot_trace_parity()` - 24 edges
+10. `precompile_wasm_parquet_datasets()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
   CHANGELOG.md → bubble_detector/ui/postprocess_wasm.py
 - `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
   README.md → bubble_detector/ui/postprocess_wasm.py
-- `Added` --references--> `test_tda_normalization_tabs_5_and_6()`  [INFERRED]
-  README.md → tests/test_mahalanobis.py
-- `Added` --references--> `test_all_tabs_legends_right_flushed()`  [INFERRED]
-  README.md → tests/test_mahalanobis.py
 - `3. Data Ingestion & Storage (`ingestor.py`):` --references--> `DataIngestor`  [INFERRED]
   ImplementationOverview_DDFv100.md → bubble_detector/data/ingestor.py
+- `Fixed` --references--> `DataIngestor`  [INFERRED]
+  README.md → bubble_detector/data/ingestor.py
+- `Added` --references--> `test_all_tabs_legends_right_flushed()`  [INFERRED]
+  README.md → tests/test_mahalanobis.py
 
 ## Import Cycles
 - None detected.
@@ -539,17 +539,17 @@ Nodes (3): Added, Changed, [v3.2.0] - 2026-11-03
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `📊 8 Interactive Dashboard Modules` connect `📊 8 Interactive Dashboard Modules` to `📉 Multidimensional Market Bubble Detector & Structural Break System`, `test_composite_summary_tab8.py`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Why does `compute_gsadf_gpt_decomposition()` connect `compute_gsadf_gpt_decomposition` to `panel_dashboard.py`, `run_full_sector_study.py`, `test_full_indicator_parity.py`, `precompile_wasm_parquet_datasets`, `.load_data`, `CompositeSummaryEngine`, `numpy`, `stage_provenance.py`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DashboardState` (e.g. with `test_all_7_tabs_plot_trace_parity()` and `test_all_indicators_numerical_parity()`) actually correct?**
   _`DashboardState` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `market-bubble-detector`, `Polars DataFrame Integration`, `Margin Debt Growth Velocity` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Market Bubble Structural Analysis Report` be split into smaller, more focused modules?**
   _Cohesion score 0.07563025210084033 - nodes in this community are weakly interconnected._
-- **Why does `8. Composite Summary Indicators: Information-Maximizing Orthogonal Synthesis ($\mathcal{B}_{13}^{\perp}$)` connect `test_composite_summary_tab8.py` to `test_full_indicator_parity.py`, `📊 8 Interactive Dashboard Modules`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Why does `StructuralBreakPredictor` connect `StructuralBreakPredictor` to `📋 Changelog`, `panel_dashboard.py`, `test_full_indicator_parity.py`, `precompile_wasm_parquet_datasets`, `config.py`, `.load_data`, `CompositeSummaryEngine`, `numpy`, `stage_provenance.py`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `test_mahalanobis.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07312925170068027 - nodes in this community are weakly interconnected._
-- **Why does `📉 Multidimensional Market Bubble Detector & Structural Break System` connect `📉 Multidimensional Market Bubble Detector & Structural Break System` to `📋 Changelog`, `📊 8 Interactive Dashboard Modules`, `🔬 Mathematical Formulations`, `💻 Local Setup & Execution Guide`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `8. Composite Summary Indicators: Information-Maximizing Orthogonal Synthesis ($\mathcal{B}_{13}^{\perp}$)` connect `test_composite_summary_tab8.py` to `test_full_indicator_parity.py`, `📊 8 Interactive Dashboard Modules`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._

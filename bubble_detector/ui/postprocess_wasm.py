@@ -217,9 +217,10 @@ def _build_runtime_enhancements_js() -> str:
         "const curTab=()=>{const a=_qAll('.bk-tab.bk-active,[role=\"tab\"][aria-selected=\"true\"],.tab.active')[0];return a&&a.textContent?slug(a.textContent):null;};"
         "const curH=()=>{const s=_qAll('#sidebar select,.sidenav select,select.bk-input')[0];const v=s&&s.value||'';return v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1';};"
         "const setH=(t,h)=>{const nh='#tab='+(t||curTab()||'macro-valuation')+'&horizon='+(h||curH()||'option_1');if(window.location.hash!==nh)history.pushState(null,'',nh);};"
+        "const _r=()=>requestAnimationFrame(handleResponsiveLegends);"
         "const sync=()=>{const st=parse();if(st.tab)_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(b.textContent&&slug(b.textContent).includes(slug(st.tab)))b.click();});"
-        "if(st.horizon)_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true,composed:true}));}}}});requestAnimationFrame(()=>handleResponsiveLegends());scheduleLegendReflow(220);};"
-        "const bind=()=>{_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>{requestAnimationFrame(()=>handleResponsiveLegends());setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);},180);scheduleLegendReflow(220);setTimeout(bind,400);});}});"
+        "if(st.horizon)_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true,composed:true}));}}}});_r();scheduleLegendReflow(220);};"
+        "const bind=()=>{_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>{_r();setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);},180);scheduleLegendReflow(220);setTimeout(bind,400);});}});"
         "_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{if(!s.dataset.hashBound){s.dataset.hashBound='true';s.addEventListener('change',()=>{const v=s.value||'';setH(null,v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1');scheduleLegendReflow(260);});}});"
         "const sb=document.getElementById('sidebar-button');if(sb&&!sb.dataset.rlBound){sb.dataset.rlBound='true';sb.addEventListener('click',()=>scheduleLegendReflow(240));}};"
         "window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);"
@@ -238,8 +239,8 @@ def _strip_wasm_python(raw_py: str) -> str:
 
     class _StripWasmAST(ast.NodeTransformer):
         def visit_FunctionDef(self, node: ast.FunctionDef):
-            # Drop server-only precompile helper (never called inside Pyodide)
-            if node.name == "precompile_wasm_parquet_datasets":
+            # Drop server-only precompile & packaging proxy helpers (never called inside Pyodide)
+            if node.name in ("precompile_wasm_parquet_datasets", "_build_packaging_proxy_fig"):
                 return None
             self.generic_visit(node)
             node.returns = None
@@ -578,14 +579,13 @@ def postprocess_wasm_content(content: str) -> str:
             main_header = (
                 "async function main() {\n"
                 "try {\n"
-                "if (typeof updateProgressChecklist === 'function') updateProgressChecklist('core', 'active', 'Initializing Pyodide WebAssembly runtime...');\n"
-                f"const dataPrefetch = Promise.all(['market_data_50yr.json','market_data_modern.json','market_data_20yr.json'].map(async(ds)=>{{"
+                "const _u=(s,t,l)=>{if(typeof updateProgressChecklist==='function')updateProgressChecklist(s,t,l);};\n"
+                "_u('core','active','Initializing Pyodide WebAssembly runtime...');\n"
+                f"const dataPrefetch=Promise.all(['market_data_50yr.json','market_data_modern.json','market_data_20yr.json'].map(async(ds)=>{{"
                 f"try{{const r=await fetch(ds+'?d={data_stamp}');return r.ok?[ds,await r.text()]:[ds,null];}}"
                 "catch(e){console.warn('Prefetch warning '+ds,e);return [ds,null];}}));\n"
-                "let pyodide = await loadPyodide();\n"
-                "if (typeof updateProgressChecklist === 'function') {"
-                "updateProgressChecklist('core', 'done', '1. WebAssembly Core: Initialized');"
-                "updateProgressChecklist('packages', 'active', 'Loading locked NumPy, Bokeh, Panel & Plotly wheels...');}\n"
+                "let pyodide=await loadPyodide();\n"
+                "_u('core','done','1. WebAssembly Core: Initialized');_u('packages','active','Loading locked NumPy, Bokeh, Panel & Plotly wheels...');\n"
                 f"await pyodide.loadPackage({native_json});\n"
                 f"const _wf={wheel_files_json};\n"
                 f"const _localWheels=_wf.map(f=>new URL('./wheels/'+f,window.location.href).href);\n"
@@ -601,18 +601,9 @@ def postprocess_wasm_content(content: str) -> str:
                 "    await micropip.install(list(_mbd_cdn_wheels), deps=False)\n"
                 f"import {imports_csv}\n"
                 "`);\n"
-                "if (typeof updateProgressChecklist === 'function') {"
-                "updateProgressChecklist('packages', 'done', '2. Mathematical Engines: Loaded (Zero-PyPI Lock)');"
-                "updateProgressChecklist('data', 'active', 'Pre-loading MEMFS datasets...');}\n"
-                "for (const [ds, t] of await dataPrefetch) {\n"
-                "  if (t !== null) {\n"
-                "    pyodide.FS.writeFile(ds, t);\n"
-                "    console.log('Pre-loaded MEMFS dataset: ' + ds);\n"
-                "  }\n"
-                "}\n"
-                "if (typeof updateProgressChecklist === 'function') {"
-                "updateProgressChecklist('data', 'done', '3. Financial Datasets: Mounted (MEMFS)');"
-                "updateProgressChecklist('render', 'active', 'Mounting interactive analytical suite...');}"
+                "_u('packages','done','2. Mathematical Engines: Loaded (Zero-PyPI Lock)');_u('data','active','Pre-loading MEMFS datasets...');\n"
+                "for(const [ds,t] of await dataPrefetch){if(t!==null){pyodide.FS.writeFile(ds, t);console.log('Pre-loaded MEMFS dataset: '+ds);}}\n"
+                "_u('data','done','3. Financial Datasets: Mounted (MEMFS)');_u('render','active','Mounting interactive analytical suite...');"
             )
 
             content, n1 = re.subn(
@@ -630,13 +621,13 @@ def postprocess_wasm_content(content: str) -> str:
 
             code_exec_replacement = (
                 "await pyodide.runPythonAsync(code);\n"
-                "if (typeof updateProgressChecklist === 'function') updateProgressChecklist('render', 'done', '4. Interactive Dashboard: Ready');\n"
-                "if (typeof dismissSplashScreen === 'function') dismissSplashScreen();\n"
-                "if (typeof handleResponsiveLegends === 'function') { handleResponsiveLegends(); setTimeout(handleResponsiveLegends, 500); setTimeout(handleResponsiveLegends, 1500); }\n"
-                "if (typeof initKeyboardAccessibility === 'function') initKeyboardAccessibility();\n"
-                "const initAnnouncer = document.getElementById('a11y-status-announcer');\n"
-                "if (initAnnouncer && !initAnnouncer.textContent) initAnnouncer.textContent = 'Market Bubble Detector WebAssembly application loaded and interactive.';\n"
-                "} catch (err) { showFatalErrorUI(err); }\n"
+                "_u('render','done','4. Interactive Dashboard: Ready');\n"
+                "if(typeof dismissSplashScreen==='function')dismissSplashScreen();\n"
+                "if(typeof handleResponsiveLegends==='function'){handleResponsiveLegends();setTimeout(handleResponsiveLegends,500);setTimeout(handleResponsiveLegends,1500);}\n"
+                "if(typeof initKeyboardAccessibility==='function')initKeyboardAccessibility();\n"
+                "const initAnnouncer=document.getElementById('a11y-status-announcer');\n"
+                "if(initAnnouncer&&!initAnnouncer.textContent)initAnnouncer.textContent='Market Bubble Detector WebAssembly application loaded and interactive.';\n"
+                "}catch(err){showFatalErrorUI(err);}\n"
                 "}"
             )
 

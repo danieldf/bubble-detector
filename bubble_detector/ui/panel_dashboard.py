@@ -1553,35 +1553,32 @@ _init_prob = float(_init_data["One_Year_Distance_Rank"][-1] * 100.0) if "One_Yea
 _init_exposure = float(_init_data["Dynamic_Equity_Exposure"][-1] * 100.0)
 _init_driver = _format_driver_label(_init_data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
 
+_KPI_NUM_KW = dict(
+    font_size="24pt",
+    title_size="11pt",
+    sizing_mode="stretch_width",
+    styles={"min-width": "0", "flex": "1 1 180px"},
+)
 metric_dm = pn.indicators.Number(
     label="Mahalanobis Distance (DM)",
     value=_init_dm,
     format="{value:.2f} σ",
     colors=[(5.0, "#32D74B"), (6.2, "#FFD60A"), (12.0, "#FF453A")],
-    font_size="24pt",
-    title_size="11pt",
-    sizing_mode="stretch_width",
-    styles={"min-width": "0", "flex": "1 1 180px"},
+    **_KPI_NUM_KW,
 )
 metric_prob = pn.indicators.Number(
     label="1-Year Distance Rank",
     value=_init_prob,
     format="{value:.1f}%",
     colors=[(50.0, "#32D74B"), (75.0, "#FFD60A"), (100.0, "#FF453A")],
-    font_size="24pt",
-    title_size="11pt",
-    sizing_mode="stretch_width",
-    styles={"min-width": "0", "flex": "1 1 180px"},
+    **_KPI_NUM_KW,
 )
 metric_exposure = pn.indicators.Number(
     label="Dynamic Equity Allocation",
     value=_init_exposure,
     format="{value:.1f}%",
     colors=[(30.0, "#FF453A"), (60.0, "#FFD60A"), (100.0, "#32D74B")],
-    font_size="24pt",
-    title_size="11pt",
-    sizing_mode="stretch_width",
-    styles={"min-width": "0", "flex": "1 1 180px"},
+    **_KPI_NUM_KW,
 )
 metric_driver = pn.indicators.String(
     label="Primary Anomaly Driver",
