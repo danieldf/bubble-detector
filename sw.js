@@ -2,8 +2,8 @@
 // Two-Tier Cache Architecture:
 // - CACHE_NAME: app shell & stamped financial JSON datasets (purged on build/data updates)
 // - CDN_CACHE_NAME: immutable Pyodide WASM, wheels, and pinned CDN scripts (preserved across minor HTML/data updates)
-const CACHE_NAME = 'bubble-detector-wasm-v3.9.2';
-const CDN_CACHE_NAME = 'bubble-detector-cdn-v3.9.2-pyodide-0.29.3';
+const CACHE_NAME = 'bubble-detector-wasm-v3.9.3';
+const CDN_CACHE_NAME = 'bubble-detector-cdn-v3.9.3-pyodide-0.29.3';
 
 // Core static assets for initial pre-cache (data query stamps aligned at build time into dist/sw.js)
 const PRECACHE_ASSETS = [

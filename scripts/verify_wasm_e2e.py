@@ -44,7 +44,7 @@ EXPECTED_TABS = (
 EXPECTED_TAB8_SUBTABS = (
     ("8.1 Composite Summary", 700, 900),
     ("8.2 S&P 500 Regime Bands", 840, 1040),
-    ("8.3 20-Year 8-Dislocation", 880, 1080),
+    ("8.3 20-Year 8-Dislocation", 920, 1120),
 )
 
 
@@ -125,18 +125,226 @@ def _click_tab_by_substring(page, label_substr: str) -> bool:
     )
 
 
-def _assert_visible_plot_height(page, label: str, min_h: int, max_h: int, timeout_s: float = 12.0) -> dict | None:
+def _assert_visible_plot_height(
+    page, label: str, min_h: int, max_h: int, min_w: int = 900, timeout_s: float = 12.0
+) -> dict | None:
     deadline = time.monotonic() + timeout_s
     last_plots: list[dict] = []
     while time.monotonic() < deadline:
         snap = _snapshot_visible_dom(page)
         last_plots = snap["plots"]
-        matched = [pl for pl in last_plots if pl["w"] > 100 and min_h <= pl["h"] <= max_h and pl["traces"] > 0]
+        matched = [pl for pl in last_plots if pl["w"] >= min_w and min_h <= pl["h"] <= max_h and pl["traces"] > 0]
         if matched:
             return matched[0]
         page.wait_for_timeout(400)
-    print(f"[E2E FAIL] {label}: expected plot height in [{min_h}, {max_h}] px with traces>0, got {last_plots}", file=sys.stderr, flush=True)
+    print(
+        f"[E2E FAIL] {label}: expected plot width>={min_w} and height in [{min_h}, {max_h}] px with traces>0, got {last_plots}",
+        file=sys.stderr,
+        flush=True,
+    )
     return None
+
+
+def _check_tabs_host_height(page, max_h: int = 640) -> dict:
+    return page.evaluate(
+        """(limit) => {
+            let result = { found: false, height: -1, width: -1, ok: false };
+            function walk(root) {
+                if (!root || result.found) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                    const sr = root.shadowRoot;
+                    if (sr && sr.querySelector('.bk-headers-wrapper')) {
+                        const tabTexts = Array.from(sr.querySelectorAll('.bk-tab')).map(t => (t.textContent || '').trim());
+                        if (tabTexts.some(t => t.includes('Macro Valuation'))) {
+                            const r = root.getBoundingClientRect();
+                            result = { found: true, height: r.height, width: r.width, ok: r.height > 0 && r.height <= limit };
+                            return;
+                        }
+                    }
+                    if (sr) walk(sr);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walk(ch);
+                }
+            }
+            walk(document.body);
+            return result;
+        }""",
+        max_h,
+    )
+
+
+def _check_kpi_overflow(page) -> dict:
+    return page.evaluate(
+        """() => {
+            const issues = [];
+            let foundRow = false;
+            let driverSeen = false;
+            function checkEl(el, label) {
+                if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
+                    issues.push(`${label}: scrollWidth=${el.scrollWidth} > clientWidth=${el.clientWidth}`);
+                }
+            }
+            function walk(root) {
+                if (!root) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                    const st = window.getComputedStyle(root);
+                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
+                    const txt = (root.textContent || '');
+                    if (!foundRow && root.shadowRoot && txt.length === 0) {
+                        // check host shadow children directly below
+                    }
+                    if (txt.includes('TDA Persistence L2 Norm') || (root.shadowRoot && (root.shadowRoot.textContent || '').includes('TDA Persistence L2 Norm'))) {
+                        driverSeen = true;
+                    }
+                    if (root.shadowRoot) {
+                        const srText = (root.shadowRoot.textContent || '');
+                        if (srText.includes('Primary Anomaly Driver') && srText.includes('Mahalanobis Distance (DM)')) {
+                            foundRow = true;
+                            checkEl(root, 'kpi_row_host');
+                        }
+                        if (root.classList && root.classList.contains('bk-panel-models-markup-HTML')) {
+                            if (srText.includes('Primary Anomaly Driver') || srText.includes('Mahalanobis Distance') || srText.includes('Dynamic Equity Allocation') || srText.includes('1-Year Distance Rank')) {
+                                checkEl(root, 'kpi_indicator_host');
+                            }
+                        }
+                        walk(root.shadowRoot);
+                    } else if (root.classList && root.classList.contains('bk-panel-models-markup-HTML')) {
+                        if (txt.includes('Primary Anomaly Driver') || txt.includes('Mahalanobis Distance') || txt.includes('Dynamic Equity Allocation') || txt.includes('1-Year Distance Rank')) {
+                            checkEl(root, 'kpi_indicator');
+                        }
+                    }
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walk(ch);
+                }
+            }
+            walk(document.body);
+            // Also verify no horizontal scroll anywhere in KPI row slot children via direct slot walk
+            (function walkSlots(root) {
+                if (!root) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
+                    if (root.classList && root.classList.contains('bk-Row')) {
+                        const t = (root.innerText || root.textContent || '');
+                        if (t.includes('Primary Anomaly Driver') && t.includes('Mahalanobis')) {
+                            foundRow = true;
+                            checkEl(root, 'bk-Row');
+                        }
+                    }
+                    if (root.shadowRoot) walkSlots(root.shadowRoot);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walkSlots(ch);
+                }
+            })(document.body);
+            return { foundRow, driverSeen, issues };
+        }"""
+    )
+
+
+def _check_tab7_overlap(page) -> dict:
+    return page.evaluate(
+        """() => {
+            function findVisiblePlot(root) {
+                if (!root) return null;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return null;
+                    const st = window.getComputedStyle(root);
+                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return null;
+                    if (root.classList && root.classList.contains('js-plotly-plot')) {
+                        const r = root.getBoundingClientRect();
+                        if (r.width > 100 && r.height > 100) return root;
+                    }
+                    if (root.shadowRoot) {
+                        const hit = findVisiblePlot(root.shadowRoot);
+                        if (hit) return hit;
+                    }
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) {
+                        const hit = findVisiblePlot(ch);
+                        if (hit) return hit;
+                    }
+                }
+                return null;
+            }
+            const plot = findVisiblePlot(document.body);
+            if (!plot) return { ok: false, reason: 'no visible plot' };
+            const anns = Array.from(plot.querySelectorAll('g.annotation'));
+            const trig = anns.find(a => (a.textContent || '').includes('Tech Exuberance Trigger'));
+            const sub1 = anns.find(a => (a.textContent || '').includes('1. Asset Price Action'));
+            if (!sub1) return { ok: false, reason: 'Subplot 1 title annotation not found' };
+            if (!trig) return { ok: true, skipped: true, reason: 'no trigger span active on horizon' };
+            const a = trig.getBoundingClientRect();
+            const b = sub1.getBoundingClientRect();
+            const overlaps = (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2);
+            return {
+                ok: !overlaps,
+                trigger: { l: a.left, r: a.right, t: a.top, b: a.bottom },
+                sub1: { l: b.left, r: b.right, t: b.top, b: b.bottom },
+            };
+        }"""
+    )
+
+
+def _check_tab83_clearance(page) -> dict:
+    return page.evaluate(
+        """() => {
+            function findVisiblePlot(root) {
+                if (!root) return null;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return null;
+                    const st = window.getComputedStyle(root);
+                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return null;
+                    if (root.classList && root.classList.contains('js-plotly-plot')) {
+                        const r = root.getBoundingClientRect();
+                        if (r.width > 100 && r.height > 100) return root;
+                    }
+                    if (root.shadowRoot) {
+                        const hit = findVisiblePlot(root.shadowRoot);
+                        if (hit) return hit;
+                    }
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) {
+                        const hit = findVisiblePlot(ch);
+                        if (hit) return hit;
+                    }
+                }
+                return null;
+            }
+            const plot = findVisiblePlot(document.body);
+            if (!plot) return { ok: false, reason: 'no visible plot' };
+            const anns = Array.from(plot.querySelectorAll('g.annotation'));
+            const titles = anns.filter(a => /^[1-4]\\.\\s/.test((a.textContent || '').trim()));
+            const legend = plot.querySelector('g.legend');
+            const issues = [];
+            if (titles.length !== 4) issues.push(`Expected 4 subplot titles, found ${titles.length}`);
+            if (!legend) issues.push('Legend element not found');
+            if (legend) {
+                const lr = legend.getBoundingClientRect();
+                for (const t of titles) {
+                    const tr = t.getBoundingClientRect();
+                    if (tr.right > lr.left + 2) {
+                        issues.push(`Title '${(t.textContent || '').trim()}' right=${tr.right.toFixed(1)} > legend.left=${lr.left.toFixed(1)}`);
+                    }
+                }
+            }
+            const sub3 = titles.find(a => (a.textContent || '').trim().startsWith('3. '));
+            const x2ticks = Array.from(plot.querySelectorAll('g.x2tick text'));
+            if (sub3 && x2ticks.length > 0) {
+                const s3r = sub3.getBoundingClientRect();
+                const maxTickBottom = Math.max(...x2ticks.map(el => el.getBoundingClientRect().bottom));
+                if (maxTickBottom > s3r.top + 2) {
+                    issues.push(`Subplot 2 x-ticks bottom=${maxTickBottom.toFixed(1)} > Subplot 3 title top=${s3r.top.toFixed(1)}`);
+                }
+            }
+            return { ok: issues.length === 0, issues, titleCount: titles.length, x2TickCount: x2ticks.length };
+        }"""
+    )
 
 
 def run_e2e(url: str, timeout_s: int = 180) -> int:
@@ -204,12 +412,27 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             browser.close()
             return 1
 
-        # 1. Verify Tab 1 (Macro Valuation) height is NOT vertically distorted!
+        # 1. Verify Tab 1 (Macro Valuation) height is NOT vertically distorted & no dead void below!
         p1 = _assert_visible_plot_height(page, "Tab 1 (Macro Valuation)", 460, 620)
         if p1 is None:
             browser.close()
             return 1
         print(f"[E2E] Tab 1 plot OK: {p1['w']:.0f}x{p1['h']:.0f} px ({p1['traces']} traces)", flush=True)
+
+        t1_host = _check_tabs_host_height(page, max_h=640)
+        if not t1_host["ok"]:
+            print(f"[E2E FAIL] Tab 1 Tabs host height out of bounds (dead space?): {t1_host}", file=sys.stderr, flush=True)
+            browser.close()
+            return 1
+        print(f"[E2E] Tab 1 Tabs host height OK: {t1_host['height']:.0f} px (<= 640 px, zero dead void)", flush=True)
+
+        # W2: Verify KPI row has zero horizontal scrollbar and humanized driver label
+        kpi_res = _check_kpi_overflow(page)
+        if kpi_res["issues"]:
+            print(f"[E2E FAIL] KPI row horizontal overflow detected: {kpi_res}", file=sys.stderr, flush=True)
+            browser.close()
+            return 1
+        print(f"[E2E] KPI row overflow check OK (foundRow={kpi_res['foundRow']}, driverSeen={kpi_res['driverSeen']})", flush=True)
 
         # 2. Verify Tab 6 (Macro Mahalanobis Distance) & Tab 7 (Tech Exuberance Score)
         for tab_lbl, lo, hi in [
@@ -225,6 +448,21 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
                 browser.close()
                 return 1
             print(f"[E2E] {tab_lbl} plot OK: {pl['w']:.0f}x{pl['h']:.0f} px ({pl['traces']} traces)", flush=True)
+            if tab_lbl == "Macro Mahalanobis Distance":
+                t6_host = _check_tabs_host_height(page, max_h=640)
+                if not t6_host["ok"]:
+                    print(f"[E2E FAIL] Tab 6 Tabs host height out of bounds (dead space?): {t6_host}", file=sys.stderr, flush=True)
+                    browser.close()
+                    return 1
+                print(f"[E2E] Tab 6 Tabs host height OK: {t6_host['height']:.0f} px (<= 640 px)", flush=True)
+            elif tab_lbl == "Tech Exuberance Score":
+                page.wait_for_timeout(400)
+                t7_ov = _check_tab7_overlap(page)
+                if not t7_ov["ok"]:
+                    print(f"[E2E FAIL] Tab 7 trigger badge overlap: {t7_ov}", file=sys.stderr, flush=True)
+                    browser.close()
+                    return 1
+                print(f"[E2E] Tab 7 trigger badge clearance OK: {t7_ov}", flush=True)
 
         # 3. Verify Tab 8 (Composite Summary Indicators) & all 3 nested sub-tabs
         if not _click_tab_by_substring(page, "Composite Summary Indicators"):
@@ -242,6 +480,14 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
                 browser.close()
                 return 1
             print(f"[E2E] {sub_lbl} plot OK: {pl['w']:.0f}x{pl['h']:.0f} px ({pl['traces']} traces)", flush=True)
+            if sub_lbl.startswith("8.3 "):
+                page.wait_for_timeout(400)
+                c83 = _check_tab83_clearance(page)
+                if not c83["ok"]:
+                    print(f"[E2E FAIL] Tab 8.3 title/legend/tick clearance failed: {c83}", file=sys.stderr, flush=True)
+                    browser.close()
+                    return 1
+                print(f"[E2E] Tab 8.3 title/legend/tick clearance OK: {c83}", flush=True)
 
         # 4. Return to Tab 1 and exercise horizon switch (Option 1 -> Option 3)
         _click_tab_by_substring(page, "Macro Valuation")

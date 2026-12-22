@@ -160,6 +160,10 @@ def test_wasm_build_packaging_html_size():
         f"dist/index.html size ({size_kb:.1f} KB) exceeds the 120 KB ceiling! "
         f"Build-time proxy decoupling (WASM_BUILD_PACKAGING=1) was not applied correctly."
     )
+    assert size_kb < 118.0, (
+        f"dist/index.html size ({size_kb:.2f} KB) leaves insufficient headroom (< 2 KB) below 120 KB ceiling! "
+        f"Verify unused Bokeh JSON defs pruning is active."
+    )
 
 
 
@@ -253,4 +257,95 @@ def test_wasm_dependency_version_locking_and_resilience_bridge():
     # Resilience bridge presence
     assert 'id="bokeh-panel-resilience-bridge"' in content, "Missing bokeh-panel-resilience-bridge script"
     assert "external_resources" in content, "Resilience bridge must sanitize external_resources"
+
+
+def test_prune_unused_bokeh_defs_transitive_and_idempotent():
+    """Verify unused Bokeh defs are pruned losslessly while preserving reachable transitive dependencies."""
+    from bubble_detector.ui.postprocess_wasm import _prune_unused_bokeh_defs
+
+    doc = {
+        "roots": [{"type": "object", "name": "Tabs", "attributes": {"action": "TemplateActions1"}}],
+        "defs": [
+            {"type": "model", "name": "TemplateActions1", "properties": [{"name": "helper", "kind": "HelperDep1"}]},
+            {"type": "model", "name": "HelperDep1", "properties": []},
+            {"type": "model", "name": "FloatPanel1", "properties": []},
+            {"type": "model", "name": "GridStack1", "properties": []},
+        ],
+    }
+    _prune_unused_bokeh_defs(doc)
+    kept = [d["name"] for d in doc["defs"]]
+    assert kept == ["TemplateActions1", "HelperDep1"]
+
+    # Idempotency check
+    _prune_unused_bokeh_defs(doc)
+    assert [d["name"] for d in doc["defs"]] == ["TemplateActions1", "HelperDep1"]
+
+
+def test_tabs_collapse_css_and_dynamic_false():
+    """Verify both dashboard_tabs and tab8_panel collapse inactive visibility:hidden panels with dynamic=False."""
+    from bubble_detector.ui.panel_dashboard import dashboard_tabs, tab8_panel
+
+    for tabs in (dashboard_tabs, tab8_panel):
+        assert tabs.dynamic is False, "Static Pyodide builds MUST keep dynamic=False"
+        joined = " ".join(str(s) for s in tabs.stylesheets)
+        assert "visibility: hidden" in joined and "display: none" in joined
+        assert ":host >" not in joined, "Do not use ':host >' inside Shadow DOM stylesheets"
+
+
+def test_kpi_typography_and_driver_formatting():
+    """Verify compact KPI typography prevents horizontal overflow and driver labels are humanized."""
+    from bubble_detector.ui.panel_dashboard import (
+        _format_driver_label,
+        metric_dm,
+        metric_prob,
+        metric_exposure,
+        metric_driver,
+    )
+
+    assert _format_driver_label("TDA_Persistence_L2_Norm") == "TDA Persistence L2 Norm"
+    assert _format_driver_label("  CAPE__Percentile  ") == "CAPE Percentile"
+    assert _format_driver_label("") == "N/A"
+    assert _format_driver_label(None) == "N/A"
+
+    for num_kpi in (metric_dm, metric_prob, metric_exposure):
+        assert int(str(num_kpi.font_size).replace("pt", "")) <= 24
+        assert int(str(num_kpi.title_size).replace("pt", "")) <= 12
+    assert int(str(metric_driver.font_size).replace("pt", "")) <= 16
+    assert int(str(metric_driver.title_size).replace("pt", "")) <= 12
+    assert "_" not in str(metric_driver.value)
+
+
+def test_tab7_and_tab83_annotation_clearance(monkeypatch):
+    """Verify Tab 7 trigger badge sits inside Subplot 1 and Tab 8.3 titles/spacing avoid legend & tick collisions."""
+    monkeypatch.delenv("WASM_BUILD_PACKAGING", raising=False)
+    from bubble_detector.ui.panel_dashboard import (
+        HORIZON_OPTION_1_ID,
+        build_tech_exuberance_fig,
+        build_dislocation_fidelity_fig,
+    )
+
+    fig7 = build_tech_exuberance_fig(HORIZON_OPTION_1_ID)
+    trig_anns = [a for a in fig7.layout.annotations if "Tech Exuberance Trigger" in (a.text or "")]
+    if trig_anns:
+        ann = trig_anns[0]
+        assert ann.yref == "y domain", f"Expected trigger badge inside Subplot 1 y domain, got {ann.yref}"
+        assert ann.yanchor == "top"
+        assert float(ann.y) < 1.0
+
+    fig83 = build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID)
+    sub_titles = [a for a in fig83.layout.annotations if (a.text or "").startswith(("1. ", "2. ", "3. ", "4. "))]
+    assert len(sub_titles) == 4
+    for st in sub_titles:
+        assert len(st.text) <= 80, f"Subplot title too long ({len(st.text)} chars): {st.text}"
+        assert st.font.size == 12
+    assert fig83.layout.margin.r == 230
+    assert float(fig83.layout.height) == 1020.0
+    assert float(fig83.layout.yaxis2.domain[0]) - float(fig83.layout.yaxis3.domain[1]) >= 0.11
+
+
+def test_solomd_sync_gitignored():
+    """Verify .solomd-sync/ is ignored by .gitignore."""
+    gitignore = (BASE_DIR / ".gitignore").read_text(encoding="utf-8")
+    assert ".solomd-sync/" in gitignore.splitlines()
+
 

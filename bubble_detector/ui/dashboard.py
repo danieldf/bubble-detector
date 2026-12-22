@@ -490,6 +490,7 @@ def build_tech_exuberance_chart(state: DashboardState) -> go.Figure:
             "4. Central Bank & Global Liquidity: M2 YoY% vs Fed Balance Sheet Expansion"
         )
     )
+    fig.update_annotations(font_size=12)
 
     # Subplot 1: SPY, XLK, and Ratio
     spy = df["SPY"].to_numpy()
@@ -562,13 +563,18 @@ def build_tech_exuberance_chart(state: DashboardState) -> go.Figure:
     if spans:
         fig.add_annotation(
             x=spans[0][0],
-            y=1.0,
-            yref="paper",
+            y=0.96,
+            xref="x",
+            yref="y domain",
             text="🚨 Tech Exuberance Trigger",
             showarrow=False,
             font=dict(size=10, color="#FF5252"),
+            bgcolor="rgba(15, 23, 42, 0.85)",
+            bordercolor="rgba(255, 82, 82, 0.55)",
+            borderwidth=1,
+            borderpad=3,
             xanchor="left",
-            yanchor="bottom"
+            yanchor="top"
         )
 
     fig.update_layout(
@@ -602,6 +608,7 @@ def build_composite_summary_chart(state: DashboardState) -> go.Figure:
             "3. Active Pillar Sparsity Count (||α_t||_0 ∈ [1, 13]) & Asymmetric Crash-Liquidation Damper (D_M,crash)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     comp = df["Composite_Summary_Index"].to_numpy() if "Composite_Summary_Index" in df.columns else np.full(n, 50.0)
     mahal = df["Mahalanobis_Summary_Index"].to_numpy() if "Mahalanobis_Summary_Index" in df.columns else np.full(n, 50.0)
@@ -686,6 +693,7 @@ def build_composite_validation_chart(state: DashboardState) -> go.Figure:
             "4. Dynamic Tactical Equity Allocation Weight (%) & Ensemble Bubble Consensus Breadth (%)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     y_min = float(np.min(spy)) * 0.92
     y_max = float(np.max(spy)) * 1.05
@@ -801,14 +809,15 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
     fig = make_subplots(
         rows=4, cols=1,
         shared_xaxes=False,
-        vertical_spacing=0.08,
+        vertical_spacing=0.115,
         subplot_titles=(
-            "1. Scale-Invariant Log-Growth S&P 500 Trajectory L_SPY(t) & Dual-Phase Lead/Crash Corridors (γ=0.97)",
-            "2. 8-Dislocation Popperian Peak-vs-Trough Regime Separation Matrix (Pre-Peak Max ≥70% vs Trough Min <25%, γ=0.98)",
-            "3. Homotopic Phase-Time Superposed Epoch Analysis (θ ∈ [-1.0 Buildup, 0.0 Peak, +1.0 Trough], γ=0.96)",
-            "4. Dislocation Capital Preservation & Early-Warning Lead Cushion Profile (|DD_SPY| vs |DD_Def|, γ=0.96)"
+            "1. Log S&P 500 L_SPY(t) & Lead/Crash Corridors (γ=0.97)",
+            "2. 8-Dislocation Peak-vs-Trough Separation (≥70% vs <25%, γ=0.98)",
+            "3. Phase-Time Superposed Epoch Analysis (θ ∈ [-1, 0, +1], γ=0.96)",
+            "4. Capital Preservation & Lead Cushion (|DD_SPY| vs |DD_Def|, γ=0.96)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     # Subplot 1: Scale-Invariant Log S&P 500 Trajectory + Lead & Crash Corridors + Extrema Markers (5 traces)
     log_spy = fm["log_spy"]
@@ -1017,7 +1026,8 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
         ),
         row=4, col=1,
     )
-    fig.update_xaxes(title_text="Major Market Dislocation Regime (D1–D8)", row=4, col=1)
+    fig.update_xaxes(tickangle=-18, tickfont=dict(size=10), row=2, col=1)
+    fig.update_xaxes(title_text="Major Market Dislocation Regime (D1–D8)", tickangle=-18, tickfont=dict(size=10), row=4, col=1)
     fig.update_yaxes(title_text="Drawdown / Lead (%)", row=4, col=1)
 
     fig.update_layout(
@@ -1026,7 +1036,7 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
         hovermode="x unified",
         legend=get_right_flushed_legend(state.theme_mode),
         margin=dict(l=40, r=230, t=60, b=40),
-        height=960
+        height=1020
     )
     return fig
 
@@ -1233,7 +1243,7 @@ def create_app():
                             float(df_tab["Bubble_Regime_Probability"][-1] * 100.0) if "Bubble_Regime_Probability" in df_tab.columns else 0.0
                         )
                         latest_exp = float(df_tab["Dynamic_Equity_Exposure"][-1] * 100.0) if "Dynamic_Equity_Exposure" in df_tab.columns else 100.0
-                        top_driver = str(df_tab["Primary_Anomaly_Driver"][-1]) if "Primary_Anomaly_Driver" in df_tab.columns else "N/A"
+                        top_driver = " ".join(str(df_tab["Primary_Anomaly_Driver"][-1]).replace("_", " ").split()) if "Primary_Anomaly_Driver" in df_tab.columns else "N/A"
                         summary = str(df_tab["Anomaly_Summary"][-1]) if "Anomaly_Summary" in df_tab.columns else ""
 
                         with ui.row().classes('w-full gap-4 mb-4 flex-wrap'):
@@ -1338,7 +1348,7 @@ def create_app():
                             ui.plotly(build_composite_validation_chart(state)).classes('w-full').style('min-height: 920px; width: 100%;')
 
                         with create_ios_card("20-Year 8-Dislocation High-Fidelity Event-Study & Popperian Falsification Suite", "Scale-Invariant Log S&P 500 Lead/Crash Corridors, Peak-vs-Trough Separation Matrix, Phase-Time Superposed Epoch Analysis (θ ∈ [-1, +1]) & Drawdown Capital Saved"):
-                            ui.plotly(build_dislocation_fidelity_chart(state)).classes('w-full').style('min-height: 960px; width: 100%;')
+                            ui.plotly(build_dislocation_fidelity_chart(state)).classes('w-full').style('min-height: 1020px; width: 100%;')
 
         refresh_dashboard()
 

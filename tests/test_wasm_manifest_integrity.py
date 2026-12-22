@@ -262,7 +262,7 @@ def test_tab_layout_heights_subtabs_cards_and_dual_ui_parity():
     assert pdash.pane_tech_exuberance.height == 850
     assert pdash.pane_composite_summary.height == 780
     assert pdash.pane_composite_validation.height == 920
-    assert pdash.pane_dislocation_fidelity.height == 960
+    assert pdash.pane_dislocation_fidelity.height == 1020
 
     # 3. Above-the-fold collapsed cards, 300px sidebar, true staged terminal date in Time Bounds
     assert pdash.template.sidebar_width == 300

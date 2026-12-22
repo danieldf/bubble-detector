@@ -1035,6 +1035,7 @@ def build_tech_exuberance_fig(horizon_id: str, is_mobile: bool = False) -> go.Fi
             "4. Central Bank & Global Liquidity: M2 YoY% vs Fed Balance Sheet Expansion"
         )
     )
+    fig.update_annotations(font_size=12)
 
     # Subplot 1: SPY, XLK, and Ratio
     spy = data["SPY"]
@@ -1134,13 +1135,18 @@ def build_tech_exuberance_fig(horizon_id: str, is_mobile: bool = False) -> go.Fi
         if spans:
             fig.add_annotation(
                 x=spans[0][0],
-                y=1.0,
-                yref="paper",
+                y=0.96,
+                xref="x",
+                yref="y domain",
                 text="🚨 Tech Exuberance Trigger",
                 showarrow=False,
                 font=dict(size=10, color="#FF5252"),
+                bgcolor="rgba(15, 23, 42, 0.85)",
+                bordercolor="rgba(255, 82, 82, 0.55)",
+                borderwidth=1,
+                borderpad=3,
                 xanchor="left",
-                yanchor="bottom"
+                yanchor="top"
             )
 
     fig.update_layout(
@@ -1173,6 +1179,7 @@ def build_composite_summary_fig(horizon_id: str, is_mobile: bool = False) -> go.
             "3. Active Pillar Sparsity Count (||α_t||_0 ∈ [1, 13]) & Asymmetric Crash-Liquidation Damper (D_M,crash)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     comp = data.get("Composite_Summary_Index", np.full(n, 50.0))
     mahal = data.get("Mahalanobis_Summary_Index", np.full(n, 50.0))
@@ -1246,6 +1253,7 @@ def build_composite_validation_fig(horizon_id: str, is_mobile: bool = False) -> 
             "4. Dynamic Tactical Equity Allocation Weight (%) & Ensemble Bubble Consensus Breadth (%)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     y_min = float(np.min(spy)) * 0.92
     y_max = float(np.max(spy)) * 1.05
@@ -1315,14 +1323,15 @@ def build_dislocation_fidelity_fig(horizon_id: str, is_mobile: bool = False) -> 
     fig = make_subplots(
         rows=4, cols=1,
         shared_xaxes=False,
-        vertical_spacing=0.08 if not is_mobile else 0.10,
+        vertical_spacing=0.115 if not is_mobile else 0.13,
         subplot_titles=(
-            "1. Scale-Invariant Log-Growth S&P 500 Trajectory L_SPY(t) & Dual-Phase Lead/Crash Corridors (γ=0.97)",
-            "2. 8-Dislocation Popperian Peak-vs-Trough Regime Separation Matrix (Pre-Peak Max ≥70% vs Trough Min <25%, γ=0.98)",
-            "3. Homotopic Phase-Time Superposed Epoch Analysis (θ ∈ [-1.0 Buildup, 0.0 Peak, +1.0 Trough], γ=0.96)",
-            "4. Dislocation Capital Preservation & Early-Warning Lead Cushion Profile (|DD_SPY| vs |DD_Def|, γ=0.96)"
+            "1. Log S&P 500 L_SPY(t) & Lead/Crash Corridors (γ=0.97)",
+            "2. 8-Dislocation Peak-vs-Trough Separation (≥70% vs <25%, γ=0.98)",
+            "3. Phase-Time Superposed Epoch Analysis (θ ∈ [-1, 0, +1], γ=0.96)",
+            "4. Capital Preservation & Lead Cushion (|DD_SPY| vs |DD_Def|, γ=0.96)"
         )
     )
+    fig.update_annotations(font_size=12)
 
     log_spy = fm["log_spy"]
     y_min = float(np.min(log_spy)) - 15.0 if len(log_spy) > 0 else 80.0
@@ -1433,7 +1442,8 @@ def build_dislocation_fidelity_fig(horizon_id: str, is_mobile: bool = False) -> 
             ),
             row=4, col=1,
         )
-    fig.update_xaxes(title_text="Major Market Dislocation Regime (D1–D8)", row=4, col=1)
+    fig.update_xaxes(tickangle=-18, tickfont=dict(size=10), row=2, col=1)
+    fig.update_xaxes(title_text="Major Market Dislocation Regime (D1–D8)", tickangle=-18, tickfont=dict(size=10), row=4, col=1)
     fig.update_yaxes(title_text="Drawdown / Lead (%)", row=4, col=1)
 
     fig.update_layout(
@@ -1442,7 +1452,7 @@ def build_dislocation_fidelity_fig(horizon_id: str, is_mobile: bool = False) -> 
         hovermode="x unified",
         legend=get_right_flushed_legend(is_mobile),
         margin=get_figure_margin(is_mobile),
-        height=960 if not is_mobile else 1150
+        height=1020 if not is_mobile else 1200
     )
     return fig
 
@@ -1458,7 +1468,7 @@ pane_mahalanobis = pn.pane.Plotly(build_mahalanobis_fig(HORIZON_OPTION_1_ID), si
 pane_tech_exuberance = pn.pane.Plotly(build_tech_exuberance_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=850, min_height=650, config=_PLOTLY_CONFIG)
 pane_composite_summary = pn.pane.Plotly(build_composite_summary_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=780, min_height=650, config=_PLOTLY_CONFIG)
 pane_composite_validation = pn.pane.Plotly(build_composite_validation_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=920, min_height=760, config=_PLOTLY_CONFIG)
-pane_dislocation_fidelity = pn.pane.Plotly(build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=960, min_height=800, config=_PLOTLY_CONFIG)
+pane_dislocation_fidelity = pn.pane.Plotly(build_dislocation_fidelity_fig(HORIZON_OPTION_1_ID), sizing_mode="stretch_width", height=1020, min_height=840, config=_PLOTLY_CONFIG)
 
 def generate_explanatory_markdown(horizon_id: str) -> str:
     meta = HORIZON_METADATA[horizon_id]
@@ -1531,16 +1541,57 @@ executive_summary_pane = pn.pane.Markdown(
     sizing_mode="stretch_width"
 )
 
+def _format_driver_label(raw: Any) -> str:
+    """Convert snake_case driver identifiers into clean institutional labels."""
+    text = " ".join(str(raw or "N/A").replace("_", " ").split())
+    return text if text else "N/A"
+
+
 _init_data = fetch_dataset(HORIZON_OPTION_1_ID)
 _init_dm = float(_init_data["Mahalanobis_Distance"][-1])
 _init_prob = float(_init_data["One_Year_Distance_Rank"][-1] * 100.0) if "One_Year_Distance_Rank" in _init_data else float(_init_data["Bubble_Regime_Probability"][-1] * 100.0)
 _init_exposure = float(_init_data["Dynamic_Equity_Exposure"][-1] * 100.0)
-_init_driver = str(_init_data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
+_init_driver = _format_driver_label(_init_data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
 
-metric_dm = pn.indicators.Number(label="Mahalanobis Distance (DM)", value=_init_dm, format="{value:.2f} σ", colors=[(5.0, "#32D74B"), (6.2, "#FFD60A"), (12.0, "#FF453A")])
-metric_prob = pn.indicators.Number(label="1-Year Distance Rank", value=_init_prob, format="{value:.1f}%", colors=[(50.0, "#32D74B"), (75.0, "#FFD60A"), (100.0, "#FF453A")])
-metric_exposure = pn.indicators.Number(label="Dynamic Equity Allocation", value=_init_exposure, format="{value:.1f}%", colors=[(30.0, "#FF453A"), (60.0, "#FFD60A"), (100.0, "#32D74B")])
-metric_driver = pn.indicators.String(label="Primary Anomaly Driver", value=_init_driver)
+metric_dm = pn.indicators.Number(
+    label="Mahalanobis Distance (DM)",
+    value=_init_dm,
+    format="{value:.2f} σ",
+    colors=[(5.0, "#32D74B"), (6.2, "#FFD60A"), (12.0, "#FF453A")],
+    font_size="24pt",
+    title_size="11pt",
+    sizing_mode="stretch_width",
+    styles={"min-width": "0", "flex": "1 1 180px"},
+)
+metric_prob = pn.indicators.Number(
+    label="1-Year Distance Rank",
+    value=_init_prob,
+    format="{value:.1f}%",
+    colors=[(50.0, "#32D74B"), (75.0, "#FFD60A"), (100.0, "#FF453A")],
+    font_size="24pt",
+    title_size="11pt",
+    sizing_mode="stretch_width",
+    styles={"min-width": "0", "flex": "1 1 180px"},
+)
+metric_exposure = pn.indicators.Number(
+    label="Dynamic Equity Allocation",
+    value=_init_exposure,
+    format="{value:.1f}%",
+    colors=[(30.0, "#FF453A"), (60.0, "#FFD60A"), (100.0, "#32D74B")],
+    font_size="24pt",
+    title_size="11pt",
+    sizing_mode="stretch_width",
+    styles={"min-width": "0", "flex": "1 1 180px"},
+)
+metric_driver = pn.indicators.String(
+    label="Primary Anomaly Driver",
+    value=_init_driver,
+    font_size="15pt",
+    title_size="11pt",
+    sizing_mode="stretch_width",
+    styles={"min-width": "0", "flex": "1.25 1 220px"},
+    stylesheets=[":host div { overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; }"],
+)
 
 red_fallback_banner = pn.pane.Alert(
     "⚠️ CRITICAL: Synthetic Fallback Data Engaged - Real Historical Provenance Data Missing!",
@@ -1577,7 +1628,7 @@ def update_all_charts(horizon_id: str):
     p_val = float(data["One_Year_Distance_Rank"][-1] * 100.0) if "One_Year_Distance_Rank" in data else float(data["Bubble_Regime_Probability"][-1] * 100.0)
     metric_prob.value = p_val
     metric_exposure.value = float(data["Dynamic_Equity_Exposure"][-1] * 100.0)
-    metric_driver.value = str(data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
+    metric_driver.value = _format_driver_label(data.get("Primary_Anomaly_Driver", ["N/A"])[-1])
 
     # Dispatch screen reader announcement to W3C ARIA live region
     try:
@@ -1602,7 +1653,17 @@ header_banner = pn.pane.Markdown(
     sizing_mode="stretch_width"
 )
 
-kpi_row = pn.Row(metric_dm, metric_prob, metric_exposure, metric_driver, sizing_mode="stretch_width")
+kpi_row = pn.Row(
+    metric_dm,
+    metric_prob,
+    metric_exposure,
+    metric_driver,
+    sizing_mode="stretch_width",
+    styles={"overflow": "hidden"},
+    stylesheets=[":host { flex-wrap: wrap !important; gap: 12px; overflow: hidden !important; }"],
+)
+
+_TABS_COLLAPSE_CSS = ":host { height: auto !important; } div[style*='visibility: hidden'], div[style*='visibility:hidden'] { display: none !important; }"
 
 tab8_panel = pn.Tabs(
     ("8.1 Composite Summary (5 Architectures)", pane_composite_summary),
@@ -1610,7 +1671,7 @@ tab8_panel = pn.Tabs(
     ("8.3 20-Year 8-Dislocation Event Study", pane_dislocation_fidelity),
     dynamic=False,
     sizing_mode="stretch_width",
-    stylesheets=[":host { height: auto !important; }"],
+    stylesheets=[_TABS_COLLAPSE_CSS],
 )
 
 dashboard_tabs = pn.Tabs(
@@ -1624,7 +1685,7 @@ dashboard_tabs = pn.Tabs(
     ("Composite Summary Indicators", tab8_panel),
     dynamic=False,
     sizing_mode="stretch_width",
-    stylesheets=[":host { height: auto !important; }"],
+    stylesheets=[_TABS_COLLAPSE_CSS],
 )
 
 template = pn.template.FastListTemplate(

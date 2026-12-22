@@ -218,8 +218,8 @@ def _build_runtime_enhancements_js() -> str:
         "const curH=()=>{const s=_qAll('#sidebar select,.sidenav select,select.bk-input')[0];const v=s&&s.value||'';return v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1';};"
         "const setH=(t,h)=>{const nh='#tab='+(t||curTab()||'macro-valuation')+'&horizon='+(h||curH()||'option_1');if(window.location.hash!==nh)history.pushState(null,'',nh);};"
         "const sync=()=>{const st=parse();if(st.tab)_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(b.textContent&&slug(b.textContent).includes(slug(st.tab)))b.click();});"
-        "if(st.horizon)_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true,composed:true}));}}}});scheduleLegendReflow(220);};"
-        "const bind=()=>{_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>{setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);},180);scheduleLegendReflow(220);setTimeout(bind,400);});}});"
+        "if(st.horizon)_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{for(const o of s.options){if(o.value===st.horizon||(st.horizon==='option_3'&&o.text.includes('Option 3'))||(st.horizon==='option_2'&&o.text.includes('Option 2'))||(st.horizon==='option_1'&&o.text.includes('Option 1'))){if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true,composed:true}));}}}});requestAnimationFrame(()=>handleResponsiveLegends());scheduleLegendReflow(220);};"
+        "const bind=()=>{_qAll('.bk-tab,[role=\"tab\"],.tab').forEach(b=>{if(!b.dataset.hashBound){b.dataset.hashBound='true';b.addEventListener('click',()=>{requestAnimationFrame(()=>handleResponsiveLegends());setTimeout(()=>{const sg=b.textContent?slug(b.textContent):null;if(sg)setH(sg,null);},180);scheduleLegendReflow(220);setTimeout(bind,400);});}});"
         "_qAll('#sidebar select,.sidenav select,select.bk-input').forEach(s=>{if(!s.dataset.hashBound){s.dataset.hashBound='true';s.addEventListener('change',()=>{const v=s.value||'';setH(null,v.includes('Option 3')||v==='option_3'?'option_3':v.includes('Option 2')||v==='option_2'?'option_2':'option_1');scheduleLegendReflow(260);});}});"
         "const sb=document.getElementById('sidebar-button');if(sb&&!sb.dataset.rlBound){sb.dataset.rlBound='true';sb.addEventListener('click',()=>scheduleLegendReflow(240));}};"
         "window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);"
@@ -354,6 +354,42 @@ def _strip_wasm_python(raw_py: str) -> str:
     return "".join(new_lines)
 
 
+def _prune_unused_bokeh_defs(doc: dict) -> None:
+    """Losslessly prune Bokeh model definitions in doc['defs'] unreachable from doc['roots']."""
+    defs = doc.get("defs")
+    roots = doc.get("roots")
+    if not isinstance(defs, list) or roots is None:
+        return
+
+    def _collect_strings(obj, out: set[str]) -> None:
+        if isinstance(obj, str):
+            out.add(obj)
+        elif isinstance(obj, dict):
+            for v in obj.values():
+                _collect_strings(v, out)
+        elif isinstance(obj, list):
+            for item in obj:
+                _collect_strings(item, out)
+
+    reachable: set[str] = set()
+    _collect_strings(roots, reachable)
+
+    changed = True
+    while changed:
+        changed = False
+        for d in defs:
+            if not isinstance(d, dict):
+                continue
+            name = d.get("name")
+            if isinstance(name, str) and name in reachable:
+                before = len(reachable)
+                _collect_strings(d, reachable)
+                if len(reachable) > before:
+                    changed = True
+
+    doc["defs"] = [d for d in defs if isinstance(d, dict) and d.get("name") in reachable]
+
+
 def _get_data_stamp() -> str:
     try:
         from bubble_detector.data.date_horizons import _STAGED_TERMINAL_TRADING_DATE
@@ -452,6 +488,10 @@ def postprocess_wasm_content(content: str) -> str:
                     clean_bokeh_templates(item)
 
         clean_bokeh_templates(data)
+        if isinstance(data, dict):
+            for doc in data.values():
+                if isinstance(doc, dict):
+                    _prune_unused_bokeh_defs(doc)
         compact = json.dumps(data, separators=(",", ":"))
         content = content[: m_bokeh_json.start()] + m_bokeh_json.group(1) + compact + m_bokeh_json.group(3) + content[m_bokeh_json.end() :]
 
@@ -715,7 +755,7 @@ def sync_wasm_build_directories():
     try:
         from bubble_detector import __version__
     except ImportError:
-        __version__ = "3.9.2"
+        __version__ = "3.9.3"
 
     dist_dir = Path("dist")
     build_dir = Path("build")
