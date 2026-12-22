@@ -237,7 +237,8 @@ def build_macro_valuation_chart(state: DashboardState) -> go.Figure:
     fig = go.Figure()
 
     d_c, v_c = _prepare_trace(dates, cape)
-    fig.add_trace(go.Scatter(x=d_c, y=v_c, mode="lines", name="Shiller CAPE (41.37) [REAL]", line=dict(color=palette["accent_blue"], width=2.5)))
+    cape_lbl = f"Shiller CAPE ({float(v_c[-1]):.2f}) [REAL]" if len(v_c) else "Shiller CAPE [REAL]"
+    fig.add_trace(go.Scatter(x=d_c, y=v_c, mode="lines", name=cape_lbl, line=dict(color=palette["accent_blue"], width=2.5)))
     d_pc, v_pc = _prepare_trace(dates, p_cape)
     fig.add_trace(go.Scatter(x=d_pc, y=v_pc, mode="lines", name="Payout-Adjusted CAPE (P-CAPE) [REAL]", line=dict(color=palette["accent_green"], width=2.0, dash="dash")))
     d_b, v_b = _prepare_trace(dates, buffett / 5.0)
@@ -1041,17 +1042,33 @@ def build_dislocation_fidelity_chart(state: DashboardState) -> go.Figure:
     return fig
 
 def render_executive_summary_card(state: DashboardState):
-    """Render high-impact Executive Summary card giving macroeconomic context and quantitative scope."""
+    """Render high-impact Executive Summary card dynamically populated from active horizon data."""
+    df_s = state.df
+    meta = HORIZON_METADATA[state.selected_horizon_id]
+    n_days = len(df_s)
+    as_of = str(df_s["Date"][-1])[:10] if n_days and "Date" in df_s.columns else meta["end_date"]
+    start_s = str(df_s["Date"][0])[:10] if n_days and "Date" in df_s.columns else meta["start_date"]
+    spy = float(df_s["SPY"][-1]) if n_days and "SPY" in df_s.columns else 0.0
+    cape = float(df_s["Shiller_CAPE"][-1]) if n_days and "Shiller_CAPE" in df_s.columns else 0.0
+    buff = float(df_s["Buffett_Indicator"][-1]) if n_days and "Buffett_Indicator" in df_s.columns else 0.0
+    md_t = float(df_s["FINRA_Margin_Debt"][-1]) / 1000.0 if n_days and "FINRA_Margin_Debt" in df_s.columns else 0.0
+    md_yoy = float(df_s["Margin_Debt_YoY_Pct"][-1]) if n_days and "Margin_Debt_YoY_Pct" in df_s.columns else 0.0
+    vix = float(df_s["^VIX"][-1]) if n_days and "^VIX" in df_s.columns else 0.0
+    skew = float(df_s["^SKEW"][-1]) if n_days and "^SKEW" in df_s.columns else 0.0
+    comp = float(df_s["Composite_Summary_Index"][-1]) if n_days and "Composite_Summary_Index" in df_s.columns else 0.0
+    zone = "Warning" if comp >= 70.0 else ("Watch" if comp >= 50.0 else ("Neutral" if comp >= 25.0 else "Accumulation"))
+    n_reg = meta["regimes_count"]
+
     with ui.expansion("🏛️ Executive Summary: Macro Landscape & Multidimensional Framework", icon="analytics").classes('w-full mb-4 rounded-xl').style(
         'background-color: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 2px 8px rgba(0,0,0,0.04);'
     ):
         with ui.column().classes('p-4 gap-3'):
             ui.label(
-                "The mid-2026 macroeconomic landscape presents an unprecedented structural challenge: the S&P 500 tests historical highs near 7,500 amid the second-highest valuation epoch in U.S. history (Shiller CAPE 41.37, Buffett Indicator 218.1% of GDP). Simultaneously, systemic leverage has expanded to a record $1.416T in FINRA margin debt (+53.7% YoY), exhausting institutional margin credit and creating acute vulnerability to leverage-induced fire-sale cascades."
+                f"As of {as_of} ({n_days:,} business days across {n_reg} historical regimes, {start_s} to {as_of}), SPY closed at ${spy:,.2f} with Shiller CAPE at {cape:.2f} and the Buffett Indicator at {buff:.1f}% of GDP. Systemic FINRA margin debt stood at ${md_t:.3f}T ({md_yoy:+.1f}% YoY)."
             ).style('font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5;')
 
             ui.label(
-                "While the massive $754B hyperscaler AI CapEx supercycle justifies fundamental repricing under General-Purpose Technology (GPT) econometric decomposition, derivatives markets reveal a dangerous structural divergence: institutional capital is aggressively bidding for catastrophic tail-risk protection (SKEW > 145) even as front-month volatility remains artificially suppressed (VIX1D < 10) and index-level implied correlation collapses (< 8.0)."
+                f"Cross-asset derivatives and composite signals currently register VIX at {vix:.2f}, SKEW at {skew:.2f}, and the Master Composite Summary Index at {comp:.1f}% ({zone}), evaluated strictly out-of-sample with causal lag and zero look-ahead."
             ).style('font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5;')
 
             with ui.row().classes('w-full gap-4 mt-2 flex-wrap'):
@@ -1215,13 +1232,20 @@ def create_app():
                     ui.run_javascript("setTimeout(() => window.dispatchEvent(new Event('resize')), 100);")
                 tabs.on_value_change(on_tab_change)
 
+                df_hdr = state.df
+                _cape_now = float(df_hdr["Shiller_CAPE"][-1]) if len(df_hdr) and "Shiller_CAPE" in df_hdr.columns else 0.0
+                _pcape_now = float(df_hdr["P_CAPE"][-1]) if len(df_hdr) and "P_CAPE" in df_hdr.columns else _cape_now * 0.88
+                _buff_now = float(df_hdr["Buffett_Indicator"][-1]) if len(df_hdr) and "Buffett_Indicator" in df_hdr.columns else 0.0
+                _md_t_now = float(df_hdr["FINRA_Margin_Debt"][-1]) / 1000.0 if len(df_hdr) and "FINRA_Margin_Debt" in df_hdr.columns else 0.0
+                _pti_now = float(df_hdr["Housing_Price_to_Income"][-1]) if len(df_hdr) and "Housing_Price_to_Income" in df_hdr.columns else 0.0
+
                 with ui.tab_panels(tabs, value=t1).classes('w-full bg-transparent p-0'):
                     with ui.tab_panel(t1):
-                        with create_ios_card("Macro Valuation Anchors", "Shiller CAPE (41.37), P-CAPE & Buffett Indicator (218.1% GDP)"):
+                        with create_ios_card("Macro Valuation Anchors", f"Shiller CAPE ({_cape_now:.2f}), P-CAPE ({_pcape_now:.2f}) & Buffett Indicator ({_buff_now:.1f}% GDP)"):
                             ui.plotly(build_macro_valuation_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')
 
                     with ui.tab_panel(t2):
-                        with create_ios_card("Systemic Leverage & Margin Credit", "FINRA Margin Debt ($1.416T) & Leverage Exhaustion Velocity"):
+                        with create_ios_card("Systemic Leverage & Margin Credit", f"FINRA Margin Debt (${_md_t_now:.3f}T) & Leverage Exhaustion Velocity"):
                             ui.plotly(build_leverage_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')
 
                     with ui.tab_panel(t3):
@@ -1233,7 +1257,7 @@ def create_app():
                             ui.plotly(build_sentiment_vol_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')
 
                     with ui.tab_panel(t5):
-                        with create_ios_card("Sector-Specific Vulnerability Metrics", "Housing Affordability (Price-to-Income 7.11x) & TDA Persistence L2 Norm Complexity"):
+                        with create_ios_card("Sector-Specific Vulnerability Metrics", f"Housing Affordability (Price-to-Income {_pti_now:.2f}x) & TDA Persistence L2 Norm Complexity"):
                             ui.plotly(build_sector_health_chart(state)).classes('w-full').style('min-height: 420px; width: 100%;')
 
                     with ui.tab_panel(t6):

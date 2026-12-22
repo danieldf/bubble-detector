@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/generate_high_fidelity_plots.py": {
-    "mtime": 1797956786.9126885,
-    "seen": 1797956836.5602088,
-    "ast_hash": "8f268e30bfccb2e0b35213a647b82015",
+    "mtime": 1797956842.2087965,
+    "seen": 1797956883.983358,
+    "ast_hash": "de01f9051b58fde60e0d036188a4ae37",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/00_Front_Matter.md": {
@@ -588,50 +588,50 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/01_Scale_Invariant_Log_Growth_black.png": {
-    "mtime": 1797956813.5626202,
-    "seen": 1797956836.56027,
-    "ast_hash": "edc3f73cb42531853fe95cfe4b74feed",
+    "mtime": 1797956858.9952543,
+    "seen": 1797956883.983417,
+    "ast_hash": "f6f7b6e30c48f5ebdafd6ecb0d115094",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/01_Scale_Invariant_Log_Growth_white.png": {
-    "mtime": 1797956810.9082055,
-    "seen": 1797956836.56027,
-    "ast_hash": "30b28d995f315be32573650b72e2eb20",
+    "mtime": 1797956856.3229196,
+    "seen": 1797956883.983417,
+    "ast_hash": "0c385bc6b67c710177da730686d186bc",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/02_8_Dislocation_Popperian_black.png": {
-    "mtime": 1797956813.9016302,
-    "seen": 1797956836.560271,
+    "mtime": 1797956859.3347032,
+    "seen": 1797956883.9834182,
     "ast_hash": "356208e04a1fb0ba3b28e5ff74b39176",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/02_8_Dislocation_Popperian_white.png": {
-    "mtime": 1797956811.260913,
-    "seen": 1797956836.560271,
+    "mtime": 1797956856.675769,
+    "seen": 1797956883.9834182,
     "ast_hash": "f3e2d8cbd616f1e0a4fad54944be5721",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/03_Homotopic_Phase_Time_black.png": {
-    "mtime": 1797956814.2471104,
-    "seen": 1797956836.560272,
+    "mtime": 1797956859.6803586,
+    "seen": 1797956883.983419,
     "ast_hash": "e7de4cb10d95d0ac200376ad622c48c8",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/03_Homotopic_Phase_Time_white.png": {
-    "mtime": 1797956811.6185825,
-    "seen": 1797956836.560272,
+    "mtime": 1797956857.031216,
+    "seen": 1797956883.983419,
     "ast_hash": "097282aacd9f0ccac23432ea400efccd",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/04_Dislocation_Capital_black.png": {
-    "mtime": 1797956814.5960693,
-    "seen": 1797956836.560273,
+    "mtime": 1797956860.0364947,
+    "seen": 1797956883.98342,
     "ast_hash": "1bddc6e2bbebdaa2900e3ada0366a5ce",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/04_Dislocation_Capital_white.png": {
-    "mtime": 1797956811.9763877,
-    "seen": 1797956836.560273,
+    "mtime": 1797956857.3870502,
+    "seen": 1797956883.98342,
     "ast_hash": "307da9496361826084733d6ea80c1e26",
     "semantic_hash": ""
   },
@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_Executive_Report.pdf": {
-    "mtime": 1797956816.7377143,
-    "seen": 1797956836.560268,
-    "ast_hash": "9e3ec1ff41868fc5a46acaf6b17868c3",
+    "mtime": 1797956862.2474077,
+    "seen": 1797956883.9834151,
+    "ast_hash": "82f2522823d1ca789ffac2a312658a68",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/07_Appendix_B_Third_Party_Inquiries_QA.md": {
@@ -654,26 +654,26 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/05_Log_Growth_vs_Master_Composite_black.png": {
-    "mtime": 1797956815.1354578,
-    "seen": 1797956836.560274,
+    "mtime": 1797956860.594072,
+    "seen": 1797956883.9834208,
     "ast_hash": "a688b60ab79f3a1e4f3dbdce5dc5b5cb",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/05_Log_Growth_vs_Master_Composite_white.png": {
-    "mtime": 1797956812.5553122,
-    "seen": 1797956836.560274,
+    "mtime": 1797956857.96702,
+    "seen": 1797956883.9834208,
     "ast_hash": "86d78d6d2f10df4d7a1474042ce9361b",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/06_Multi_Threshold_Warning_Corridors_75_80_85_black.png": {
-    "mtime": 1797956815.6696217,
-    "seen": 1797956836.5602748,
+    "mtime": 1797956861.1396964,
+    "seen": 1797956883.983422,
     "ast_hash": "816a6f583d337fcb169b991a15b0f1bf",
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/06_Multi_Threshold_Warning_Corridors_75_80_85_white.png": {
-    "mtime": 1797956813.0987496,
-    "seen": 1797956836.5602748,
+    "mtime": 1797956858.521483,
+    "seen": 1797956883.983422,
     "ast_hash": "48c390cc22adaa35d1151e58f0b01cb4",
     "semantic_hash": ""
   },
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.pdf": {
-    "mtime": 1797956817.3312225,
-    "seen": 1797956836.560269,
-    "ast_hash": "81fec3bc3627434afd63cd14b802574a",
+    "mtime": 1797956862.8607237,
+    "seen": 1797956883.983416,
+    "ast_hash": "e9eccbe281585071834fedfdea8f6c0a",
     "semantic_hash": ""
   },
   "SectorDislocationStudy/data/empirical_study_results.json": {

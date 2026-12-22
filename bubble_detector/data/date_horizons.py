@@ -198,7 +198,7 @@ def get_dynamic_horizon_metadata(today: Optional[Union[datetime.date, str]] = No
                 "2018 Volmageddon & Q4 QT Compression",
                 "2020 COVID-19 Flash Crash (VIX 82.7 Spike)",
                 "2022 Fed Rate Tightening & Tech Drawdown",
-                "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37)"
+                "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
             ],
             "description": f"Encompasses a rolling 50-year range ({start_50yr} to {end_today}) spanning 9 historical regimes from 1970s stagflation through 2026 AI exuberance. Pre-ETF regimes utilize seamless continuous backward compounding anchored to institutional benchmarks with zero splicing cliffs."
         },
@@ -225,7 +225,7 @@ def get_dynamic_horizon_metadata(today: Optional[Union[datetime.date, str]] = No
                 "2020 COVID-19 Flash Crash (VIX 82.7 Spike)",
                 "2020-2021 Post-COVID Liquidity Exuberance",
                 "2022 Fed Rate Tightening & Tech Drawdown",
-                "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37)"
+                "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
             ],
             "description": "Provides 100% native real data integrity across all models and features with zero back-filling or proxy interpolation required."
         },
@@ -256,7 +256,7 @@ def get_dynamic_horizon_metadata(today: Optional[Union[datetime.date, str]] = No
                 "2018 Volmageddon & Q4 Quantitative Tightening Compression",
                 "2020 COVID-19 Flash Crash (VIX 82.69 Spike)",
                 "2022 Central Bank Rate Tightening Shock & Tech Valuation Reset",
-                "2024–2026 AI Infrastructure CapEx Mega-Cap Rally (CAPE 41.37)"
+                "2024–2026 AI Infrastructure CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
             ],
             "description": f"Encompasses a 20-year range (2006-01-01 to {end_today}) capturing 8 structural macroeconomic shocks from the Subprime Mortgage bubble and GFC through 2026 Generative AI exuberance with 100% native exchange-traded data."
         }

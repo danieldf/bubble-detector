@@ -98,7 +98,7 @@ except ImportError:
                     "2018 Volmageddon & Q4 QT Compression",
                     "2020 COVID-19 Flash Crash (VIX 82.7 Spike)",
                     "2022 Fed Rate Tightening & Tech Drawdown",
-                    "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37)"
+                    "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
                 ],
                 "description": f"Encompasses a rolling 50-year range ({start_50yr} to {end_today}) spanning 9 historical regimes from 1970s stagflation through 2026 AI exuberance. Pre-ETF regimes utilize seamless continuous backward compounding anchored to institutional benchmarks with zero splicing cliffs."
             },
@@ -115,7 +115,7 @@ except ImportError:
                     "2020 COVID-19 Flash Crash (VIX 82.7 Spike)",
                     "2020-2021 Post-COVID Liquidity Exuberance",
                     "2022 Fed Rate Tightening & Tech Drawdown",
-                    "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37)"
+                    "2024–2026 AI CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
                 ],
                 "description": "Provides 100% native real data integrity across all models and features with zero back-filling or proxy interpolation required."
             },
@@ -136,7 +136,7 @@ except ImportError:
                     "2018 Volmageddon & Q4 Quantitative Tightening Compression",
                     "2020 COVID-19 Flash Crash (VIX 82.69 Spike)",
                     "2022 Central Bank Rate Tightening Shock & Tech Valuation Reset",
-                    "2024–2026 AI Infrastructure CapEx Mega-Cap Rally (CAPE 41.37)"
+                    "2024–2026 AI Infrastructure CapEx Mega-Cap Rally (CAPE 41.37 Peak)"
                 ],
                 "description": f"Encompasses a 20-year range (2006-01-01 to {end_today}) capturing 8 structural macroeconomic shocks from the Subprime Mortgage bubble and GFC through 2026 Generative AI exuberance with 100% native exchange-traded data."
             }
@@ -824,7 +824,8 @@ def build_macro_valuation_fig(horizon_id: str, is_mobile: bool = False) -> go.Fi
 
     fig = go.Figure()
     d_cape, v_cape = _prepare_trace(dates, cape)
-    fig.add_trace(go.Scatter(x=d_cape, y=v_cape, mode="lines", name="Shiller CAPE (41.37) [REAL]", line=dict(color="#0288D1", width=2.5)))
+    cape_lbl = f"Shiller CAPE ({float(v_cape[-1]):.2f}) [REAL]" if len(v_cape) else "Shiller CAPE [REAL]"
+    fig.add_trace(go.Scatter(x=d_cape, y=v_cape, mode="lines", name=cape_lbl, line=dict(color="#0288D1", width=2.5)))
     d_pcape, v_pcape = _prepare_trace(dates, p_cape)
     fig.add_trace(go.Scatter(x=d_pcape, y=v_pcape, mode="lines", name="Payout-Adjusted CAPE (P-CAPE) [REAL]", line=dict(color="#4CAF50", width=2.0, dash="dash")))
     d_buff, v_buff = _prepare_trace(dates, buffett / 5.0)
@@ -1525,19 +1526,49 @@ note_pane = pn.pane.Markdown(
     sizing_mode="stretch_width"
 )
 
-# Executive Summary Markdown Pane
+def _safe_last(data: Dict[str, Any], key: str, default: float = 0.0) -> float:
+    arr = data.get(key)
+    return float(arr[-1]) if arr is not None and len(arr) > 0 else default
+
+
+def generate_executive_summary_markdown(horizon_id: str) -> str:
+    """Build compact data-driven Executive Summary Markdown from live horizon data."""
+    data = fetch_dataset(horizon_id)
+    meta = HORIZON_METADATA[horizon_id]
+    dates = data.get("Date", [])
+    n_days = len(dates)
+    as_of = str(dates[-1])[:10] if n_days else meta["end_date"]
+    spy = _safe_last(data, "SPY")
+    cape = _safe_last(data, "Shiller_CAPE")
+    buff = _safe_last(data, "Buffett_Indicator")
+    debt = data.get("FINRA_Margin_Debt")
+    md_now = float(debt[-1]) if debt is not None and len(debt) > 0 else 0.0
+    md_t = md_now / 1000.0
+    md_prev = float(debt[-253]) if debt is not None and len(debt) > 252 and float(debt[-253]) > 0 else 0.0
+    md_yoy = ((md_now / md_prev) - 1.0) * 100.0 if md_prev > 0 else _safe_last(data, "Margin_Debt_YoY_Pct")
+    vix = _safe_last(data, "^VIX")
+    skew = _safe_last(data, "^SKEW")
+    comp = _safe_last(data, "Composite_Summary_Index")
+    zone = "Warning" if comp >= 70.0 else ("Watch" if comp >= 50.0 else ("Neutral" if comp >= 25.0 else "Accumulation"))
+    n_reg = meta["regimes_count"]
+    return (
+        f"### {ICON_BUILDING} Executive Summary: Macro Landscape & Multidimensional Framework\n\n"
+        f"As of **{as_of}**, `SPY` closed at **${spy:,.2f}** (Shiller CAPE **{cape:.2f}**, Buffett Indicator **{buff:.1f}%** of GDP), "
+        f"FINRA margin debt stood at **${md_t:.3f}T** ({md_yoy:+.1f}% YoY), VIX at **{vix:.2f}**, SKEW at **{skew:.2f}**, "
+        f"and Master Composite at **{comp:.1f}%** (*{zone}*).\n\n"
+        f"#### {ICON_TARGET} Unified Multi-Regime Quantitative Architecture\n"
+        "- **8 Modules**: Macro, Leverage, Econometric, Volatility, Sector/TDA, Mahalanobis, Tech Exuberance, Composite.\n"
+        r"- **Method 1 Mahalanobis Distance ($D_M$)**: 15D regularized covariance ($\mathbf{\Sigma} + 10^{-2}\mathbf{I}$) with signed bubble vector." + "\n"
+        r"- **Dynamic Equity Exposure**: Risk-scaled sizing ($w_{\text{equity}} \in [0.20, 1.00]$), 20% defensive floor." + "\n\n"
+        f"#### {ICON_MICROSCOPE} Mathematical Rigor & Scale Invariance\n"
+        f"- **Horizon Coverage**: {n_days:,} business days across **{n_reg} historical regimes** (`{str(dates[0])[:10] if n_days else meta['start_date']}` to `{as_of}`).\n"
+        r"- **TDA & Quality Gate**: Takens persistent homology $L_2$ norm scaled to $[0.80, 7.00]$; every retained method clears $\ge 0.87$." + "\n"
+    )
+
+
+# Executive Summary Markdown Pane (dynamically bound to active horizon)
 executive_summary_pane = pn.pane.Markdown(
-    f"### {ICON_BUILDING} Executive Summary: Macro Landscape & Multidimensional Framework\n\n"
-    "The mid-2026 macroeconomic environment presents an acute structural challenge: the S&P 500 tests record peaks near 7,500 amid the second-highest valuation epoch in U.S. history (Shiller CAPE 41.37, Buffett Indicator 218.1% of GDP). Simultaneously, systemic leverage has expanded to a record $1.416T in FINRA margin debt (+53.7% YoY), exhausting institutional margin credit and creating severe vulnerability to leverage-induced fire-sale cascades.\n\n"
-    "While the massive $754B hyperscaler AI CapEx supercycle justifies fundamental repricing under General-Purpose Technology (GPT) econometric decomposition, derivatives markets reveal a dangerous structural divergence: institutional capital is aggressively bidding for catastrophic tail-risk protection (SKEW > 145) even as front-month volatility remains artificially suppressed (VIX1D < 10) and index-level implied correlation collapses (< 8.0).\n\n"
-    f"#### {ICON_TARGET} Unified Multi-Regime Quantitative Architecture\n"
-    "- **8 Integrated Modules**: Macro Valuation, Systemic Leverage, Econometric Bubble, Sentiment & Volatility, Sector Health & TDA, Macro Mahalanobis Distance, Tech Exuberance Score, and Composite Summary Indicators.\n"
-    r"- **Method 1 Mahalanobis Distance ($D_M$)**: 15-dimensional regularized covariance distance ($\mathbf{\Sigma} + 10^{-2}\mathbf{I}$) eliminating collinearity distortions." + "\n"
-    r"- **Dynamic Equity Exposure**: Continuous risk-scaled sizing ($w_{\text{equity}} \in [0.20, 1.00]$) with a strict 20% defensive liquidity floor." + "\n\n"
-    f"#### {ICON_MICROSCOPE} Mathematical Rigor & Scale Invariance\n"
-    "- **Calendar-Aware 50-Year Engine**: Dynamically anchors 50 physical years (13,045 trading days) across 7 historical crash regimes.\n"
-    "- **TDA Dynamic Normalization**: Maps Takens persistent homology $L_2$ norm to $[0.80, 7.00]$, spanning the full chart canvas.\n"
-    r"- **100% Quality Gate**: Every retained analytical methodology meets or exceeds Confidence Score cutoff $\ge 0.87$." + "\n",
+    generate_executive_summary_markdown(HORIZON_OPTION_1_ID),
     sizing_mode="stretch_width"
 )
 
@@ -1607,6 +1638,7 @@ def get_cached_or_build_fig(chart_id: str, horizon_id: str, builder_func) -> go.
 def update_all_charts(horizon_id: str):
     """Callback updating all 8 Panel figures, KPI indicators, and explanatory card."""
     note_pane.object = generate_explanatory_markdown(horizon_id)
+    executive_summary_pane.object = generate_executive_summary_markdown(horizon_id)
     pane_macro.object = get_cached_or_build_fig("macro", horizon_id, build_macro_valuation_fig)
     pane_leverage.object = get_cached_or_build_fig("leverage", horizon_id, build_leverage_fig)
     pane_econometric.object = get_cached_or_build_fig("econometric", horizon_id, build_econometric_fig)

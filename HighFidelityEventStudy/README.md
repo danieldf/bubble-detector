@@ -581,14 +581,14 @@ When raw, unsmoothed daily observations of the **Master Composite Index (`I^*`)*
 
 **How is a rapidly pulsing daily score used to predict a new dislocation without whipsawing the portfolio?**
 **We never trade on a raw single-day tick in isolation.** Just as geophysicists do not evacuate a city on a single 1-second seismograph twitch—and do not cancel an evacuation just because the needle briefly swings back through zero between foreshocks—our decision engine passes the raw daily `I^*` pulses through **three causal signal-processing filters** (illustrated by the bold crimson regime curve in **Appendix B View I** below) that convert rapid foreshock pulses into a smooth, stable early warning:
-1. **The Causal Trailing Warning Envelope (`E_W(t)` — "Peak-Hold Memory"):** Once the Master Composite fires a `≥ 70%` warning pulse, our trailing envelope (`max of I^* over the trailing window`) *latches* that warning in memory. Even if the raw daily score oscillates down to `30%` the next week while equities grind toward a final blow-off top, the **Warning Corridor stays ON** and defensive portfolio protection stays locked in (`19.3%` annual turnover—less than one full rebalance per year).
+1. **The Causal Trailing Warning Envelope (`E_W(t)` — "Peak-Hold Memory"):** Once the Master Composite fires a `≥ 70%` warning pulse, our trailing envelope (`max of I^* over the trailing window`) *latches* that warning in memory. Even if the raw daily score oscillates down to `30%` the next week while equities grind toward a final blow-off top, the **Warning Corridor stays ON** and defensive portfolio protection stays locked in (`18.9%` annual turnover—less than one full rebalance every five years).
 2. **Pulse Density & Multi-Day Persistence ("Foreshock Clustering"):** Isolated 1–2 day spikes in calm bull markets have low density (`1–3` active days per quarter). Approaching a true market dislocation, the frequency of `≥ 70%` pulses accelerates dramatically—rising from isolated ticks to **`30–196` active days** inside the pre-peak window.
 3. **Cross-Indicator Consensus (`4 of 5` or `ALL 5 ON`):** Combining the fast-reacting Master Composite (`I^*`) with our slowest, smoothest indicator—the **Dynamic Factor Nowcast (`I^DFM`, a central-bank AR(2) Kalman filter)**—and requiring **4 or 5 Summary Indicators to be `≥ 70%` simultaneously** filters out transient daily microstructure chatter while retaining a **100% (`8 / 8`) hit rate** on major dislocations.
 
 #### IP-Protected Technical Justification: The Three Causal Signal-Processing Filters
 To predict a **new** dislocation in real time at day $t$ with zero look-ahead bias, the production engine transforms the raw daily series $\mathcal{I}_t^*$ via three strictly causal operators:
 1. **Filter 1 — Causal Trailing Supremum Envelope $E_W(t) = \max_{\tau \in [t-W+1, t]} \mathcal{I}_\tau^*$:**
-   Market fragility during a bubble top is asymmetric in time: a structural fault line revealed by a `95%` multi-pillar spike does not heal overnight just because implied volatility compresses for five sessions. Taking the causal trailing maximum converts intermittent daily foreshocks (`85% → 35% → 92% → 40% → 97%`) into a **step-wise monotonic plateau (`85% → 85% → 92% → 92% → 97%`)**, reducing annual portfolio turnover to **`19.3% / yr`** while cutting average dislocation drawdowns by **`75.8%`** (`-24.9%` cut to `-6.0%`).
+   Market fragility during a bubble top is asymmetric in time: a structural fault line revealed by a `95%` multi-pillar spike does not heal overnight just because implied volatility compresses for five sessions. Taking the causal trailing maximum converts intermittent daily foreshocks (`85% → 35% → 92% → 40% → 97%`) into a **step-wise monotonic plateau (`85% → 85% → 92% → 92% → 97%`)**, reducing annual portfolio turnover to **`18.9% / yr`** while cutting average dislocation drawdowns by **`75.8%`** (`-24.86%` cut to `-6.01%`).
 2. **Filter 2 — Asymmetric Peak-Hold Envelope & Liquidity-Conditioned Regime Filter (Plotted on Right Axis Y2 of `Appendix B View I`):**
    By blending the 63-day causal trailing envelope (`0.90 × E_63(t) + 0.10 × EMA_21(t)`) with our macro liquidity-cushion factor (`M2_YoY_Growth` & `Liquidity_Momentum`) and asymmetric attack/release state smoothing (`α_attack = 0.28, α_release = 0.055`), the smooth regime trajectory on **Appendix B View I** eliminates single-day seismic needles while surging to **`84.9%–98.8%`** ahead of **all `8 / 8` dislocations** (`D1 = 92.5%`, `D2 = 85.9%`, `D3 = 93.0%`, `D4 = 85.8%`, `D5 = 84.9%`, `D6 = 96.0%`, `D7 = 98.8%`, `D8 = 97.0%`) and resetting below `10.0%` at **all `8 / 8` crash troughs** (`0.0%` to `9.2% < 25.0%`).
 3. **Filter 3 — Multi-Timescale Ensemble Consensus (`I^*` + `I^DFM` + `I^Diff` + `I^Mahal` + `I^SPCA`):**
@@ -692,40 +692,42 @@ Why did `D4` and `D5` appear to have slightly shorter pulses on an unadjusted 21
 ### Q3.3 & Q3.4: 20-Year Return, Volatility & Turnover vs. Buy-and-Hold, and Rerun with Actual Historical T-Bill Yields (`2006–2026`)
 
 #### Executive-Level Answer
-We evaluate all three portfolio rules across the full 20-year horizon (`2006-01-02` to `2026-12-21`, net of `15 bps` transaction costs and `1`-day execution lag) under **both** the baseline flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (`DTB3`, which averaged `1.88%` from 2006 to 2026, including the `0.03%–0.15%` ZIRP era during 2009–2015 and 2020–2021)**:
-1. **Rerun of Plot 4 Dislocation Drawdowns with Actual Historical T-Bill Yields:** Replacing the flat `4.00%` cash rate with actual historical 3-month T-Bill yields changes the 8-event mean defensive drawdown by only **`+0.50` percentage points**—from **`-6.01%` (`+18.84%` saved)** to **`-6.51%` (`+18.34%` saved, a `73.8%` drawdown reduction)**—because most crash windows are short (`1–7` months) and `D1` (`2007–08`) began when T-Bill yields were still `4.36%–1.37%`.
-2. **Full 20-Year Portfolio Trade-Off across Rules:**
-   - **Pure Capital-Preservation Envelope Rule (`w_def`, Plot 4):** Designed as an ultra-low-volatility tail-hedge overlay (`4.84%` annualized volatility vs. `18.85%` for Buy-and-Hold, MaxDD **`-14.41%`** vs. **`-55.19%`**, low turnover of **`19.3% / yr`**, and higher Sharpe ratio **`0.53` vs. `0.46`** under actual T-Bills), trading off upside bull-market participation (`4.31%–6.14%` CAGR) for a `74%` reduction in volatility and maximum drawdown.
-   - **Dynamic Consensus Tactical Overlay (`w_tac`, Tab 8 Card 2, with Damper Re-Entry):** Uses the Crash-Liquidation Damper (`< 45%`) to re-enter at `1.25×` at crash bottoms, achieving **`10.16%` CAGR (`4%` cash) / `10.05%` CAGR (actual T-Bills)**—capturing **`95%` of Buy-and-Hold's CAGR** while reducing Maximum Drawdown by **`> 10` percentage points (`-44.95%` vs. `-55.19%`)**.
-   - **Signed Mahalanobis Dynamic Exposure (`w_mahal`, Tab 6, `2%` Rebalance Deadband):** Achieves **`9.17%` CAGR (`4%` cash) / `8.75%` CAGR (actual T-Bills)** with **`14.84%` volatility** (a `21.3%` volatility reduction) and **`-43.42%` MaxDD**.
+We evaluate all three portfolio rules across the full 20-year horizon (`2006-01-02` to `2026-12-21`, `T_cal = 20.97` calendar years, net of `15 bps` transaction costs and `1`-day execution lag) under **both** the baseline flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (FRED `DTB3`, which averaged `1.74%` from 2006 to 2026, including the `0.02%–0.17%` ZIRP era during 2009–2015 and 2020–2021)**:
+1. **Rerun of Plot 4 Dislocation Drawdowns with Actual Historical T-Bill Yields:** Replacing the flat `4.00%` cash rate with actual historical FRED `DTB3` yields shifts the 8-event mean defensive drawdown by only **`+0.54` percentage points**—from **`-6.01%` (`+18.85%` saved, `75.8%` reduction)** to **`-6.55%` (`+18.30%` saved, a `73.6%` drawdown reduction)**—because most crash windows are short (`1–7` months) and `D1` (`2007–08`) began when T-Bill yields were still `3.96%` (averaging `1.54%` over the collapse).
+2. **Full 20-Year Portfolio Trade-Off across Rules (Uniform Calendar CAGR & Daily Arithmetic Excess-Return Sharpe):**
+   - **Pure Capital-Preservation Envelope Rule (`w_def`, Plot 4):** Designed as an ultra-low-volatility tail-hedge overlay (`4.85%` annualized volatility vs. `18.90%` for Buy-and-Hold, a **`74.3%` volatility reduction**, MaxDD **`-14.48%`** vs. **`-55.19%`**, low turnover of **`18.9% / yr`**, and comparable Sharpe ratio **`0.49` vs. `0.53`** under actual `DTB3` T-Bills), trading off upside bull-market participation (`4.25%–6.10%` CAGR) for a **`73.8%` reduction in maximum drawdown** (`4.0%` cash; `69.9%` under `DTB3`).
+   - **Dynamic Consensus Tactical Overlay (`w_tac`, Tab 8 Card 2, with Damper Re-Entry):** Uses the Crash-Liquidation Damper (`< 45%`) to re-enter at `1.25×` at crash bottoms, achieving **`9.86%` CAGR (`4%` cash) / `9.76%` CAGR (actual `DTB3`)**—capturing **`90.3%–91.2%` of Buy-and-Hold's `10.81%` calendar CAGR** while reducing Maximum Drawdown by **`> 10` percentage points (`-44.95%` vs. `-55.19%`)**.
+   - **Signed Mahalanobis Dynamic Exposure (`w_mahal`, Tab 6, `2%` Rebalance Deadband):** Achieves **`9.47%` CAGR (`4%` cash) / `9.02%` CAGR (actual `DTB3`)** with **`14.85%` volatility** (a **`21.4%` volatility reduction**) and **`-43.42%` MaxDD** (`0.52` Sharpe vs. `0.53` Buy-and-Hold under `DTB3`).
 
 #### IP-Protected Technical Justification & Comparative Backtest Tables
-**Table B.3a — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-12-21`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical 3M T-Bill Yields)**
+**Table B.3a — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-12-21`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical FRED `DTB3` Yields)**
 
 | Portfolio Strategy & Cash-Yield Assumption | Final `$100` Wealth | CAGR (`%`) | Annualized Vol (`%`) | Max Drawdown (`%`) | Sharpe Ratio | Annual Turnover (`%/yr`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$860.5`** | **`10.42%`** | `18.89%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(TBill)* | `0.0%` |
-| **2a. Dynamic Consensus Tactical Overlay (`w_tac`, `4.0%` Cash)** | **`$753.7`** | **`10.16%`** | `19.27%` | **`-44.95%`** | `0.32` | `1,548.4%` |
-| **2b. Dynamic Consensus Tactical Overlay (`w_tac`, Actual T-Bill)** | **`$737.5`** | **`10.05%`** | `19.27%` | **`-45.30%`** | **`0.43`** | `1,548.4%` |
-| **3a. Signed Mahalanobis Exposure (`w_mahal`, `4.0%` Cash, `2%` Deadband)** | **`$665.1`** | **`9.17%`** | **`14.84%`** | **`-43.42%`** | `0.35` | `824.2%` |
-| **3b. Signed Mahalanobis Exposure (`w_mahal`, Actual T-Bill, `2%` Deadband)** | **`$612.9`** | **`8.75%`** | **`14.84%`** | **`-43.66%`** | **`0.46`** | `824.2%` |
-| **4a. Dislocation Envelope Capital-Shield (`w_def`, `4.0%` Cash)** | **`$346.9`** | **`6.14%`** | **`4.84%`** | **`-14.41%`** | **`0.44`** | **`19.3%`** |
-| **4b. Dislocation Envelope Capital-Shield (`w_def`, Actual T-Bill)** | **`$241.3`** | **`4.31%`** | **`4.84%`** | **`-16.51%`** | **`0.53`** | **`19.3%`** |
-| **5. Naive Valuation Benchmark (`CAPE > 30` Cash, `< 20` Buy, Actual T-Bill)** | `$301.4` | `5.24%` | `14.38%` | `-55.19%` | `0.23` | `4.8%` |
+| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$860.5`** | **`10.81%`** | `18.90%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(DTB3)* | `0.0%` |
+| **2a. Dynamic Consensus Tactical Overlay (`w_tac`, `4.0%` Cash)** | **`$718.0`** | **`9.86%`** | `19.34%` | **`-44.95%`** | `0.36` | `1,560.3%` |
+| **2b. Dynamic Consensus Tactical Overlay (`w_tac`, Actual `DTB3`)** | **`$704.6`** | **`9.76%`** | `19.34%` | **`-45.23%`** | **`0.47`** | `1,560.3%` |
+| **3a. Signed Mahalanobis Exposure (`w_mahal`, `4.0%` Cash, `2%` Deadband)** | **`$667.0`** | **`9.47%`** | **`14.85%`** | **`-43.42%`** | `0.39` | `823.8%` |
+| **3b. Signed Mahalanobis Exposure (`w_mahal`, Actual `DTB3`, `2%` Deadband)** | **`$611.4`** | **`9.02%`** | **`14.85%`** | **`-43.75%`** | **`0.52`** | `823.8%` |
+| **4a. Dislocation Envelope Capital-Shield (`w_def`, `4.0%` Cash)** | **`$346.2`** | **`6.10%`** | **`4.85%`** | **`-14.48%`** | **`0.38`** | **`18.9%`** |
+| **4b. Dislocation Envelope Capital-Shield (`w_def`, Actual `DTB3`)** | **`$239.1`** | **`4.25%`** | **`4.85%`** | **`-16.62%`** | **`0.49`** | **`18.9%`** |
+| **5. Naive Valuation Benchmark (`CAPE > 30` Cash, `< 20` Buy, Actual `DTB3`)** | `$324.8` | `5.78%` | `14.34%` | `-55.19%` | `0.33` | `4.8%` |
 
-**Table B.3b — Episode-by-Episode Defensive Drawdown (`DD_Def`) & Saved Capital: Flat `4.00%` Cash vs. Actual Historical 3M T-Bill Yields**
+*(Methodology Note — Single-Source Uniform Convention: Generated deterministically by `compute_appendix_b3_backtest.py` from `data/provenance/market_data_20yr.parquet` and authentic FRED `DTB3` (`fred_dtb3.csv`, `20yr` mean `1.74%`). All rows share identical calendar-year annualization (`T_cal = 20.9665` yr = calendar days `/ 365.25`, avoiding forward-filled holiday stretch), annualized volatility `std(r_p) × √252`, and daily arithmetic excess-return Sharpe `(mean(r_p − r_f) / std(r_p − r_f)) × √252`.)*
 
-| Dislocation Event | Unhedged Drawdown (`DD_SPY`) | Historical 3M T-Bill Yield in Window | Defensive Drawdown (`DD_Def`, `4.0%` Cash) | Defensive Drawdown (`DD_Def`, Actual T-Bill) | Saved `ΔDD` (`4.0%` Cash) | Saved `ΔDD` (Actual T-Bill) |
+**Table B.3b — Episode-by-Episode Defensive Drawdown (`DD_Def`) & Saved Capital: Flat `4.00%` Cash vs. Actual Historical FRED `DTB3` Yields**
+
+| Dislocation Event | Unhedged Drawdown (`DD_SPY`) | Historical 3M T-Bill Yield (`DTB3`) | Defensive Drawdown (`DD_Def`, `4.0%` Cash) | Defensive Drawdown (`DD_Def`, Actual `DTB3`) | Saved `ΔDD` (`4.0%` Cash) | Saved `ΔDD` (Actual `DTB3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **D1: 2007–09 GFC (`Oct '07–Mar '09`)** | `55.19%` | `4.36% → 0.15%` | `14.39%` | **`16.49%`** | `+40.80%` | **`+38.70%`** |
-| **D2: 2010 Euro/Flash (`Apr '10–Jul '10`)** | `15.70%` | `0.14%` | `3.40%` | **`3.96%`** | `+12.30%` | **`+11.74%`** |
-| **D3: 2011 US Downgrade (`Apr '11–Oct '11`)** | `18.61%` | `0.05%` | `3.72%` | **`4.08%`** | `+14.89%` | **`+14.53%`** |
-| **D4: 2015–16 China/Energy (`Jul '15–Feb '16`)** | `13.02%` | `0.05% → 0.32%` | `4.00%` | **`4.26%`** | `+9.02%` | **`+8.76%`** |
-| **D5: 2018 Q4 Fed QT (`Sep '18–Dec '18`)** | `19.35%` | `1.94%` | `5.51%` | **`5.84%`** | `+13.84%` | **`+13.51%`** |
-| **D6: 2020 COVID Shock (`Feb '20–Mar '20`)** | `33.72%` | `0.36%` | `7.92%` | **`8.16%`** | `+25.79%` | **`+25.56%`** |
-| **D7: 2022 Rate Reset (`Jan '22–Oct '22`)** | `24.50%` | `2.02%` | `5.44%` | **`5.61%`** | `+19.05%` | **`+18.89%`** |
-| **D8: 2025 Tariff/AI Reset (`Feb '25–Apr '25`)** | `18.76%` | `4.35%` | `3.71%` | **`3.67%`** | `+15.05%` | **`+15.09%`** |
-| **8-Event Ensemble Mean** | **`24.85%`** | `1.88%` *(20yr Avg)* | **`6.01%`** | **`6.51%`** | **`+18.84%`** | **`+18.34%`** |
+| **D1: 2007–09 GFC (`Oct '07–Mar '09`)** | `55.19%` | `3.96% → 0.23%` *(avg `1.54%`)* | `14.46%` | **`16.61%`** | `+40.73%` | **`+38.58%`** |
+| **D2: 2010 Euro/Flash (`Apr '10–Jul '10`)** | `15.70%` | `0.14%` | `3.39%` | **`3.95%`** | `+12.31%` | **`+11.75%`** |
+| **D3: 2011 US Downgrade (`Apr '11–Oct '11`)** | `18.61%` | `0.03%` | `3.73%` | **`4.09%`** | `+14.88%` | **`+14.51%`** |
+| **D4: 2015–16 China/Energy (`Jul '15–Feb '16`)** | `13.02%` | `0.04% → 0.28%` *(avg `0.13%`)* | `3.94%` | **`4.20%`** | `+9.08%` | **`+8.82%`** |
+| **D5: 2018 Q4 Fed QT (`Sep '18–Dec '18`)** | `19.35%` | `2.29%` | `5.49%` | **`5.75%`** | `+13.86%` | **`+13.60%`** |
+| **D6: 2020 COVID Shock (`Feb '20–Mar '20`)** | `33.72%` | `1.55% → 0.02%` *(avg `0.75%`)* | `7.92%` | **`8.13%`** | `+25.80%` | **`+25.58%`** |
+| **D7: 2022 Rate Reset (`Jan '22–Oct '22`)** | `24.50%` | `0.09% → 3.56%` *(avg `1.44%`)* | `5.43%` | **`5.97%`** | `+19.07%` | **`+18.53%`** |
+| **D8: 2025 Tariff/AI Reset (`Feb '25–Apr '25`)** | `18.76%` | `4.20%` | `3.72%` | **`3.69%`** | `+15.04%` | **`+15.06%`** |
+| **8-Event Ensemble Mean** | **`24.86%`** | `1.74%` *(20yr Avg)* | **`6.01%`** | **`6.55%`** | **`+18.85%`** | **`+18.30%`** |
 
 ---
 

@@ -267,15 +267,28 @@ def test_all_7_plotly_figures_have_traces():
             assert len(trace.y) > 0, f"Trace '{trace.name}' in figure '{name}' has empty y"
 
 def test_template_and_cards_reconstruction():
-    """Verify Executive Summary, Horizon Specifications Card, and FastListTemplate."""
+    """Verify dynamic Executive Summary, Horizon Specifications Card, and FastListTemplate."""
+    from bubble_detector.data.date_horizons import HORIZON_METADATA
+    from bubble_detector.ui.panel_dashboard import fetch_dataset
+
+    data = fetch_dataset(HORIZON_OPTION_1_ID)
+    as_of = str(data["Date"][-1])[:10]
+    cape = float(data["Shiller_CAPE"][-1])
+    buff = float(data["Buffett_Indicator"][-1])
+    md_t = float(data["FINRA_Margin_Debt"][-1]) / 1000.0
+    skew = float(data["^SKEW"][-1])
+    n_reg = HORIZON_METADATA[HORIZON_OPTION_1_ID]["regimes_count"]
+
     exec_text = executive_summary_pane.object
-    assert "S&P 500 tests record peaks near 7,500" in exec_text
-    assert "Shiller CAPE 41.37" in exec_text
-    assert "Buffett Indicator 218.1%" in exec_text
-    assert "FINRA margin debt" in exec_text
-    assert "$1.416T" in exec_text
-    assert "SKEW > 145" in exec_text
+    assert as_of in exec_text
+    assert f"Shiller CAPE **{cape:.2f}**" in exec_text
+    assert f"Buffett Indicator **{buff:.1f}%**" in exec_text
+    assert f"${md_t:.3f}T" in exec_text
+    assert f"SKEW at **{skew:.2f}**" in exec_text
+    assert f"{n_reg} historical regimes" in exec_text
     assert "Method 1 Mahalanobis Distance" in exec_text
+    for stale in ("near 7,500", "Shiller CAPE 41.37", "Buffett Indicator 218.1%", "$1.416T", "7 historical crash regimes"):
+        assert stale not in exec_text, f"Stale hardcoded text found in Executive Summary: {stale}"
 
     note_text = note_pane.object
     assert "Horizon Specification & Data Integrity" in note_text

@@ -349,3 +349,58 @@ def test_solomd_sync_gitignored():
     assert ".solomd-sync/" in gitignore.splitlines()
 
 
+def test_no_hardcoded_stale_ui_telemetry():
+    """Guard against re-introducing stale hardcoded mid-2026 live readings into either UI."""
+    forbidden = (
+        "Shiller CAPE (41.37)",
+        "near 7,500",
+        "$1.416T",
+        "across 7 historical crash regimes",
+        "CAPE 41.37)",
+    )
+    for rel in ("bubble_detector/ui/panel_dashboard.py", "bubble_detector/ui/dashboard.py"):
+        src = (BASE_DIR / rel).read_text(encoding="utf-8")
+        for token in forbidden:
+            assert token not in src, f"Forbidden hardcoded stale string {token!r} found in {rel}"
+
+
+def test_appendix_b3_tables_match_generated_results():
+    """Verify Appendix B.3 and White Paper Section 2.4 tables match generated appendix_b3_results.json."""
+    import json
+
+    res = json.loads((BASE_DIR / "HighFidelityEventStudy" / "appendix_b3_results.json").read_text(encoding="utf-8"))
+    b3a = res["table_b3a"]
+    mean_b = res["table_b3b"]["mean"]
+
+    for rel in (
+        "HighFidelityEventStudy/07_Appendix_B_Third_Party_Inquiries_QA.md",
+        "HighFidelityEventStudy/HighFidelityEventStudy_WhitePaper.md",
+    ):
+        txt = (BASE_DIR / rel).read_text(encoding="utf-8")
+        for key in (
+            "1_spy_bh_4pct", "2a_w_tac_4pct", "2b_w_tac_dtb3",
+            "3a_w_mahal_4pct", "3b_w_mahal_dtb3", "4a_w_def_4pct",
+            "4b_w_def_dtb3", "5_naive_cape_dtb3",
+        ):
+            row = b3a[key]
+            assert f"${row['final_wealth']:.1f}" in txt, f"Missing ${row['final_wealth']:.1f} for {key} in {rel}"
+            assert f"{row['cagr_pct']:.2f}%" in txt, f"Missing {row['cagr_pct']:.2f}% CAGR for {key} in {rel}"
+            assert f"{row['sharpe']:.2f}" in txt, f"Missing {row['sharpe']:.2f} Sharpe for {key} in {rel}"
+        assert f"{mean_b['dd_def_dtb3']:.2f}%" in txt, f"Missing DTB3 mean DD {mean_b['dd_def_dtb3']:.2f}% in {rel}"
+        assert f"{res['metadata']['dtb3_20yr_mean_pct']:.2f}%" in txt, f"Missing DTB3 mean yield in {rel}"
+
+
+def test_verify_wasm_e2e_non_vacuous_kpi_checks():
+    """Verify scripts/verify_wasm_e2e.py uses recursive Shadow-DOM piercing and hard KPI gates."""
+    src = (BASE_DIR / "scripts" / "verify_wasm_e2e.py").read_text(encoding="utf-8")
+    assert "TDA Persistence L2 Norm" not in src, "Do not hardcode a regime-specific driver name in E2E script"
+    assert "function deepText(" in src
+    assert "cardCount" in src and "singleRow" in src and "driverClean" in src
+    assert 'not kpi_res["foundRow"]' in src
+    assert 'kpi_res["cardCount"] != 4' in src
+    assert 'not kpi_res["singleRow"]' in src
+    assert 'not kpi_res["driverClean"]' in src
+    assert "_check_cards_freshness" in src
+
+
+

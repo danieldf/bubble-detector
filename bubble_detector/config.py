@@ -137,11 +137,11 @@ from bubble_detector.data.date_horizons import (
 HORIZON_METADATA = get_dynamic_horizon_metadata()
 
 
-# Historical Threshold Anchors (2026 Baseline)
+# Historical Threshold & Peak Reference Anchors
 CAPE_HISTORICAL_MEAN = 17.0
-CAPE_2026_CURRENT = 41.37
+CAPE_2026_PEAK_REF = 41.37
 BUFFETT_HISTORICAL_MEAN = 100.0  # % of GDP
-BUFFETT_2026_CURRENT = 218.1     # % of GDP
+BUFFETT_2026_PEAK_REF = 218.1    # % of GDP
 HOUSING_PRICE_TO_INCOME_CURRENT = 7.11
 MARGIN_DEBT_2026_PEAK_B = 1416.0 # Billion $
 

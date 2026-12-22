@@ -231,6 +231,7 @@ def refresh_upstream_raw_provenance(end_date: str = None):
         ("M2SL", PROVENANCE_DIR / "fred_m2sl.csv"),
         ("WALCL", PROVENANCE_DIR / "fred_walcl.csv"),
         ("BOGMBASE", PROVENANCE_DIR / "fred_bogmbase.csv"),
+        ("DTB3", PROVENANCE_DIR / "fred_dtb3.csv"),
     ]
     for s_id, csv_path in fred_series:
         try:

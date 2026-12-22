@@ -1,0 +1,218 @@
+{
+  "metadata": {
+    "start_date": "2006-01-02",
+    "end_date": "2026-12-21",
+    "n_rows": 5471,
+    "t_cal_years": 20.9665,
+    "cost_bps": 15.0,
+    "execution_lag_days": 1,
+    "deadband_pct": 2.0,
+    "cash_source": "FRED DTB3 (data/provenance/fred_dtb3.csv)",
+    "dtb3_20yr_mean_pct": 1.74,
+    "dtb3_latest_date": "2026-12-18",
+    "dtb3_latest_pct": 4.3,
+    "annualization_convention": "Calendar years (days / 365.25)",
+    "sharpe_convention": "Daily arithmetic excess-return Sharpe * sqrt(252)"
+  },
+  "table_b3a": {
+    "1_spy_bh_4pct": {
+      "final_wealth": 860.5,
+      "cagr_pct": 10.81,
+      "ann_vol_pct": 18.9,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.41,
+      "ann_turnover_pct": 0.0
+    },
+    "1_spy_bh_dtb3": {
+      "final_wealth": 860.5,
+      "cagr_pct": 10.81,
+      "ann_vol_pct": 18.9,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.53,
+      "ann_turnover_pct": 0.0
+    },
+    "2a_w_tac_4pct": {
+      "final_wealth": 718.0,
+      "cagr_pct": 9.86,
+      "ann_vol_pct": 19.34,
+      "max_dd_pct": -44.95,
+      "sharpe": 0.36,
+      "ann_turnover_pct": 1560.3
+    },
+    "2b_w_tac_dtb3": {
+      "final_wealth": 704.6,
+      "cagr_pct": 9.76,
+      "ann_vol_pct": 19.34,
+      "max_dd_pct": -45.23,
+      "sharpe": 0.47,
+      "ann_turnover_pct": 1560.3
+    },
+    "3a_w_mahal_4pct": {
+      "final_wealth": 667.0,
+      "cagr_pct": 9.47,
+      "ann_vol_pct": 14.85,
+      "max_dd_pct": -43.42,
+      "sharpe": 0.39,
+      "ann_turnover_pct": 823.8
+    },
+    "3b_w_mahal_dtb3": {
+      "final_wealth": 611.4,
+      "cagr_pct": 9.02,
+      "ann_vol_pct": 14.85,
+      "max_dd_pct": -43.75,
+      "sharpe": 0.52,
+      "ann_turnover_pct": 823.8
+    },
+    "4a_w_def_4pct": {
+      "final_wealth": 346.2,
+      "cagr_pct": 6.1,
+      "ann_vol_pct": 4.85,
+      "max_dd_pct": -14.48,
+      "sharpe": 0.38,
+      "ann_turnover_pct": 18.9
+    },
+    "4b_w_def_dtb3": {
+      "final_wealth": 239.1,
+      "cagr_pct": 4.25,
+      "ann_vol_pct": 4.85,
+      "max_dd_pct": -16.62,
+      "sharpe": 0.49,
+      "ann_turnover_pct": 18.9
+    },
+    "5_naive_cape_dtb3": {
+      "final_wealth": 324.8,
+      "cagr_pct": 5.78,
+      "ann_vol_pct": 14.34,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.33,
+      "ann_turnover_pct": 4.8
+    }
+  },
+  "table_b3b": {
+    "episodes": [
+      {
+        "id": "D1",
+        "name": "2007\u201309 GFC & Subprime Crash",
+        "peak_date": "2007-10-09",
+        "trough_date": "2009-03-09",
+        "dd_spy_pct": 55.19,
+        "dtb3_mean_pct": 1.54,
+        "dtb3_start_pct": 3.96,
+        "dtb3_end_pct": 0.23,
+        "dd_def_4pct": 14.46,
+        "dd_def_dtb3": 16.61,
+        "saved_4pct": 40.73,
+        "saved_dtb3": 38.58
+      },
+      {
+        "id": "D2",
+        "name": "2010 Flash Crash & Euro Debt",
+        "peak_date": "2010-04-23",
+        "trough_date": "2010-07-02",
+        "dd_spy_pct": 15.7,
+        "dtb3_mean_pct": 0.14,
+        "dtb3_start_pct": 0.16,
+        "dtb3_end_pct": 0.17,
+        "dd_def_4pct": 3.39,
+        "dd_def_dtb3": 3.95,
+        "saved_4pct": 12.31,
+        "saved_dtb3": 11.75
+      },
+      {
+        "id": "D3",
+        "name": "2011 U.S. Sovereign Downgrade",
+        "peak_date": "2011-04-29",
+        "trough_date": "2011-10-03",
+        "dd_spy_pct": 18.61,
+        "dtb3_mean_pct": 0.03,
+        "dtb3_start_pct": 0.04,
+        "dtb3_end_pct": 0.02,
+        "dd_def_4pct": 3.73,
+        "dd_def_dtb3": 4.09,
+        "saved_4pct": 14.88,
+        "saved_dtb3": 14.51
+      },
+      {
+        "id": "D4",
+        "name": "2015\u201316 China/Energy Devaluation",
+        "peak_date": "2015-07-20",
+        "trough_date": "2016-02-11",
+        "dd_spy_pct": 13.02,
+        "dtb3_mean_pct": 0.13,
+        "dtb3_start_pct": 0.04,
+        "dtb3_end_pct": 0.28,
+        "dd_def_4pct": 3.94,
+        "dd_def_dtb3": 4.2,
+        "saved_4pct": 9.08,
+        "saved_dtb3": 8.82
+      },
+      {
+        "id": "D5",
+        "name": "2018 Volmageddon & Q4 QT Shock",
+        "peak_date": "2018-09-20",
+        "trough_date": "2018-12-24",
+        "dd_spy_pct": 19.35,
+        "dtb3_mean_pct": 2.29,
+        "dtb3_start_pct": 2.13,
+        "dtb3_end_pct": 2.41,
+        "dd_def_4pct": 5.49,
+        "dd_def_dtb3": 5.75,
+        "saved_4pct": 13.86,
+        "saved_dtb3": 13.6
+      },
+      {
+        "id": "D6",
+        "name": "2020 COVID-19 Liquidity Shock",
+        "peak_date": "2020-02-19",
+        "trough_date": "2020-03-23",
+        "dd_spy_pct": 33.72,
+        "dtb3_mean_pct": 0.75,
+        "dtb3_start_pct": 1.55,
+        "dtb3_end_pct": 0.02,
+        "dd_def_4pct": 7.92,
+        "dd_def_dtb3": 8.13,
+        "saved_4pct": 25.8,
+        "saved_dtb3": 25.58
+      },
+      {
+        "id": "D7",
+        "name": "2022 Rate Tightening & Tech Reset",
+        "peak_date": "2022-01-03",
+        "trough_date": "2022-10-12",
+        "dd_spy_pct": 24.5,
+        "dtb3_mean_pct": 1.44,
+        "dtb3_start_pct": 0.09,
+        "dtb3_end_pct": 3.56,
+        "dd_def_4pct": 5.43,
+        "dd_def_dtb3": 5.97,
+        "saved_4pct": 19.07,
+        "saved_dtb3": 18.53
+      },
+      {
+        "id": "D8",
+        "name": "2025\u201326 AI CapEx Unwind Shock",
+        "peak_date": "2025-02-19",
+        "trough_date": "2025-04-08",
+        "dd_spy_pct": 18.76,
+        "dtb3_mean_pct": 4.2,
+        "dtb3_start_pct": 4.22,
+        "dtb3_end_pct": 4.19,
+        "dd_def_4pct": 3.72,
+        "dd_def_dtb3": 3.69,
+        "saved_4pct": 15.04,
+        "saved_dtb3": 15.06
+      }
+    ],
+    "mean": {
+      "dd_spy_pct": 24.86,
+      "dtb3_20yr_mean_pct": 1.74,
+      "dd_def_4pct": 6.01,
+      "dd_def_dtb3": 6.55,
+      "saved_4pct": 18.85,
+      "saved_dtb3": 18.3,
+      "dd_reduction_4pct": 75.8,
+      "dd_reduction_dtb3": 73.6,
+      "dtb3_vs_4pct_delta_pp": 0.54
+    }
+  }
+}

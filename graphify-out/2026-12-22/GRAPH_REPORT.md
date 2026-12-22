@@ -141,16 +141,16 @@
 6. `compute_tda_wavelet_complexity()` - 27 edges
 7. `compute_gsadf_gpt_decomposition()` - 26 edges
 8. `build_tech_exuberance_fig()` - 24 edges
-9. `test_all_7_tabs_plot_trace_parity()` - 24 edges
-10. `precompile_wasm_parquet_datasets()` - 24 edges
+9. `precompile_wasm_parquet_datasets()` - 24 edges
+10. `test_all_7_tabs_plot_trace_parity()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
-  CHANGELOG.md → bubble_detector/ui/postprocess_wasm.py
-- `Added` --references--> `sync_wasm_build_directories()`  [INFERRED]
-  README.md → bubble_detector/ui/postprocess_wasm.py
-- `Added` --references--> `compute_exuberance_spans()`  [INFERRED]
-  CHANGELOG.md → bubble_detector/features/tech_exuberance.py
+- `5. Machine Learning Model (`structural_breaks.py`):` --references--> `StructuralBreakPredictor`  [INFERRED]
+  ImplementationOverview_DDFv100.md → bubble_detector/models/structural_breaks.py
+- `3. Data Ingestion & Storage (`ingestor.py`):` --references--> `DataIngestor`  [INFERRED]
+  ImplementationOverview_DDFv100.md → bubble_detector/data/ingestor.py
+- `Fixed` --references--> `DataIngestor`  [INFERRED]
+  README.md → bubble_detector/data/ingestor.py
 - `Added` --references--> `test_all_tabs_legends_right_flushed()`  [INFERRED]
   README.md → tests/test_mahalanobis.py
 - `Added` --references--> `test_tda_normalization_tabs_5_and_6()`  [INFERRED]
@@ -587,17 +587,17 @@ Nodes (3): _date_seeded_normals(), [3.7.0] - 2026-11-15, Fixed & Enhanced (Red T
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `StructuralBreakPredictor` connect `StructuralBreakPredictor` to `📋 Changelog`, `panel_dashboard.py`, `test_full_indicator_parity.py`, `config.py`, `stage_provenance.py`, `generate_wasm_dataset`, `CompositeSummaryEngine`, `structural_breaks.py`, `Overview of Completed Implementation: Multidimensional Market Bubble Detector`, `_date_seeded_normals`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `8. Composite Summary Indicators: Information-Maximizing Orthogonal Synthesis ($\mathcal{B}_{13}^{\perp}$)` connect `test_composite_summary_tab8.py` to `📊 8 Interactive Dashboard Modules`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DashboardState` (e.g. with `test_all_7_tabs_plot_trace_parity()` and `test_all_indicators_numerical_parity()`) actually correct?**
   _`DashboardState` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `market-bubble-detector`, `Polars DataFrame Integration`, `Margin Debt Growth Velocity` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Market Bubble Structural Analysis Report` be split into smaller, more focused modules?**
   _Cohesion score 0.07563025210084033 - nodes in this community are weakly interconnected._
-- **Why does `DataIngestor` connect `DataIngestor` to `📋 Changelog`, `panel_dashboard.py`, `test_full_indicator_parity.py`, `StructuralBreakPredictor`, `config.py`, `stage_provenance.py`, `generate_wasm_dataset`, `CompositeSummaryEngine`, `numpy`, `config.py`, `Overview of Completed Implementation: Multidimensional Market Bubble Detector`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `📊 8 Interactive Dashboard Modules` connect `📊 8 Interactive Dashboard Modules` to `📉 Multidimensional Market Bubble Detector & Structural Break System`, `test_composite_summary_tab8.py`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `test_mahalanobis.py` be split into smaller, more focused modules?**
   _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
-- **Why does `jobs` connect `deploy` to `deploy.yml`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **Why does `sync_wasm_build_directories()` connect `postprocess_wasm.py` to `Changelog`, `config.py`, `wasm_manifest.py`, `[v3.2.0] - 2026-11-03`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._

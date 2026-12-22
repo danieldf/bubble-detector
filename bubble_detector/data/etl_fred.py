@@ -69,6 +69,26 @@ FRED_INC_CSV = PROVENANCE_DIR / "fred_mehoinusa672n.csv"
 FRED_M2_CSV = PROVENANCE_DIR / "fred_m2sl.csv"
 FRED_WALCL_CSV = PROVENANCE_DIR / "fred_walcl.csv"
 FRED_BOG_CSV = PROVENANCE_DIR / "fred_bogmbase.csv"
+FRED_DTB3_CSV = PROVENANCE_DIR / "fred_dtb3.csv"
+
+
+def load_fred_dtb3_series(prov_dir: Optional[Path] = None) -> pd.DataFrame:
+    """Load authentic FRED 3-Month Treasury Bill secondary-market rates (DTB3, % annualized)."""
+    target_dir = Path(prov_dir) if prov_dir else PROVENANCE_DIR
+    dtb3_path = target_dir / "fred_dtb3.csv"
+    if not dtb3_path.exists():
+        global_file = PROVENANCE_DIR / "fred_dtb3.csv"
+        if global_file.exists():
+            import shutil
+            shutil.copy(global_file, dtb3_path)
+        else:
+            url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"
+            urllib.request.urlretrieve(url, dtb3_path)
+    df_dtb = pd.read_csv(dtb3_path)
+    df_dtb["Date"] = pd.to_datetime(df_dtb["observation_date"])
+    df_dtb["DTB3_Pct"] = pd.to_numeric(df_dtb["DTB3"], errors="coerce")
+    df_dtb = df_dtb.dropna(subset=["Date", "DTB3_Pct"]).sort_values("Date").reset_index(drop=True)
+    return df_dtb[["Date", "DTB3_Pct"]]
 
 
 def parse_fred_macro_series(prov_dir: Path) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:

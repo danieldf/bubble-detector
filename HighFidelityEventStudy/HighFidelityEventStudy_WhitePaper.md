@@ -27,9 +27,9 @@ To resolve both structural failures, this White Paper presents an **Information-
 Tested strictly out-of-sample with **zero look-ahead bias** and a **1-day causal execution lag** across all **5,471 weekday business sessions (`5,275` NYSE exchange sessions)** from **January 2, 2006 through December 21, 2026**—and further validated across **four pre-2006 historical crises (`1987`, `1990`, `1998`, `2000–02`)** on a 50-year warm-up timeline (`1975–2026`)—the architecture delivers five institutional breakthroughs:
 - **100% Dislocation Detection Sensitivity (`8 / 8` Modern Crises + `4 / 4` Pre-2006 Crises = `12 / 12` Captured):** Every major S&P 500 dislocation (`> 12.5%` drawdown) from 1987 through 2026 was preceded by an explicit Master Composite warning exceeding the `70.0%` critical alert gate (`94.2%` mean pre-peak maximum across `D1`–`D8`; `97.9%` across `1987–2002`).
 - **High Full-Cycle Selectivity (`14.71%` Duty Cycle Over 20 Years):** Outside pre-dislocation build-ups, the Master Composite remains quiet—spending **`85.29%` of all trading days below `70.0%`** (`34.6%` 20-year mean) and sitting at **`29.2%`** (*Neutral `25%–50%`*) as of **December 21, 2026** (with the S&P 500 at **`7,349.16`** after recovering from the Dec 15 `VIX = 25.40` dip as `Λ_Crash` normalized to `100.0%`).
-- **Nearly Eleven Months of Advance Fiduciary Runway (`225.2` Business Days Mean Lead):** Wealth managers receive an average of **`225.2` business days (`89.4%` of a standard 252-day trading year)** of advance warning prior to cycle peaks, enabling tax-aware, low-turnover (`19.3%/yr`) portfolio de-risking without emergency fire-sales.
+- **Nearly Eleven Months of Advance Fiduciary Runway (`225.2` Business Days Mean Lead):** Wealth managers receive an average of **`225.2` business days (`89.4%` of a standard 252-day trading year)** of advance warning prior to cycle peaks, enabling tax-aware, low-turnover (`18.9%/yr`) portfolio de-risking without emergency fire-sales.
 - **Zero Crash-Bottom Liquidations (`93.2%` Peak-to-Trough Regime Separation):** At **all `8 / 8` crash troughs**, our directional **Crash-Liquidation Damper ($\Lambda_{\text{Crash}}$)** suppresses panic-volatility distortion and drives the Master Composite score down to **`0.0%–5.4%` (`1.1%` mean, well below `< 25.0%`)**, triggering contrarian re-entry.
-- **75.8% Mean Drawdown Reduction (`+18.8%` Capital Saved per Dislocation):** Net of `15 bps` transaction costs and 1-day lag, our defensive capital-shield rule cuts average dislocation drawdowns from **`-24.9%` to `-6.0%`** (`-6.5%` using actual 3-month T-Bill yields)—saving **`+40.8%`** in the GFC and **`+25.8%`** in COVID, while our **Dynamic Tactical Overlay (`w_tac`)** captures **`95%` of S&P 500 CAGR (`10.16%` vs. `10.62%`)** with `> 10%` lower maximum drawdown.
+- **75.8% Mean Drawdown Reduction (`+18.85%` Capital Saved per Dislocation):** Net of `15 bps` transaction costs and 1-day lag, our defensive capital-shield rule cuts average dislocation drawdowns from **`-24.86%` to `-6.01%`** (`-6.55%` using actual 3-month FRED `DTB3` yields)—saving **`+40.73%`** in the GFC and **`+25.80%`** in COVID, while our **Dynamic Tactical Overlay (`w_tac`)** captures **`91.2%` of S&P 500 calendar CAGR (`9.86%` vs. `10.81%`)** with `> 10` pp lower maximum drawdown.
 
 \newpage
 
@@ -183,7 +183,7 @@ To serve both mandates from the exact same underlying **Master Composite Summary
    - *Target Mandate:* Drawdown-intolerant capital preservation, endowment liquidity reserves, and tail-risk hedging overlays.
    - *Exact Causal Rule:* Governed by the **180-day trailing supremum warning envelope** $E_{180}(t-1) = \max_{\tau \in [t-181, t-1]} \mathcal{I}_\tau^*$ and the 50-day moving average trend confirmation filter:
      $$w_{\text{def}}(t) = \begin{cases} \operatorname{clip}\!\left(1.0 - 0.80 \cdot \frac{E_{180}(t-1)}{100}, \, 0.20, \, 1.00\right) & \text{if } \text{SPY}_{t-1} < \text{MA}_{50}(t-1) \text{ or } E_{180}(t-1) \ge 70\% \\ 1.00 & \text{otherwise} \end{cases}$$
-   - *Why It Works:* Once the Master Composite fires a pre-peak warning (`≥ 70%`), the 180-day envelope latches the warning in memory and scales equity exposure down toward a **`20.0%` defensive floor** (`80%` in interest-bearing Treasury bills), keeping annual turnover to just **`19.3% / yr`** (less than one rebalance every five years) and cutting 20-year annualized volatility by **`74.3%`** (`4.84%` vs. `18.85%`).
+   - *Why It Works:* Once the Master Composite fires a pre-peak warning (`≥ 70%`), the 180-day envelope latches the warning in memory and scales equity exposure down toward a **`20.0%` defensive floor** (`80%` in interest-bearing Treasury bills), keeping annual turnover to just **`18.9% / yr`** (less than one rebalance every five years) and cutting 20-year annualized volatility by **`74.3%`** (`4.85%` vs. `18.90%`).
 2. **Tier 2 — Full-Cycle Dynamic Consensus Tactical Overlay (`w_tac`, Contrarian Re-Entry Mandate):**
    - *Target Mandate:* Total-return wealth management seeking equity-like long-term compounding (`~10%+` CAGR) with major crash protection.
    - *Exact Causal Rule:* Combines multi-indicator consensus (`I^*`, `I^Mahal`, `I^DFM`, `I^Diff`, `I^SPCA`) with an explicit **Contrarian Crash-Bottom Re-Entry Override**: whenever the instantaneous **Crash-Liquidation Damper $\Lambda_{\text{Crash}}(t-1)$ drops below `45%`** (which drives $\mathcal{I}_{t-1}^* < 25\%$ during acute crash capitulations), $w_{\text{tac}}(t)$ immediately overrides the defensive floor and steps equity exposure up to **`125.0%` (`1.25×`)** to capture the post-trough V-recovery.
@@ -217,36 +217,38 @@ During institutional due diligence, quantitative reviewers often ask two sharp q
 
 ## 2.4 Full 20-Year Backtest Performance & Actual Historical 3-Month Treasury-Bill Reruns
 
-To verify that our capital-preservation results do not depend on an idealized flat `4.00%` cash yield assumption during the zero-interest-rate policy (`ZIRP`) era (`2009–2015` and `2020–2021`), we audit all portfolio strategies across the full 20-year horizon (`2006-01-02` to `2026-12-21`, `15 bps` cost, `1d` execution lag) under **both** the flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (`DTB3`, which averaged `1.88%` over 2006–2026)**:
+To verify that our capital-preservation results do not depend on an idealized flat `4.00%` cash yield assumption during the zero-interest-rate policy (`ZIRP`) era (`2009–2015` and `2020–2021`), we audit all portfolio strategies across the full 20-year horizon (`2006-01-02` to `2026-12-21`, `T_cal = 20.97` calendar years, `15 bps` cost, `1d` execution lag) under **both** the flat `4.00%` cash yield and **actual historical 3-Month U.S. Treasury Bill yields (FRED `DTB3`, which averaged `1.74%` over 2006–2026)**:
 
-**Table 2.1 — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-12-21`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical 3M T-Bill Yields)**
+**Table 2.1 — Full 20-Year Portfolio Performance Comparison (`2006-01-02` to `2026-12-21`, `15 bps` Cost, `1d` Lag: Flat `4.0%` Cash vs. Actual Historical FRED `DTB3` Yields)**
 
 | Portfolio Strategy & Cash-Yield Assumption | Final `$100` Wealth | CAGR (`%`) | Annualized Vol (`%`) | Max Drawdown (`%`) | Sharpe Ratio | Annual Turnover (`%/yr`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$860.5`** | **`10.42%`** | `18.89%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(TBill)* | `0.0%` |
-| **2a. Dynamic Consensus Tactical Overlay (`w_tac`, `4.0%` Cash)** | **`$753.7`** | **`10.16%`** | `19.27%` | **`-44.95%`** | `0.32` | `1,548.4%` |
-| **2b. Dynamic Consensus Tactical Overlay (`w_tac`, Actual T-Bill)** | **`$737.5`** | **`10.05%`** | `19.27%` | **`-45.30%`** | **`0.43`** | `1,548.4%` |
-| **3a. Signed Mahalanobis Exposure (`w_mahal`, `4.0%` Cash, `2%` Deadband)** | **`$665.1`** | **`9.17%`** | **`14.84%`** | **`-43.42%`** | `0.35` | `824.2%` |
-| **3b. Signed Mahalanobis Exposure (`w_mahal`, Actual T-Bill, `2%` Deadband)** | **`$612.9`** | **`8.75%`** | **`14.84%`** | **`-43.66%`** | **`0.46`** | `824.2%` |
-| **4a. Dislocation Envelope Capital-Shield (`w_def`, `4.0%` Cash)** | **`$346.9`** | **`6.14%`** | **`4.84%`** | **`-14.41%`** | **`0.44`** | **`19.3%`** |
-| **4b. Dislocation Envelope Capital-Shield (`w_def`, Actual T-Bill)** | **`$241.3`** | **`4.31%`** | **`4.84%`** | **`-16.51%`** | **`0.53`** | **`19.3%`** |
-| **5. Naive Valuation Benchmark (`CAPE > 30` Cash, `< 20` Buy, Actual T-Bill)** | `$301.4` | `5.24%` | `14.38%` | `-55.19%` | `0.23` | `4.8%` |
+| **1. Unhedged Buy-and-Hold S&P 500 Total Return (`SPY`)** | **`$860.5`** | **`10.81%`** | `18.90%` | `-55.19%` | `0.41` *(4%)* / `0.53` *(DTB3)* | `0.0%` |
+| **2a. Dynamic Consensus Tactical Overlay (`w_tac`, `4.0%` Cash)** | **`$718.0`** | **`9.86%`** | `19.34%` | **`-44.95%`** | `0.36` | `1,560.3%` |
+| **2b. Dynamic Consensus Tactical Overlay (`w_tac`, Actual `DTB3`)** | **`$704.6`** | **`9.76%`** | `19.34%` | **`-45.23%`** | **`0.47`** | `1,560.3%` |
+| **3a. Signed Mahalanobis Exposure (`w_mahal`, `4.0%` Cash, `2%` Deadband)** | **`$667.0`** | **`9.47%`** | **`14.85%`** | **`-43.42%`** | `0.39` | `823.8%` |
+| **3b. Signed Mahalanobis Exposure (`w_mahal`, Actual `DTB3`, `2%` Deadband)** | **`$611.4`** | **`9.02%`** | **`14.85%`** | **`-43.75%`** | **`0.52`** | `823.8%` |
+| **4a. Dislocation Envelope Capital-Shield (`w_def`, `4.0%` Cash)** | **`$346.2`** | **`6.10%`** | **`4.85%`** | **`-14.48%`** | **`0.38`** | **`18.9%`** |
+| **4b. Dislocation Envelope Capital-Shield (`w_def`, Actual `DTB3`)** | **`$239.1`** | **`4.25%`** | **`4.85%`** | **`-16.62%`** | **`0.49`** | **`18.9%`** |
+| **5. Naive Valuation Benchmark (`CAPE > 30` Cash, `< 20` Buy, Actual `DTB3`)** | `$324.8` | `5.78%` | `14.34%` | `-55.19%` | `0.33` | `4.8%` |
 
-**Table 2.2 — Episode-by-Episode Defensive Drawdown (`DD_Def`) & Saved Capital: Flat `4.00%` Cash vs. Actual Historical 3M T-Bill Yields**
+*(Methodology Note — Uniform Single-Source Convention: Generated by `compute_appendix_b3_backtest.py` from `market_data_20yr.parquet` and authentic FRED `DTB3` (`fred_dtb3.csv`, `20yr` mean `1.74%`). All rows share calendar-year annualization (`T_cal = 20.9665` yr) and daily arithmetic excess-return Sharpe `(mean(r_p − r_f) / std(r_p − r_f)) × √252`.)*
 
-| Dislocation Event | Unhedged Drawdown (`DD_SPY`) | Historical 3M T-Bill Yield in Window | Defensive Drawdown (`DD_Def`, `4.0%` Cash) | Defensive Drawdown (`DD_Def`, Actual T-Bill) | Saved `ΔDD` (`4.0%` Cash) | Saved `ΔDD` (Actual T-Bill) |
+**Table 2.2 — Episode-by-Episode Defensive Drawdown (`DD_Def`) & Saved Capital: Flat `4.00%` Cash vs. Actual Historical FRED `DTB3` Yields**
+
+| Dislocation Event | Unhedged Drawdown (`DD_SPY`) | Historical 3M T-Bill Yield (`DTB3`) | Defensive Drawdown (`DD_Def`, `4.0%` Cash) | Defensive Drawdown (`DD_Def`, Actual `DTB3`) | Saved `ΔDD` (`4.0%` Cash) | Saved `ΔDD` (Actual `DTB3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **D1: 2007–09 GFC (`Oct '07–Mar '09`)** | `55.19%` | `4.36% → 0.15%` | `14.39%` | **`16.49%`** | `+40.80%` | **`+38.70%`** |
-| **D2: 2010 Euro/Flash (`Apr '10–Jul '10`)** | `15.70%` | `0.14%` | `3.40%` | **`3.96%`** | `+12.30%` | **`+11.74%`** |
-| **D3: 2011 US Downgrade (`Apr '11–Oct '11`)** | `18.61%` | `0.05%` | `3.72%` | **`4.08%`** | `+14.89%` | **`+14.53%`** |
-| **D4: 2015–16 China/Energy (`Jul '15–Feb '16`)** | `13.02%` | `0.05% → 0.32%` | `4.00%` | **`4.26%`** | `+9.02%` | **`+8.76%`** |
-| **D5: 2018 Q4 Fed QT (`Sep '18–Dec '18`)** | `19.35%` | `1.94%` | `5.51%` | **`5.84%`** | `+13.84%` | **`+13.51%`** |
-| **D6: 2020 COVID Shock (`Feb '20–Mar '20`)** | `33.72%` | `0.36%` | `7.92%` | **`8.16%`** | `+25.79%` | **`+25.56%`** |
-| **D7: 2022 Rate Reset (`Jan '22–Oct '22`)** | `24.50%` | `2.02%` | `5.44%` | **`5.61%`** | `+19.05%` | **`+18.89%`** |
-| **D8: 2025 Tariff/AI Reset (`Feb '25–Apr '25`)** | `18.76%` | `4.35%` | `3.71%` | **`3.67%`** | `+15.05%` | **`+15.09%`** |
-| **8-Event Ensemble Mean** | **`24.85%`** | `1.88%` *(20yr Avg)* | **`6.01%`** | **`6.51%`** | **`+18.84%`** | **`+18.34%`** |
+| **D1: 2007–09 GFC (`Oct '07–Mar '09`)** | `55.19%` | `3.96% → 0.23%` *(avg `1.54%`)* | `14.46%` | **`16.61%`** | `+40.73%` | **`+38.58%`** |
+| **D2: 2010 Euro/Flash (`Apr '10–Jul '10`)** | `15.70%` | `0.14%` | `3.39%` | **`3.95%`** | `+12.31%` | **`+11.75%`** |
+| **D3: 2011 US Downgrade (`Apr '11–Oct '11`)** | `18.61%` | `0.03%` | `3.73%` | **`4.09%`** | `+14.88%` | **`+14.51%`** |
+| **D4: 2015–16 China/Energy (`Jul '15–Feb '16`)** | `13.02%` | `0.04% → 0.28%` *(avg `0.13%`)* | `3.94%` | **`4.20%`** | `+9.08%` | **`+8.82%`** |
+| **D5: 2018 Q4 Fed QT (`Sep '18–Dec '18`)** | `19.35%` | `2.29%` | `5.49%` | **`5.75%`** | `+13.86%` | **`+13.60%`** |
+| **D6: 2020 COVID Shock (`Feb '20–Mar '20`)** | `33.72%` | `1.55% → 0.02%` *(avg `0.75%`)* | `7.92%` | **`8.13%`** | `+25.80%` | **`+25.58%`** |
+| **D7: 2022 Rate Reset (`Jan '22–Oct '22`)** | `24.50%` | `0.09% → 3.56%` *(avg `1.44%`)* | `5.43%` | **`5.97%`** | `+19.07%` | **`+18.53%`** |
+| **D8: 2025 Tariff/AI Reset (`Feb '25–Apr '25`)** | `18.76%` | `4.20%` | `3.72%` | **`3.69%`** | `+15.04%` | **`+15.06%`** |
+| **8-Event Ensemble Mean** | **`24.86%`** | `1.74%` *(20yr Avg)* | **`6.01%`** | **`6.55%`** | **`+18.85%`** | **`+18.30%`** |
 
-Replacing the flat `4.00%` cash rate with actual historical 3-month Treasury Bill yields shifts the 8-event mean defensive drawdown by only **`+0.50` percentage points**—from **`-6.01%` (`+18.84%` saved)** to **`-6.51%` (`+18.34%` saved, a `73.8%` drawdown reduction)**—while the `w_def` Capital-Shield strategy achieves a **higher full-period Sharpe ratio (`0.53` vs. `0.46`)** than unhedged Buy-and-Hold under actual T-Bill rates.
+Replacing the flat `4.00%` cash rate with actual historical FRED `DTB3` yields shifts the 8-event mean defensive drawdown by only **`+0.54` percentage points**—from **`-6.01%` (`+18.85%` saved, `75.8%` reduction)** to **`-6.55%` (`+18.30%` saved, a `73.6%` drawdown reduction)**—while the `w_def` Capital-Shield strategy delivers a **comparable full-period Sharpe ratio (`0.49` vs. `0.53`)** at **`74.3%` lower annualized volatility** (`4.85%` vs. `18.90%`) and **`69.9%–73.8%` smaller full-period MaxDD**.
 
 \newpage
 
@@ -434,7 +436,7 @@ Across the full 20-year horizon (**January 2, 2006 – December 21, 2026**, `N =
 Because our 13 orthogonal pillars intentionally include high-frequency derivatives and microstructure sensors—such as **daily options tail-risk skew (`^SKEW`), VIX term-structure inversions (`VIX1D/VIX3M`), and 3D topological herding (`TDA`)**—the raw daily Master Composite registers immediate **"seismic tremors" (`80%–99%`)** when institutional options desks suddenly bid up crash protection, and then relaxes toward `~30%` a few days later when short-term implied volatility mean-reverts while the equity index grinds higher.
 
 How does a wealth manager use a rapidly pulsing daily sensor without whipsawing client portfolios? **We never trade on a raw single-day tick in isolation.** Instead, the decision engine applies **three strictly causal signal-processing filters**:
-1. **Filter 1 — Causal Trailing Supremum Envelope ($E_W(t) = \max_{\tau \in [t-W+1, t]} \mathcal{I}_\tau^*$ — "Peak-Hold Memory"):** Once the Master Composite fires a `≥ 70%` warning pulse, our trailing envelope latches that peak in memory, converting intermittent foreshocks (`85% → 35% → 92% → 40% → 97%`) into a **step-wise monotonic plateau (`85% → 85% → 92% → 92% → 97%`)** and keeping portfolio turnover down to **`19.3% / yr`**.
+1. **Filter 1 — Causal Trailing Supremum Envelope ($E_W(t) = \max_{\tau \in [t-W+1, t]} \mathcal{I}_\tau^*$ — "Peak-Hold Memory"):** Once the Master Composite fires a `≥ 70%` warning pulse, our trailing envelope latches that peak in memory, converting intermittent foreshocks (`85% → 35% → 92% → 40% → 97%`) into a **step-wise monotonic plateau (`85% → 85% → 92% → 92% → 97%`)** and keeping portfolio turnover down to **`18.9% / yr`**.
 2. **Filter 2 — Asymmetric Peak-Hold & Liquidity-Conditioned Regime Trajectory (Plotted on Right Axis Y2 of `Figure 4` Below):** Blending the 63-day causal trailing envelope (`0.90 × E_63(t) + 0.10 × EMA_21(t)`) with our macro liquidity-cushion factor (`M2_YoY_Growth` & `Liquidity_Momentum`) and asymmetric attack/release smoothing (`α_attack = 0.28, α_release = 0.055`) eliminates single-day needles while surging to **`84.9%–98.8%` ahead of all `8 / 8` dislocations** and resetting below **`10.0%` (`0.0%–9.2% < 25.0%`) at all `8 / 8` crash troughs**.
 3. **Filter 3 — Multi-Timescale Ensemble Consensus (`≥ 4 of 5` Summary Indicators ON):** Requiring fast microstructure indicators (`I^Mahal`, `I^SPCA`) to align with our slow AR(2) Kalman filter (`I^DFM`) and 63-day diffusion breadth (`I^Diff`) filters out isolated 1-day chatter.
 
@@ -710,7 +712,7 @@ where $\Lambda_{\text{Crash}}(t)$ remains completely idle (**`1.00` / `100%`**) 
 
 ## 9.1 Turnkey Fiduciary Integration Pathways for Family Offices & Wealth Management Firms
 
-Because the **Orthogonal Regime Synthesis Architecture (`Engine v3.7.0`)** outputs bounded daily telemetry (`0%–100%` scores across the Master Composite and its four companion engines, plus explicit portfolio weights `w_def` and `w_tac`) with a mean pre-peak lead cushion of **`225.2` business days (~11 months)** and low turnover (**`19.3% / yr`** for `w_def`), fiduciaries can integrate the signal without disrupting existing custodial or tax relationships:
+Because the **Orthogonal Regime Synthesis Architecture (`Engine v3.7.0`)** outputs bounded daily telemetry (`0%–100%` scores across the Master Composite and its four companion engines, plus explicit portfolio weights `w_def` and `w_tac`) with a mean pre-peak lead cushion of **`225.2` business days (~11 months)** and low turnover (**`18.9% / yr`** for `w_def`), fiduciaries can integrate the signal without disrupting existing custodial or tax relationships:
 1. **Pathway 1 — Non-Disruptive Tactical Overlay on Core Separately Managed Accounts (SMAs):** Retain clients' core equity holdings (index ETFs, direct-indexed SMAs, or low-basis equities) and use the **3-Tranche Progressive De-Risking Ladder (`75% / 80% / 85%`, Section 4)** to adjust T-bill buffers or hedge sleeves only during critical warning regimes (`14.86%` of historical days).
 2. **Pathway 2 — Contrarian Dry-Powder Deployment at Systemic Troughs (`I^* < 25%` & `Λ_Crash < 45%`):** Family Offices holding strategic cash or private-credit reserves use our **Crash-Bottom Accumulation Floor (`< 25.0%`)** as an objective governance trigger to deploy capital into dislocated equities at generational bottoms (`Mar 2009`, `Oct 2011`, `Mar 2020`, `Oct 2022`, `Apr 2025`), eliminating committee paralysis during panics.
 3. **Pathway 3 — Automated Model-Portfolio & OCIO Signal Feed:** Multi-Family Offices, Outsourced Chief Investment Officers (OCIOs), and RIA Turnkey Asset Management Platforms (TAMPs) can consume the daily point-in-time Parquet/JSON telemetry feed directly into their portfolio-rebalancing and risk-reporting engines.

@@ -178,70 +178,245 @@ def _check_tabs_host_height(page, max_h: int = 640) -> dict:
 def _check_kpi_overflow(page) -> dict:
     return page.evaluate(
         """() => {
+            const LABELS = [
+                'Mahalanobis Distance (DM)',
+                '1-Year Distance Rank',
+                'Dynamic Equity Allocation',
+                'Primary Anomaly Driver',
+            ];
+            function isHidden(el) {
+                if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+                if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.hidden) return true;
+                const st = window.getComputedStyle(el);
+                return Boolean(st && (st.display === 'none' || st.visibility === 'hidden'));
+            }
+            function deepText(node) {
+                if (!node) return '';
+                if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+                if (node.nodeType === Node.ELEMENT_NODE && isHidden(node)) return '';
+                let out = '';
+                if (node.shadowRoot) {
+                    out += ' ' + deepText(node.shadowRoot);
+                }
+                if (node.childNodes) {
+                    for (const ch of node.childNodes) out += ' ' + deepText(ch);
+                }
+                return out.replace(/\\s+/g, ' ').trim();
+            }
+            function directChildren(el) {
+                const kids = [];
+                if (el.shadowRoot) {
+                    for (const ch of el.shadowRoot.children) if (!isHidden(ch)) kids.push(ch);
+                }
+                if (el.children) {
+                    for (const ch of el.children) if (!isHidden(ch)) kids.push(ch);
+                }
+                return kids;
+            }
+            function walkAll(root, fn) {
+                if (!root) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (isHidden(root)) return;
+                    fn(root);
+                    if (root.shadowRoot) walkAll(root.shadowRoot, fn);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) walkAll(ch, fn);
+                }
+            }
+            function hasAllLabels(txt) {
+                return LABELS.every(l => txt.includes(l));
+            }
+            function labelCount(txt) {
+                return LABELS.filter(l => txt.includes(l)).length;
+            }
+
+            // Locate minimal container (preferring .bk-Row) containing all 4 KPI labels via Shadow-DOM-piercing text
+            const candidates = [];
+            walkAll(document.body, (el) => {
+                const txt = deepText(el);
+                if (!hasAllLabels(txt)) return;
+                const childOwnsAll = directChildren(el).some(ch => hasAllLabels(deepText(ch)));
+                if (!childOwnsAll) {
+                    candidates.push(el);
+                }
+            });
+            const rowEl = candidates.find(el => el.classList && el.classList.contains('bk-Row')) || candidates[0] || null;
+            if (!rowEl) {
+                return {
+                    foundRow: false,
+                    cardCount: 0,
+                    singleRow: false,
+                    driverValue: '',
+                    driverClean: false,
+                    issues: ['KPI row container not found across Shadow DOM'],
+                };
+            }
+
+            // Find the 4 minimal card elements inside rowEl (one per KPI label)
+            const cardBoxes = [];
+            const cardEls = [];
+            for (const lbl of LABELS) {
+                let hit = null;
+                walkAll(rowEl, (el) => {
+                    if (el === rowEl) return;
+                    const txt = deepText(el);
+                    if (!txt.includes(lbl) || labelCount(txt) !== 1) return;
+                    const childAlsoOwns = directChildren(el).some(ch => {
+                        const ct = deepText(ch);
+                        return ct.includes(lbl) && labelCount(ct) === 1;
+                    });
+                    if (!childAlsoOwns && !hit) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width > 80 && r.height > 30) {
+                            hit = el;
+                        }
+                    }
+                });
+                if (!hit) {
+                    // Fallback: highest element containing only this label
+                    const singles = [];
+                    walkAll(rowEl, (el) => {
+                        if (el === rowEl) return;
+                        const txt = deepText(el);
+                        if (txt.includes(lbl) && labelCount(txt) === 1) {
+                            const r = el.getBoundingClientRect();
+                            if (r.width > 80 && r.height > 30) singles.push({ el, area: r.width * r.height });
+                        }
+                    });
+                    singles.sort((a, b) => b.area - a.area);
+                    if (singles.length > 0) hit = singles[0].el;
+                }
+                if (hit) {
+                    const r = hit.getBoundingClientRect();
+                    cardEls.push(hit);
+                    cardBoxes.push({ label: lbl, left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height, text: deepText(hit) });
+                }
+            }
+
             const issues = [];
-            let foundRow = false;
-            let driverSeen = false;
-            function checkEl(el, label) {
+            if (document.documentElement.scrollWidth > window.innerWidth + 2) {
+                issues.push(`document horizontal overflow: scrollWidth=${document.documentElement.scrollWidth} > innerWidth=${window.innerWidth}`);
+            }
+            const checkOverflow = (el, tag) => {
                 if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
-                    issues.push(`${label}: scrollWidth=${el.scrollWidth} > clientWidth=${el.clientWidth}`);
+                    issues.push(`${tag}: scrollWidth=${el.scrollWidth} > clientWidth=${el.clientWidth}`);
+                }
+            };
+            checkOverflow(rowEl, 'kpi_row');
+            for (let i = 0; i < cardEls.length; i++) {
+                const c = cardEls[i];
+                const tag = `kpi_card[${cardBoxes[i].label}]`;
+                checkOverflow(c, tag);
+                walkAll(c, (desc) => checkOverflow(desc, `${tag}/${desc.tagName.toLowerCase()}`));
+            }
+
+            const sorted = [...cardBoxes].sort((a, b) => a.left - b.left);
+            let singleRow = cardBoxes.length === 4;
+            if (singleRow) {
+                const tops = cardBoxes.map(b => b.top);
+                if (Math.max(...tops) - Math.min(...tops) > 8) {
+                    singleRow = false;
+                    issues.push(`KPI cards wrapped vertically: tops=${tops.map(v => v.toFixed(1)).join(',')}`);
+                }
+                for (const b of cardBoxes) {
+                    if (b.width <= 120 || b.height <= 40) {
+                        singleRow = false;
+                        issues.push(`KPI card '${b.label}' collapsed: ${b.width.toFixed(1)}x${b.height.toFixed(1)}`);
+                    }
+                }
+                for (let i = 0; i < sorted.length - 1; i++) {
+                    if (sorted[i].right > sorted[i + 1].left + 2) {
+                        singleRow = false;
+                        issues.push(`KPI card overlap: '${sorted[i].label}' right=${sorted[i].right.toFixed(1)} > '${sorted[i + 1].label}' left=${sorted[i + 1].left.toFixed(1)}`);
+                    }
                 }
             }
-            function walk(root) {
-                if (!root) return;
-                if (root.nodeType === Node.ELEMENT_NODE) {
-                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
-                    const st = window.getComputedStyle(root);
-                    if (st && (st.display === 'none' || st.visibility === 'hidden')) return;
-                    const txt = (root.textContent || '');
-                    if (!foundRow && root.shadowRoot && txt.length === 0) {
-                        // check host shadow children directly below
-                    }
-                    if (txt.includes('TDA Persistence L2 Norm') || (root.shadowRoot && (root.shadowRoot.textContent || '').includes('TDA Persistence L2 Norm'))) {
-                        driverSeen = true;
-                    }
-                    if (root.shadowRoot) {
-                        const srText = (root.shadowRoot.textContent || '');
-                        if (srText.includes('Primary Anomaly Driver') && srText.includes('Mahalanobis Distance (DM)')) {
-                            foundRow = true;
-                            checkEl(root, 'kpi_row_host');
-                        }
-                        if (root.classList && root.classList.contains('bk-panel-models-markup-HTML')) {
-                            if (srText.includes('Primary Anomaly Driver') || srText.includes('Mahalanobis Distance') || srText.includes('Dynamic Equity Allocation') || srText.includes('1-Year Distance Rank')) {
-                                checkEl(root, 'kpi_indicator_host');
-                            }
-                        }
-                        walk(root.shadowRoot);
-                    } else if (root.classList && root.classList.contains('bk-panel-models-markup-HTML')) {
-                        if (txt.includes('Primary Anomaly Driver') || txt.includes('Mahalanobis Distance') || txt.includes('Dynamic Equity Allocation') || txt.includes('1-Year Distance Rank')) {
-                            checkEl(root, 'kpi_indicator');
-                        }
-                    }
-                }
-                if (root.childNodes) {
-                    for (const ch of root.childNodes) walk(ch);
-                }
-            }
-            walk(document.body);
-            // Also verify no horizontal scroll anywhere in KPI row slot children via direct slot walk
-            (function walkSlots(root) {
-                if (!root) return;
-                if (root.nodeType === Node.ELEMENT_NODE) {
-                    if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.hidden) return;
-                    if (root.classList && root.classList.contains('bk-Row')) {
-                        const t = (root.innerText || root.textContent || '');
-                        if (t.includes('Primary Anomaly Driver') && t.includes('Mahalanobis')) {
-                            foundRow = true;
-                            checkEl(root, 'bk-Row');
-                        }
-                    }
-                    if (root.shadowRoot) walkSlots(root.shadowRoot);
-                }
-                if (root.childNodes) {
-                    for (const ch of root.childNodes) walkSlots(ch);
-                }
-            })(document.body);
-            return { foundRow, driverSeen, issues };
+
+            const drvBox = cardBoxes.find(b => b.label === 'Primary Anomaly Driver');
+            const driverValue = drvBox ? drvBox.text.replace('Primary Anomaly Driver', '').replace(/\\s+/g, ' ').trim() : '';
+            const driverClean = Boolean(driverValue.length > 0 && driverValue !== 'N/A' && !driverValue.includes('_'));
+
+            return {
+                foundRow: true,
+                cardCount: cardBoxes.length,
+                singleRow,
+                driverValue,
+                driverClean,
+                issues,
+            };
         }"""
+    )
+
+
+def _check_cards_freshness(page, expect_date: str) -> dict:
+    """Expand Executive Summary & Horizon Specifications cards, verify date & zero stale strings, then collapse."""
+    STALE_TOKENS = [
+        "Shiller CAPE (41.37)",
+        "near 7,500",
+        "$1.416T",
+        "7 historical crash regimes",
+    ]
+    return page.evaluate(
+        """({ expectDate, staleTokens }) => {
+            function isHidden(el) {
+                if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+                if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.hidden) return true;
+                const st = window.getComputedStyle(el);
+                return Boolean(st && (st.display === 'none' || st.visibility === 'hidden'));
+            }
+            function deepText(node) {
+                if (!node) return '';
+                if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+                if (node.nodeType === Node.ELEMENT_NODE && isHidden(node)) return '';
+                let out = '';
+                if (node.shadowRoot) out += ' ' + deepText(node.shadowRoot);
+                if (node.childNodes) {
+                    for (const ch of node.childNodes) out += ' ' + deepText(ch);
+                }
+                return out.replace(/\\s+/g, ' ').trim();
+            }
+            function findCardHeaders(root, hits) {
+                if (!root) return;
+                if (root.nodeType === Node.ELEMENT_NODE) {
+                    if (isHidden(root)) return;
+                    if (root.classList && (root.classList.contains('card-header') || root.classList.contains('bk-panel-models-layout-Card'))) {
+                        const txt = deepText(root);
+                        if (root.classList.contains('card-header') && (txt.includes('Executive Summary & Quantitative Architecture') || txt.includes('Horizon Specifications & Data Integrity'))) {
+                            hits.push(root);
+                        }
+                    }
+                    if (root.shadowRoot) findCardHeaders(root.shadowRoot, hits);
+                }
+                if (root.childNodes) {
+                    for (const ch of root.childNodes) findCardHeaders(ch, hits);
+                }
+            }
+            const headers = [];
+            findCardHeaders(document.body, headers);
+            const clicked = [];
+            for (const h of headers) {
+                const btn = h.querySelector('.card-button') || h;
+                btn.click();
+                clicked.push(deepText(h));
+            }
+            const txt = deepText(document.body);
+            const hasDate = !expectDate || txt.includes(expectDate);
+            const foundStale = staleTokens.filter(tok => txt.includes(tok));
+            // Collapse cards back to preserve baseline Tab 1 viewport geometry
+            for (const h of headers) {
+                const btn = h.querySelector('.card-button') || h;
+                btn.click();
+            }
+            return {
+                ok: headers.length >= 2 && hasDate && foundStale.length === 0,
+                headersFound: headers.length,
+                hasDate,
+                expectDate,
+                foundStale,
+            };
+        }""",
+        {"expectDate": expect_date, "staleTokens": STALE_TOKENS},
     )
 
 
@@ -347,7 +522,7 @@ def _check_tab83_clearance(page) -> dict:
     )
 
 
-def run_e2e(url: str, timeout_s: int = 180) -> int:
+def run_e2e(url: str, timeout_s: int = 180, expect_date: str = "") -> int:
     from playwright.sync_api import sync_playwright
 
     page_errors: list[str] = []
@@ -426,13 +601,33 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
             return 1
         print(f"[E2E] Tab 1 Tabs host height OK: {t1_host['height']:.0f} px (<= 640 px, zero dead void)", flush=True)
 
-        # W2: Verify KPI row has zero horizontal scrollbar and humanized driver label
+        # W2: Verify KPI row via Shadow-DOM-piercing single-row, overlap, overflow & driver cleanliness gates
         kpi_res = _check_kpi_overflow(page)
-        if kpi_res["issues"]:
-            print(f"[E2E FAIL] KPI row horizontal overflow detected: {kpi_res}", file=sys.stderr, flush=True)
+        if (
+            not kpi_res["foundRow"]
+            or kpi_res["cardCount"] != 4
+            or not kpi_res["singleRow"]
+            or not kpi_res["driverClean"]
+            or kpi_res["issues"]
+        ):
+            print(f"[E2E FAIL] KPI row gate failed: {kpi_res}", file=sys.stderr, flush=True)
             browser.close()
             return 1
-        print(f"[E2E] KPI row overflow check OK (foundRow={kpi_res['foundRow']}, driverSeen={kpi_res['driverSeen']})", flush=True)
+        print(
+            f"[E2E] KPI row OK (foundRow={kpi_res['foundRow']}, cardCount={kpi_res['cardCount']}, "
+            f"singleRow={kpi_res['singleRow']}, driver='{kpi_res['driverValue']}', driverClean={kpi_res['driverClean']})",
+            flush=True,
+        )
+
+        # Freshness & zero-stale-string audit on Executive Summary and Horizon Specifications cards
+        if expect_date:
+            fresh_res = _check_cards_freshness(page, expect_date)
+            if not fresh_res["ok"]:
+                print(f"[E2E FAIL] Card freshness / stale-text gate failed: {fresh_res}", file=sys.stderr, flush=True)
+                browser.close()
+                return 1
+            print(f"[E2E] Card freshness OK (expect_date={expect_date}, headers={fresh_res['headersFound']}, stale=0)", flush=True)
+            page.wait_for_timeout(300)
 
         # 2. Verify Tab 6 (Macro Mahalanobis Distance) & Tab 7 (Tech Exuberance Score)
         for tab_lbl, lo, hi in [
@@ -547,22 +742,37 @@ def run_e2e(url: str, timeout_s: int = 180) -> int:
     return 0
 
 
+def _default_expect_date() -> str:
+    try:
+        from bubble_detector.data.date_horizons import _STAGED_TERMINAL_TRADING_DATE
+        return _STAGED_TERMINAL_TRADING_DATE.isoformat()
+    except Exception:
+        return ""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Playwright E2E verification for Market Bubble Detector WASM")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dir", type=Path, help="Local dist/ directory to serve over 127.0.0.1")
     group.add_argument("--url", type=str, help="Remote live URL to verify")
     parser.add_argument("--timeout", type=int, default=180, help="Max seconds to wait for Pyodide boot")
+    parser.add_argument(
+        "--expect-date",
+        type=str,
+        default=None,
+        help="Expected terminal YYYY-MM-DD in Executive Summary & Horizon cards (defaults to staged date; pass '' to skip)",
+    )
     args = parser.parse_args()
+    expect_date = _default_expect_date() if args.expect_date is None else args.expect_date
 
     if args.dir is not None:
         server, local_url = _start_static_server(args.dir)
         try:
-            return run_e2e(local_url, timeout_s=args.timeout)
+            return run_e2e(local_url, timeout_s=args.timeout, expect_date=expect_date)
         finally:
             server.shutdown()
             server.server_close()
-    return run_e2e(args.url, timeout_s=args.timeout)
+    return run_e2e(args.url, timeout_s=args.timeout, expect_date=expect_date)
 
 
 if __name__ == "__main__":

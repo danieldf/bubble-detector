@@ -134,6 +134,10 @@ dev = [
     # Tqdm: Extensible progress bars for walk-forward CV validation loops.
     "tqdm>=4.66.0",
 ]
+e2e = [
+    # Playwright: Headless Chromium E2E verification for the Panel Pyodide WASM dashboard.
+    "playwright>=1.48.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
